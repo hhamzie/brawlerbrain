@@ -1,4 +1,21 @@
-(() => {
+(async () => {
+  // The unbuilt repository is also served by GitHub Pages. Keep review media
+  // inert there and in fresh local checkouts without the optional footage.
+  if (!['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) return;
+  const template = document.getElementById('review-film');
+  const sources = template.content.querySelectorAll('video');
+  const available = await Promise.all([...sources].map(async source => {
+    try {
+      const response = await fetch(source.getAttribute('src'), { method: 'HEAD' });
+      return response.ok && response.headers.get('content-type')?.startsWith('video/');
+    } catch {
+      return false;
+    }
+  }));
+  if (!available.every(Boolean)) return;
+  template.replaceWith(template.content);
+  if (location.hash === '#highlights') document.getElementById('highlights').scrollIntoView({ behavior: 'instant' });
+
   const frame = document.querySelector('.footage');
   const clips = [...frame.querySelectorAll('video')];
   const labels = document.querySelectorAll('.disciplines li');

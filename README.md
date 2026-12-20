@@ -6,11 +6,11 @@ The static concept site for [brawlerbrain.com](https://brawlerbrain.com). The pr
 
 Run `python3 build.py` and then `python3 -m http.server 4182 --bind 127.0.0.1 --directory dist`. Open [the public build](http://127.0.0.1:4182/).
 
-The Render static site tracks the `render` branch, runs `python3 build.py`, and publishes `dist`. GitHub Pages on `main` is separate. Keep DNS pointed at the current host until the replacement has been verified.
+Render serves brawlerbrain.com from the `render` branch. It runs `python3 build.py` and publishes `dist`. The default branch is `main`. Fast-forward both branches to the same reviewed commit for releases. GitHub Pages is a separate legacy deployment.
 
 ## Local footage review
 
-The source page includes an automatic six-sport reel for local review. Run a range-capable local server at the repository root with the local video files in `assets/clips`. The reel uses `reel.js` for playback and `impact.js` for frame timing. The public build excludes those six clips and the local reel player.
+The source page enables an automatic six-sport reel only on localhost when all the optional media files are present. Run a range-capable local server at the repository root with the local video files in `assets/clips`. The reel uses `reel.js` for playback and `impact.js` for frame timing. The public build excludes those six clips and the local reel player.
 
 ## Published boxing film
 

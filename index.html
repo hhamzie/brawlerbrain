@@ -140,27 +140,29 @@
       </ol>
     </section>
     <!-- local-reel -->
-    <section class="highlights" id="highlights" aria-label="Combat sports highlights">
-      <div class="wrap reel">
-        <div class="offscreen-title">
-          <p class="kicker">Combat sports</p>
-          <h2>Fight reel<span class="period">.</span></h2>
-          <ol class="disciplines" aria-label="Disciplines">
-            <li aria-current="true">Muay Thai</li><li>Boxing</li><li>HEMA</li><li>MMA</li><li>Combat Sambo</li><li>Judo</li>
-          </ol>
+    <template id="review-film">
+      <section class="highlights" id="highlights" aria-label="Combat sports highlights">
+        <div class="wrap reel">
+          <div class="offscreen-title">
+            <p class="kicker">Combat sports</p>
+            <h2>Fight reel<span class="period">.</span></h2>
+            <ol class="disciplines" aria-label="Disciplines">
+              <li aria-current="true">Muay Thai</li><li>Boxing</li><li>HEMA</li><li>MMA</li><li>Combat Sambo</li><li>Judo</li>
+            </ol>
+          </div>
+          <div class="footage" aria-hidden="true">
+            <video class="is-current" src="assets/clips/muay-thai.mp4" data-sport="Muay Thai" muted playsinline preload="none" poster="assets/clips/muay-thai.webp"></video>
+            <video src="assets/clips/boxing.mp4" data-sport="Boxing" muted playsinline preload="none"></video>
+            <video src="assets/clips/hema.mp4" data-sport="HEMA" muted playsinline preload="none"></video>
+            <video src="assets/clips/mma.mp4" data-sport="MMA" muted playsinline preload="none"></video>
+            <video src="assets/clips/combat-sambo.mp4" data-sport="Combat Sambo" muted playsinline preload="none"></video>
+            <video src="assets/clips/judo.mp4" data-sport="Judo" muted playsinline preload="none"></video>
+            <canvas class="impact"></canvas>
+          </div>
         </div>
-        <div class="footage" aria-hidden="true">
-          <video class="is-current" src="assets/clips/muay-thai.mp4" data-sport="Muay Thai" muted playsinline preload="none" poster="assets/clips/muay-thai.webp"></video>
-          <video src="assets/clips/boxing.mp4" data-sport="Boxing" muted playsinline preload="none"></video>
-          <video src="assets/clips/hema.mp4" data-sport="HEMA" muted playsinline preload="none"></video>
-          <video src="assets/clips/mma.mp4" data-sport="MMA" muted playsinline preload="none"></video>
-          <video src="assets/clips/combat-sambo.mp4" data-sport="Combat Sambo" muted playsinline preload="none"></video>
-          <video src="assets/clips/judo.mp4" data-sport="Judo" muted playsinline preload="none"></video>
-          <canvas class="impact"></canvas>
-        </div>
-      </div>
-      <p class="wrap credit">Footage includes <a href="https://t.me/hemakonigsberg/199">Freyfechter von Königsberger</a> and the <a href="https://t.me/sambo_fias_official/1640">FIAS World Sambo Cup</a>.</p>
-    </section>
+        <p class="wrap credit">Footage includes <a href="https://t.me/hemakonigsberg/199">Freyfechter von Königsberger</a> and the <a href="https://t.me/sambo_fias_official/1640">FIAS World Sambo Cup</a>.</p>
+      </section>
+    </template>
     <script defer src="reel.js"></script>
     <!-- /local-reel -->
     <section class="faq" id="faq" aria-labelledby="faq-title">
