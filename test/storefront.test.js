@@ -90,3 +90,22 @@ test('the hero, three chapter pairings and shop fight strip ship with their artw
     }
   }
 });
+
+test('each ingredient links to research and matches both shop amount lists', () => {
+  const home = readFileSync(join(dist, 'index.html'), 'utf8');
+  const shop = readFileSync(join(dist, 'shop.html'), 'utf8');
+  const list = home.split('<ol class="ingredients">')[1].split('</ol>')[0];
+  const rows = Array.from(list.matchAll(/<li>([\s\S]*?)<\/li>/g), ([, item]) => {
+    const [, name, amount] = item.match(/<h3>([^<]+)<\/h3>\s*<strong>([^<]+)<\/strong>/);
+    assert.match(item, /<a href="https:\/\/[^"]+">[^<]+<\/a>/, name);
+    return [name, amount];
+  });
+  assert.equal(rows.length, 5);
+  const lists = Array.from(shop.matchAll(/<dl(?: class="facts")?>([\s\S]*?)<\/dl>/g));
+  assert.equal(lists.length, 2);
+  for (const [, facts] of lists) {
+    const pairs = Array.from(facts.matchAll(/<dt>([^<]+)<\/dt>\s*<dd>([^<]+)<\/dd>/g), match => match.slice(1));
+    assert.deepEqual(pairs, rows);
+  }
+  assert.match(shop, /<dl class="facts">[\s\S]*?<a href="\.\/#formula">/);
+});
