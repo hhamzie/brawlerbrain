@@ -183,7 +183,18 @@ dialog::backdrop { background: #260d20a6; }
   html { scroll-behavior: auto; }
 }
 
-.price { font-size: clamp(15px, 1.3vw, 19px); font-weight: 700; }
+.price { font-size: 14px; font-weight: 600; }
+.price b { font-size: 1.3em; font-weight: 850; }
+@media (max-width: 380px), (min-width: 761px) and (max-width: 850px) {
+  .buy .price { font-size: 12px; }
+  .buy .cta { min-width: 0; }
+}
+.footer-contact { margin-right: auto; }
+.footer-contact > a:last-child { display: inline-block; font-size: 15px; margin-top: 7px; text-decoration: underline; font-weight: 650; }
+@media (max-width: 760px) {
+  .footer-contact > a:last-child { font-size: 14px; overflow-wrap: anywhere; }
+  .footer-contact { min-width: 0; }
+}
 .icon { width: 1.2em; height: 1.2em; flex: none; display: inline-block; vertical-align: middle; }
 .external { width: 1em; height: 1em; display: inline-block; vertical-align: middle; transform: rotate(-45deg); }
 .label-count .icon { width: 3.7cqw; height: 3.7cqw; margin: 0 1cqw; }
@@ -337,4 +348,9 @@ footer .wrap { padding-block: 18px; }
   .amount strong { font-size: 15px; }
   .rings { gap: 12px; }
   .ingredients li { grid-template-columns: 19% 1fr; }
+}
+
+@media (max-width: 410px) {
+  .footer-contact { grid-column: 1 / -1; }
+  .single-leg, .lineup { grid-row: 2 / 5; justify-self: end; }
 }
