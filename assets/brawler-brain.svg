@@ -37,42 +37,65 @@
       <use xlink:href="#I" x="271"/>
       <use xlink:href="#N" x="311"/>
     </g>
-    <!-- Gear uses the same cutouts as the pack. Colors blend with the underlying
-         panel, so a fold or specular highlight continues through the print. -->
-    <g id="imprint" transform="scale(.095) translate(-602 -618)">
+    <!-- The gear shares the pack's silhouettes. Fine satin stitches turn at the
+         gloves. A narrow lit edge and a recessed lower edge hold at small sizes.
+         The outer hard-light blend keeps the panel's folds and highlights. -->
+    <pattern id="satin" patternUnits="userSpaceOnUse" width="75" height="128" patternTransform="rotate(32)">
+      <path stroke="#290820" stroke-opacity=".3" stroke-width="7" d="M4 0v128M29 0v128M54 0v128"/>
+      <path stroke="#ffd5c8" stroke-opacity=".28" stroke-width="7" d="M13 0v128M38 0v128M63 0v128"/>
+      <path stroke="#fff4df" stroke-opacity=".23" stroke-width="5" stroke-linecap="round" d="M18 9v59M43 57v62M68 26v69"/>
+      <path stroke="#3c102d" stroke-opacity=".36" stroke-width="6" d="M8 84l10 -2M33 33l10 -3M59 110l10 -3"/>
+    </pattern>
+    <pattern id="reverse-satin" xlink:href="#satin" patternTransform="rotate(-39)"/>
+    <linearGradient id="thread-sheen" x2=".24" y2="1">
+      <stop stop-color="#ffe4d2" stop-opacity=".32"/>
+      <stop offset=".36" stop-color="#fff2df" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#340b28" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#340b28" stop-opacity="0"/>
+    </linearGradient>
+    <g id="imprint">
       <use xlink:href="#brain"/>
       <use xlink:href="#fists"/>
     </g>
-    <g id="leather">
-      <use xlink:href="#imprint" y="2" fill="#ffd5bc" opacity=".15"/>
-      <use xlink:href="#imprint" fill="#300821" opacity=".39"/>
+    <g id="embroidery" transform="scale(.095) translate(-602 -618)" stroke-linejoin="round">
+      <use xlink:href="#imprint" y="22" fill="#23071f" stroke="#23071f" stroke-width="18" opacity=".68"/>
+      <use xlink:href="#imprint" y="-15" fill="#ffe2cb" stroke="#ffe2cb" stroke-width="12" opacity=".6"/>
+      <use xlink:href="#imprint" fill="currentColor"/>
+      <use xlink:href="#imprint" fill="url(#thread-sheen)"/>
+      <use xlink:href="#brain" fill="url(#satin)"/>
+      <use xlink:href="#fists" fill="url(#reverse-satin)"/>
+      <use xlink:href="#imprint" fill="none" stroke="#ffd5bd" stroke-width="14" stroke-dasharray="18 12" opacity=".46"/>
     </g>
-    <use id="cotton" xlink:href="#imprint" fill="#57374e" opacity=".3"/>
-    <use id="knit" xlink:href="#imprint" fill="#d2a1aa" opacity=".3"/>
-    <!-- The two halves turn with the brow pad. -->
-    <g id="brow" transform="scale(.095 .131) translate(-527 -50)">
-      <use xlink:href="#brawler" transform="rotate(3 620 50)"/>
-      <use xlink:href="#brain-type" transform="rotate(-4 656 50)" x="656"/>
+    <use id="leather" xlink:href="#embroidery" color="#430d32" opacity=".65"/>
+    <use id="cotton" xlink:href="#embroidery" color="#4a3048" opacity=".68"/>
+    <use id="knit" xlink:href="#embroidery" color="#dda1af" opacity=".59"/>
+    <!-- The brow pad bows out in the middle. -->
+    <g id="brow">
+      <use xlink:href="#brawler" transform="rotate(-3 620 50)"/>
+      <use xlink:href="#brain-type" transform="rotate(4 656 50)" x="656"/>
     </g>
-    <g id="band">
-      <use xlink:href="#brow" y="1.2" fill="#ffd4b6" opacity=".16"/>
-      <use xlink:href="#brow" fill="#410c2c" opacity=".47"/>
+    <pattern id="letter-stitch" xlink:href="#satin" patternTransform="rotate(32) scale(.34)"/>
+    <g id="band" transform="scale(.095 .131) translate(-527 -30)" opacity=".74">
+      <use xlink:href="#brow" y="7" fill="#200319" stroke="#200319" stroke-width="4" opacity=".72"/>
+      <use xlink:href="#brow" y="-6" fill="#ffcfb0" opacity=".8"/>
+      <use xlink:href="#brow" fill="#4a0829"/>
+      <use xlink:href="#brow" fill="url(#letter-stitch)"/>
     </g>
     <!-- Native illustration coordinates keep the marks registered to the seams. -->
     <g id="kit-shoulder-throw">
-      <use xlink:href="#knit" transform="translate(889 155) rotate(-4) skewX(6) scale(.75 .64)"/>
-      <use xlink:href="#cotton" transform="translate(943 329) rotate(38) skewX(-4) scale(.56 .59)"/>
+      <use xlink:href="#knit" transform="translate(942 204) rotate(-12) skewX(7) scale(.68 .58)"/>
+      <use xlink:href="#cotton" transform="translate(974 397) rotate(-21) skewX(-10) scale(.49 .41)"/>
     </g>
     <g id="kit-lookdown">
-      <use xlink:href="#knit" transform="translate(1208 242) rotate(29) skewX(-14) scale(.36 .32)"/>
-      <use xlink:href="#knit" transform="translate(128 65) rotate(-42) skewX(-9) scale(.49 .39)"/>
-      <use xlink:href="#cotton" transform="translate(422 864) rotate(-12) skewX(-6) scale(.62 .55)"/>
-      <use xlink:href="#leather" transform="translate(642 875) rotate(-12) skewX(-12) scale(.95 .76)"/>
-      <use xlink:href="#cotton" transform="translate(1529 730) rotate(22) skewX(-9) scale(.71 .62)"/>
-      <use xlink:href="#band" transform="translate(1510 130) rotate(-21) skewX(-6) scale(1.3 1.4)"/>
+      <use xlink:href="#knit" transform="translate(1212 241) rotate(25) skewX(-12) scale(.35 .29)"/>
+      <use xlink:href="#knit" transform="translate(125 65) rotate(-46) skewX(-12) scale(.39 .27)"/>
+      <use xlink:href="#cotton" transform="translate(415 860) rotate(-14) skewX(-8) scale(.63 .55)"/>
+      <use xlink:href="#leather" transform="translate(649 871) rotate(-12) skewX(-9) scale(.96 .79)"/>
+      <use xlink:href="#cotton" transform="translate(1598 743) rotate(26) skewX(-12) scale(.62 .53)"/>
+      <use xlink:href="#band" transform="translate(1507 128) rotate(-23) skewX(-5) scale(1.35 1.45)"/>
     </g>
     <g id="kit-cross-counter">
-      <use xlink:href="#leather" transform="translate(207 448) rotate(17) skewX(-8) scale(.68 .63)"/>
+      <use xlink:href="#leather" transform="translate(199 444) rotate(17) skewX(-9) scale(.68 .63)"/>
       <use xlink:href="#cotton" transform="translate(939 472) rotate(-14) scale(.61 .57)"/>
     </g>
     <!-- A hand-lettered ゴ, repeated in the space around each standoff. -->
@@ -81,16 +104,16 @@
       <path fill="#38102d" d="M6 25L92 17 74 93 53 96 54 89 2 98 4 79 59 72 65 41 9 48ZM61 4L72 1 79 14 69 16ZM81 1L92 0 98 12 88 15Z"/>
     </g>
     <g id="kit-challenge">
-      <use xlink:href="#cotton" transform="translate(746 544) rotate(-22) skewX(8) scale(.86)"/>
-      <use xlink:href="#band" transform="translate(922 135) rotate(10) skewX(6) scale(1.17 1.26)"/>
+      <use xlink:href="#cotton" transform="translate(822 573) rotate(16) skewX(-10) scale(.56 .51)"/>
+      <use xlink:href="#band" transform="translate(960 115) rotate(19) skewX(4) scale(1.05 1.22)"/>
       <use xlink:href="#rumble" transform="translate(23 102) rotate(-19) scale(.98)"/>
       <use xlink:href="#rumble" transform="translate(165 52) rotate(-9) scale(.73)"/>
       <use xlink:href="#rumble" transform="translate(1106 30) rotate(9) scale(.72)"/>
       <use xlink:href="#rumble" transform="translate(1242 74) rotate(16) scale(.98)"/>
     </g>
     <g id="kit-approach">
-      <use xlink:href="#knit" transform="translate(267 254) rotate(-17) skewX(-8) scale(.46 .42)"/>
-      <use xlink:href="#knit" transform="translate(658 195) rotate(8) scale(.31 .29)"/>
+      <use xlink:href="#knit" transform="translate(261 277) rotate(-11) skewX(-7) scale(.39 .33)"/>
+      <use xlink:href="#knit" transform="translate(650 190) rotate(11) skewX(-5) scale(.31 .27)"/>
       <use xlink:href="#rumble" transform="translate(4 88) rotate(-21) scale(.71)"/>
       <use xlink:href="#rumble" transform="translate(82 31) rotate(-14) scale(.51)"/>
       <use xlink:href="#rumble" transform="translate(463 46) rotate(7) scale(.53)"/>
@@ -98,30 +121,30 @@
     </g>
     <g id="kit-counter">
       <use xlink:href="#knit" transform="translate(282 362) rotate(-13) skewX(-8) scale(.37 .4)"/>
-      <use xlink:href="#leather" transform="translate(933 432) rotate(18) skewX(-6) scale(.56 .51)"/>
+      <use xlink:href="#leather" transform="translate(941 433) rotate(18) skewX(-6) scale(.54 .53)"/>
     </g>
     <g id="kit-dodge">
-      <use xlink:href="#cotton" transform="translate(936 708) rotate(-16) skewX(-10) scale(.87 .92)"/>
-      <use xlink:href="#band" transform="translate(1135 203) rotate(5) skewX(3) scale(1.22 1.32)"/>
+      <use xlink:href="#cotton" transform="translate(917 691) rotate(-22) skewX(-9) scale(.74 .71)"/>
+      <use xlink:href="#band" transform="translate(1136 194) rotate(4) skewX(3) scale(1.24 1.35)"/>
     </g>
     <g id="kit-single-leg">
-      <use xlink:href="#knit" transform="translate(495 367) rotate(-10) skewX(13) scale(.71 .75)"/>
-      <use xlink:href="#band" transform="translate(767 424) rotate(-15) skewX(5) scale(.66 .77)"/>
+      <use xlink:href="#knit" transform="translate(445 347) rotate(-31) skewX(-7) scale(.53 .46)"/>
+      <use xlink:href="#band" transform="translate(767 424) rotate(-15) skewX(5) scale(.68 .75)"/>
     </g>
     <g id="kit-duck">
       <use xlink:href="#knit" transform="translate(395 343) rotate(-7) skewX(10) scale(.44 .45)"/>
-      <use xlink:href="#knit" transform="translate(1147 761) rotate(-20) skewX(8) scale(.86 .77)"/>
+      <use xlink:href="#knit" transform="translate(1161 749) rotate(-18) skewX(9) scale(.76 .64)"/>
     </g>
     <g id="kit-slip">
-      <use xlink:href="#knit" transform="translate(373 850) rotate(9) skewX(-14) scale(.69 .64)"/>
+      <use xlink:href="#knit" transform="translate(340 850) rotate(7) skewX(-11) scale(.57 .46)"/>
       <use xlink:href="#knit" transform="translate(1064 484) rotate(-6) skewX(11) scale(.68 .67)"/>
     </g>
     <g id="kit-lineup">
-      <use xlink:href="#knit" transform="translate(109 254) rotate(-37) skewX(-10) scale(.41 .32)"/>
+      <use xlink:href="#knit" transform="translate(106 253) rotate(-38) skewX(-10) scale(.34 .28)"/>
       <use xlink:href="#leather" transform="translate(602 142) rotate(14) skewX(8) scale(.42 .38)"/>
       <use xlink:href="#band" transform="translate(900 166) rotate(-15) scale(.7 .8)"/>
-      <use xlink:href="#knit" transform="translate(414 308) rotate(-28) skewX(-10) scale(.48 .51)"/>
-      <use xlink:href="#cotton" transform="translate(883 475) rotate(-21) skewX(-8) scale(.59 .68)"/>
+      <use xlink:href="#knit" transform="translate(411 310) rotate(-29) skewX(-10) scale(.41 .39)"/>
+      <use xlink:href="#cotton" transform="translate(894 475) rotate(-22) skewX(-9) scale(.46 .47)"/>
       <use xlink:href="#cotton" transform="translate(75 564) rotate(-17) skewX(-5) scale(.52 .55)"/>
       <use xlink:href="#leather" transform="translate(546 903) rotate(21) skewX(8) scale(.83 .76)"/>
     </g>
