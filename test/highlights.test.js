@@ -6,8 +6,8 @@ import { runInNewContext } from 'node:vm';
 const effects = readFileSync(new URL('../impact.js', import.meta.url), 'utf8');
 const source = readFileSync(new URL('../film.js', import.meta.url), 'utf8');
 
-const cuts = [[0, 'Muay Thai'], [61, 'Boxing'], [113, 'MMA'], [182, 'Combat sambo']];
-const frameCount = 243;
+const cuts = [[0, 'Muay Thai'], [61, 'Boxing'], [113, 'HEMA'], [169, 'Combat sambo'], [230, 'Judo'], [286, 'MMA']];
+const frameCount = 355;
 
 function mount(reducedMotion, frameCallbacks = false) {
   const target = () => new EventTarget();
@@ -19,7 +19,7 @@ function mount(reducedMotion, frameCallbacks = false) {
   let onFrame;
   if (frameCallbacks) film.requestVideoFrameCallback = callback => { onFrame = callback; };
   const sport = { textContent: 'Muay Thai' };
-  const count = { textContent: '1 / 4' };
+  const count = { textContent: '1 / 6' };
   const ink = {
     visible: false, panels: [],
     clearRect() { this.visible = false; },
@@ -30,9 +30,13 @@ function mount(reducedMotion, frameCallbacks = false) {
   };
   const canvas = { width: 960, height: 720, getContext: () => ink };
   const elements = { video: film, canvas, '.chapter-count': count, '#sport-name': sport,
-    '.impact-poses': { complete: true, naturalWidth: 1152, naturalHeight: 864 },
+    '.impact-poses': { complete: true, naturalWidth: 1728, naturalHeight: 864 },
     '[role="status"]': {} };
-  const reel = Object.assign(target(), { querySelector: key => elements[key] });
+  const exchanges = [0, 1, 2].map(i => ({ dataset: { exchange: String(i) }, hidden: i !== 0 }));
+  const reel = Object.assign(target(), {
+    querySelector: key => elements[key],
+    querySelectorAll: key => key === '[data-exchange]' ? exchanges : [],
+  });
   const dialog = {};
   const document = Object.assign(target(), {
     querySelector: key => ({ '.reel': reel, 'dialog[open]': dialog.open && dialog })[key] ?? null,
@@ -55,7 +59,7 @@ function mount(reducedMotion, frameCallbacks = false) {
     film.currentTime = frame / 30;
     onFrame(0, { mediaTime: film.currentTime });
   };
-  return { poses: elements['.impact-poses'], film, document, reel, sport, count, dialog, visible, showFrame, ink, contacts, media };
+  return { exchanges, poses: elements['.impact-poses'], film, document, reel, sport, count, dialog, visible, showFrame, ink, contacts, media };
 }
 
 test('reduced motion waits for play, pauses while hidden and respects manual pause', () => {
@@ -79,7 +83,7 @@ test('the reel offers only playback, with no sport selection', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const section = html.match(/<section\b[^>]*id="highlights"[^>]*>[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(section, /<button\b/);
-  assert.match(section, /class="chapter-count"[^>]*>1 \/ 4<\/span>/);
+  assert.match(section, /class="chapter-count"[^>]*>1 \/ 6<\/span>/);
   assert.match(section, /<video\b[^>]*\bloop\b[^>]*aria-keyshortcuts="Space Enter"/);
   assert.doesNotMatch(section, /\bcontrols\b|arrow|sport-picker/i);
 
@@ -125,9 +129,9 @@ test('the video accepts Space and Enter without a separate playback button', () 
   }
 });
 
-test('sport and count follow all four cuts and wrap with the video', () => {
+test('sport and count follow all six cuts and wrap with the video', () => {
   for (const frameCallbacks of [true, false]) {
-    const { film, sport, count, visible, showFrame } = mount(false, frameCallbacks);
+    const { film, sport, count, visible, showFrame, exchanges } = mount(false, frameCallbacks);
     visible(1);
     for (const [i, [frame, name]] of [...cuts, cuts[0]].entries()) {
       if (frame > 0) {
@@ -136,6 +140,7 @@ test('sport and count follow all four cuts and wrap with the video', () => {
       }
       showFrame(frame);
       assert.equal(sport.textContent, name);
+      assert.deepEqual(exchanges.map(e => e.hidden), [0, 1, 2].map(j => j !== Math.floor((i % cuts.length) / 2)));
       assert.equal(count.textContent, (i % cuts.length + 1) + ' / ' + cuts.length);
       assert.equal(film.paused, false);
     }
@@ -145,10 +150,10 @@ test('sport and count follow all four cuts and wrap with the video', () => {
 test('each shot accents only the decisive hit and clears before the next shot', () => {
   const { contacts, visible, showFrame, ink, media, film } = mount(false, true);
   visible(1);
-  const hits = [16, 78, 130, 198];
+  const hits = [16, 78, 131, 185, 257, 303];
   assert.deepEqual(Array.from(contacts, cue => cue[0]), hits);
   const first = hits[0];
-  assert.deepEqual(Array.from(contacts, c => c[0] + c[6]), [20, 79, 133, 200]);
+  assert.deepEqual(Array.from(contacts, c => c[0] + c[6]), [20, 79, 133, 187, 258, 306]);
   for (const [i, [frame, , , , , length]] of contacts.entries()) {
     const end = cuts[i + 1]?.[0] ?? frameCount;
     assert.ok(frame > cuts[i][0] && frame + length < end, 'one complete accent inside ' + cuts[i][1]);
@@ -190,7 +195,7 @@ test('a single three-frame ink pose per hit, with no graphics on the resulting f
         assert.equal(ink.panels.length - before, age >= 0 && age < 3 ? 1 : 0);
       }
     }
-    assert.deepEqual(ink.panels.filter((_, i) => i % 3 === 0), [[0, 0], [576, 0], [0, 432], [576, 432]]);
+    assert.deepEqual(ink.panels.filter((_, i) => i % 3 === 0), [[0, 0], [576, 0], [1152, 0], [0, 432], [576, 432], [1152, 432]]);
   }
 });
 

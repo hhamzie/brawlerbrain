@@ -69,3 +69,24 @@ test('both launch buttons offer the same email request without collecting paymen
   assert.doesNotMatch(dialog, /<input|checkout|stripe/i);
   assert.match(home, /train in combat sambo, BJJ and HEMA/);
 });
+
+test('the hero, three chapter pairings and shop fight strip ship with their artwork', () => {
+  const home = readFileSync(join(dist, 'index.html'), 'utf8');
+  const shop = readFileSync(join(dist, 'shop.html'), 'utf8');
+  const hero = home.match(/<figure class="art">[\s\S]*?<\/figure>/)[0];
+  assert.match(hero, /lookdown-six\.webp/);
+  const exchanges = Array.from(home.matchAll(/data-exchange="(\d+)"([^>]*)>/g));
+  assert.deepEqual(exchanges.map(m => [m[1], m[2].includes('hidden')]),
+    [['0', false], ['1', true], ['2', true]]);
+  const strip = shop.split('class="fight-strip"')[1].split('</main>')[0];
+  assert.equal(strip.match(/<img /g).length, 3);
+  const kit = readFileSync(join(dist, 'assets/brawler-brain.svg'), 'utf8');
+  for (const html of [home, shop]) {
+    for (const m of html.matchAll(/src="(assets\/fighters\/[\w-]+\.webp)"/g)) {
+      assert.ok(lstatSync(join(dist, m[1])).size > 0);
+    }
+    for (const m of html.matchAll(/brawler-brain\.svg#(kit-[\w-]+)/g)) {
+      assert.ok(kit.includes('id="' + m[1] + '"'), m[1]);
+    }
+  }
+});

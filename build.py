@@ -13,7 +13,8 @@ if out.exists():
 out.mkdir()
 for path in (
     "index.html", "shop.html", "store.js", "shop.css", "styles.css", "script.js",
-    "film.js", "impact.js", "assets/fighters/lookdown.webp",
+    "film.js", "impact.js", "assets/fighters/lookdown-six.webp",
+    "assets/fighters/counter.webp", "assets/fighters/shoulder-throw.webp",
     "assets/highlights/fights.jpg", "assets/highlights/fights.mp4", "assets/highlights/impact-poses.webp",
     "assets/bottle.webp", "assets/red-softgels.webp", "assets/brain-icon.svg", "assets/brain-icon.png",
     "assets/icons.svg",

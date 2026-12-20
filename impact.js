@@ -4,12 +4,17 @@ const frost = { hot: '#83fffe', edge: '#087aff' };
 const storm = { hot: '#f6b1ff', edge: '#aa42ff' };
 const ember = { hot: '#ffac44', edge: '#ff124c' };
 
+const steel = { hot: '#a0fff6', edge: '#008f88' };
+const mat =   { hot: '#fff072', edge: '#c14a0a' };
+
 // Contact frame at 30 fps, x/y, direction, palette, duration, frames to full compression, final x/y.
 const contacts = [
   [16, 0.315, 0.517, -2.85, sun, 18, 4, 0.327, 0.498],  // Muay Thai
   [78, 0.303, 0.47, 3.056, frost, 18, 1, 0.294, 0.461],  // Boxing
-  [130, 0.748, 0.423, -0.36, storm, 18, 3, 0.724, 0.433],  // MMA
-  [198, 0.365, 0.4, -3.02, ember, 18, 2, 0.327, 0.409]  // Combat sambo
+  [131, 0.341, 0.348, 2.66, steel, 18, 2, 0.285, 0.316],  // HEMA
+  [185, 0.365, 0.4, -3.02, ember, 18, 2, 0.327, 0.409],  // Combat sambo
+  [257, 0.455, 0.841, 1.57, mat, 18, 1, 0.461, 0.843],   // Judo
+  [303, 0.748, 0.423, -0.36, storm, 18, 3, 0.724, 0.433] // MMA
 ];
 
 // All the art is in video pixels, with +X pointing along the strike.
@@ -80,7 +85,7 @@ function discharge(ctx, color, age, peak) {
   }
 }
 
-// The four silhouettes follow the different lines of force.
+// The six silhouettes follow the different lines of force.
 function energy(ctx, color, age, peak) {
   const t = Math.max(0, age - peak);
   const reach = 65 + age * 9 + t * t * 2.1;
@@ -93,7 +98,22 @@ function energy(ctx, color, age, peak) {
     stamp(ctx, path, paper, x, y, angle, sx * .94, sy * .54);
   };
   for (const side of [-1, 1]) {
-    if (color === sun) {
+    if (color === steel) {
+      // A blade glint and a spray of sparks split along the cut.
+      const x = side * reach;
+      const a = side === 1 ? 0 : Math.PI;
+      paint(spear, x, 0, a, 2.7, width * 1.6);
+      paint(spear, x, 12 * side, a + .08, 1.76, width * .75);
+      paint(forkTip, x, 0, a - .25, 1.45, width * 1.35);
+    } else if (color === mat) {
+      // The shock runs across the mat and throws fragments upward.
+      const a = side * Math.PI / 2;
+      paint(fork, 0, side * reach, a, 1.25, side * width);
+      for (let i = 0; i < 4; i++) {
+        paint(chip, -t * (4 + i), side * (reach + i * 48),
+          a + side * (1.1 - i * .26), (3.5 - .6 * i) * width, width * 1.45);
+      }
+    } else if (color === sun) {
       for (let i = 0; i < 2; i++) {
         const a = side * (i * 1.23 - .3 + t * .038);
         paint(fire, Math.cos(a) * reach, Math.sin(a) * reach, a, 1.69 + .05 * t - i * .23, -side * width);
@@ -159,15 +179,15 @@ function createImpactLayer(canvas, video, poses) {
     ctx.save();
     ctx.scale(canvas.width / 960, canvas.height / 720);
     ctx.translate(cx + dx, cy + dy);
-    // Four halftone poses share one 2 × 2 sheet, in chapter order. Preparing
+    // Six halftone poses share one 3 × 2 sheet, in chapter order. Preparing
     // these ahead of time keeps pixel readback off the playback thread.
     const size = 1 + kick;
     ctx.save();
     ctx.scale(size, size);
     if (t >= 0 && t < 3 && poses?.complete && poses.naturalWidth) {
       const panel = contacts.indexOf(cue);
-      const w = poses.naturalWidth / 2, h = poses.naturalHeight / 2;
-      ctx.drawImage(poses, (panel % 2) * w, Math.floor(panel / 2) * h, w, h, -cx, -cy, 960, 720);
+      const w = poses.naturalWidth / 3, h = poses.naturalHeight / 2;
+      ctx.drawImage(poses, (panel % 3) * w, Math.floor(panel / 3) * h, w, h, -cx, -cy, 960, 720);
     } else {
       ctx.drawImage(video, -cx, -cy, 960, 720);
     }

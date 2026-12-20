@@ -6,8 +6,9 @@ const sportName = reel.querySelector('#sport-name');
 const announcement = reel.querySelector('[role="status"]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const paintImpact = window.createImpactLayer?.(reel.querySelector('canvas'), film, reel.querySelector('.impact-poses'));
+const exchanges = reel.querySelectorAll('[data-exchange]');
 const chapters = [
-  [0, 'Muay Thai'], [61, 'Boxing'], [113, 'MMA'], [182, 'Combat sambo']
+  [0, 'Muay Thai'], [61, 'Boxing'], [113, 'HEMA'], [169, 'Combat sambo'], [230, 'Judo'], [286, 'MMA']
 ];
 let chapter = 0;
 let inView = false;
@@ -19,6 +20,9 @@ function setChapter(index) {
   if (chapter === index) return;
   chapter = index;
   sportName.textContent = chapters[index][1];
+  // Each illustration pairs the two consecutive combat sports on screen.
+  const pair = Math.floor(index / 2);
+  for (const scene of exchanges) scene.hidden = Number(scene.dataset.exchange) !== pair;
   count.textContent = (index + 1) + ' / ' + chapters.length;
 }
 

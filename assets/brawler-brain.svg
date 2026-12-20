@@ -59,12 +59,17 @@
       <use xlink:href="#brow" fill="#410c2c" opacity=".47"/>
     </g>
     <!-- Native illustration coordinates keep the marks registered to the seams. -->
+    <g id="kit-shoulder-throw">
+      <use xlink:href="#knit" transform="translate(889 155) rotate(-4) skewX(6) scale(.75 .64)"/>
+      <use xlink:href="#cotton" transform="translate(943 329) rotate(38) skewX(-4) scale(.56 .59)"/>
+    </g>
     <g id="kit-lookdown">
+      <use xlink:href="#knit" transform="translate(1208 242) rotate(29) skewX(-14) scale(.36 .32)"/>
       <use xlink:href="#knit" transform="translate(128 65) rotate(-42) skewX(-9) scale(.49 .39)"/>
-      <use xlink:href="#cotton" transform="translate(412 845) rotate(-12) skewX(-6) scale(.62 .55)"/>
-      <use xlink:href="#leather" transform="translate(668 884) rotate(-12) skewX(-12) scale(.95 .76)"/>
-      <use xlink:href="#cotton" transform="translate(1610 685) rotate(25) skewX(-9) scale(.81 .75)"/>
-      <use xlink:href="#band" transform="translate(1564 101) rotate(-26) skewX(-6) scale(1.37 1.44)"/>
+      <use xlink:href="#cotton" transform="translate(422 864) rotate(-12) skewX(-6) scale(.62 .55)"/>
+      <use xlink:href="#leather" transform="translate(642 875) rotate(-12) skewX(-12) scale(.95 .76)"/>
+      <use xlink:href="#cotton" transform="translate(1529 730) rotate(22) skewX(-9) scale(.71 .62)"/>
+      <use xlink:href="#band" transform="translate(1510 130) rotate(-21) skewX(-6) scale(1.3 1.4)"/>
     </g>
     <g id="kit-cross-counter">
       <use xlink:href="#leather" transform="translate(207 448) rotate(17) skewX(-8) scale(.68 .63)"/>
