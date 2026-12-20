@@ -38,9 +38,11 @@ document.body.insertAdjacentHTML('beforeend', `
           <div>
             <h3>Brawler Brain</h3>
             <p>60 softgels · <span id="bottle-price"></span></p>
-            <label class="cadence">Delivery for all bottles
-              <select id="cadence"><option value="once">Buy once</option><option value="monthly">Monthly</option></select>
-            </label>
+            <fieldset class="cadence">
+              <legend>Delivery for all bottles</legend>
+              <label><input type="radio" name="cadence" value="once">Buy once</label>
+              <label><input type="radio" name="cadence" value="monthly">Monthly</label>
+            </fieldset>
             <div class="controls">
               <div class="stepper" role="group" aria-label="Number of bottles">
                 <button id="less" aria-label="One fewer bottle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#minus"/></svg></button>

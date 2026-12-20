@@ -134,3 +134,12 @@ test('each ingredient links to research and matches both shop amount lists', () 
   }
   assert.match(shop, /<dl class="facts">[\s\S]*?<a href="\.\/#formula">/);
 });
+
+test('the bag exposes both delivery choices as a separate keyboard-accessible group', () => {
+  const store = readFileSync(join(dist, 'store.js'), 'utf8');
+  const group = store.match(/<fieldset class="cadence">([\s\S]+?)<\/fieldset>/)?.[1];
+  assert.ok(group?.includes('<legend>Delivery for all bottles</legend>'));
+  const choices = [...group.matchAll(/<label><input type="radio" name="cadence" value="(\w+)">([^<]+)<\/label>/g)];
+  assert.deepEqual(choices.map(([, value, label]) => [value, label]), [['once', 'Buy once'], ['monthly', 'Monthly']]);
+  assert.doesNotMatch(store, /<select/);
+});

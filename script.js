@@ -4,7 +4,7 @@ const trigger = document.querySelector('.bag');
 const key = 'brawler-brain:bag:v1';
 const prices = { once: 50, monthly: 45 };
 const limit = 200;
-const cadence = bag.querySelector('#cadence');
+const cadence = bag.querySelectorAll('input[name="cadence"]');
 const plans = document.querySelectorAll('input[name="plan"]');
 const confirmPlan = document.querySelector('.plan-change');
 let previewPlan = 'once';
@@ -13,7 +13,7 @@ let plan = 'once';
 
 function setPlan(value) {
   plan = value === 'monthly' ? 'monthly' : 'once';
-  cadence.value = plan;
+  for (const option of cadence) option.checked = option.value === plan;
   previewPlan = plan;
   for (const option of plans) option.checked = option.value === plan;
 }
@@ -134,6 +134,7 @@ function changePlan(nextPlan, extra = 0) {
   confirmPlan.returnValue = '';
   confirmPlan.addEventListener('close', () => {
     if (confirmPlan.returnValue === 'apply') apply();
+    if (!extra) bag.querySelector('.cadence :checked').focus();
   }, { once: true });
   confirmPlan.showModal();
 }
@@ -144,11 +145,13 @@ for (const option of plans) {
     selectCount(pick);
   });
 }
-cadence.addEventListener('change', () => {
-  const nextPlan = cadence.value;
-  cadence.value = plan;
-  changePlan(nextPlan);
-});
+for (const option of cadence) {
+  option.addEventListener('change', () => {
+    // Keep the current selection until the whole-bag switch is confirmed.
+    for (const choice of cadence) choice.checked = choice.value === plan;
+    changePlan(option.value);
+  });
+}
 restore();
 window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
 trigger.addEventListener('click', () => bag.showModal());
