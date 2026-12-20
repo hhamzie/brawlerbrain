@@ -16,70 +16,79 @@ h1{font-size:clamp(42px,6vw,78px);letter-spacing:-.03em}
 h1 span{color:#ef367c}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:24px;border-bottom:3px solid}
 header p{margin-top:12px;max-width:46em}
-header img{width:34%;border-radius:14px;border:2px solid;transform:rotate(1deg)}
+header svg{width:34%;border-radius:14px;border:2px solid;transform:rotate(1deg)}
 section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:28px}
-article svg,.group{display:block;width:100%;background:#ffdfeb;border:2px solid;border-radius:12px;aspect-ratio:1.5}
-.group{object-fit:contain;background:#f7cbdd}
+use[href*="#kit-"]{mix-blend-mode:hard-light}
+article svg{display:block;width:100%;background:#ffdfeb;border:2px solid;border-radius:12px;aspect-ratio:1.5}
+.group{background:#f7cbdd}
 h2{margin:12px 0 6px}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 article p{font-size:15px}
 aside{border-top:2px solid;margin-top:32px;padding-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-figure img{display:block;width:100%;height:144px;object-fit:contain;object-position:center bottom}
+figure svg{display:block;width:100%;height:144px;}
 figcaption{border-top:1px solid #74385766;text-align:center;font-weight:750;font-size:14px;padding-top:8px}
-@media(max-width:850px){main{padding:24px}section,aside{grid-template-columns:repeat(2,minmax(0,1fr))}header{display:block}header img{width:100%;margin-top:20px}}
-@media(max-width:500px){main{padding:18px}h2{font-size:22px}section,aside{gap:20px 14px}article p,figcaption{font-size:13px}figure img{height:95px}}
+@media(max-width:850px){main{padding:24px}section,aside{grid-template-columns:repeat(2,minmax(0,1fr))}header{display:block}header svg{width:100%;margin-top:20px}}
+@media(max-width:500px){main{padding:18px}h2{font-size:22px}section,aside{gap:20px 14px}article p,figcaption{font-size:13px}figure svg{height:95px}}
 @media print{main{padding:0}body{print-color-adjust:exact}article,figure{break-inside:avoid}section,aside{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="cast">
+      <image href="../assets/fighters/lineup.webp" width="1278" height="1230"/>
+      <use href="../assets/brawler-brain.svg#kit-lineup"/>
+    </g>
+  </defs>
+</svg>
 <main>
   <header>
     <div>
       <h1>Brawler Brain<span>.</span></h1>
       <p><b>Fighter reference / Original seven</b></p>
-      <p>Keep each face, build, hairstyle and kit consistent. Use clean plum outlines, flat cel shadows and expressive poses. Pair different sports in every exchange.</p>
+      <p>Keep each face, build, hairstyle and kit consistent. Fit a small tone-on-tone mark to the seams of each fighter’s gear. Use clean plum outlines, flat cel shadows and expressive poses. Pair different sports in every exchange.</p>
     </div>
-    <img src="../assets/fighters/lookdown.webp" alt="The five fighters in the low angle hero shot">
+    <svg role="img" aria-label="The five fighters in the low angle hero shot" viewBox="0 0 1683 935"><image href="../assets/fighters/lookdown.webp" width="1683" height="935"/><use href="../assets/brawler-brain.svg#kit-lookdown"/></svg>
   </header>
   <section aria-label="Cast">
     <article>
-      <svg role="img" aria-label="Boxer" viewBox="402 545 608 405"><image href="../assets/fighters/lineup.webp" width="1278" height="1230"/></svg>
+      <svg role="img" aria-label="Boxer" viewBox="402 560 608 405"><use href="#cast"/></svg>
       <h2>Boxing</h2><p>Deep cobalt curls with a loose forelock. Hot pink gloves, white cuffs and plum trunks.</p>
     </article>
     <article>
-      <svg role="img" aria-label="Muay Thai fighter" viewBox="40 339 497 331"><image href="../assets/fighters/lineup.webp" width="1278" height="1230"/></svg>
+      <svg role="img" aria-label="Muay Thai fighter" viewBox="10 339 497 331"><use href="#cast"/></svg>
       <h2>Muay Thai</h2><p>Copper ponytail, braided pink mongkhon and tassel. Plum top, white wraps or white gloves.</p>
     </article>
     <article>
-      <svg role="img" aria-label="Kickboxer" viewBox="382 0 316 211"><image href="../assets/fighters/lineup.webp" width="1278" height="1230"/></svg>
+      <svg role="img" aria-label="Kickboxer" viewBox="382 0 316 211"><use href="#cast"/></svg>
       <h2>Kickboxing</h2><p>High golden ponytail, swept bangs and pink tie. Pink gloves, plum shorts and white ankle wraps.</p>
     </article>
     <article>
-      <svg role="img" aria-label="MMA fighter" viewBox="70 44 330 220"><image href="../assets/fighters/lineup.webp" width="1278" height="1230"/></svg>
+      <svg role="img" aria-label="MMA fighter" viewBox="54 64 330 220"><use href="#cast"/></svg>
       <h2>MMA</h2><p>Black buzz cut, sharp hairline and broad shoulders. Dark fingerless gloves and plum shorts.</p>
     </article>
     <article>
-      <svg role="img" aria-label="Masked HEMA fencer" viewBox="344 151 394 263"><image href="../assets/fighters/lineup.webp" width="1278" height="1230"/></svg>
+      <svg role="img" aria-label="Masked HEMA fencer" viewBox="344 151 394 263"><use href="#cast"/></svg>
       <h2>HEMA</h2><p>Black mesh mask with a pink rim. Keep the face hidden. Quilted burgundy jacket and one straight longsword.</p>
     </article>
     <article>
-      <svg role="img" aria-label="Judoka" viewBox="817 303 460 307"><image href="../assets/fighters/lineup.webp" width="1278" height="1230"/></svg>
+      <svg role="img" aria-label="Judoka" viewBox="817 303 460 307"><use href="#cast"/></svg>
       <h2>Judo</h2><p>Violet high bun and straight bangs. White gi, black belt and bare hands.</p>
     </article>
     <article>
-      <svg role="img" aria-label="Combat sambo fighter" viewBox="745 50 370 247"><image href="../assets/fighters/lineup.webp" width="1278" height="1230"/></svg>
+      <svg role="img" aria-label="Combat sambo fighter" viewBox="745 50 370 247"><use href="#cast"/></svg>
       <h2>Combat sambo</h2><p>Short silver spikes above red headgear. Red jacket, shorts, boots and open finger gloves.</p>
     </article>
     <article>
-      <a href="../assets/fighters/lineup.webp"><img class="group" src="../assets/fighters/lineup.webp" alt="Full resolution lineup"></a>
+      <a href="../assets/fighters/lineup.webp"><svg class="group" role="img" aria-label="Full resolution lineup" viewBox="0 0 1278 1230"><use href="#cast"/></svg></a>
       <h2>The lineup</h2><p>Use the group portrait for faces and color. Use the exchanges below for proportions and movement.</p>
     </article>
   </section>
   <aside aria-label="Pose references">
-    <figure><a href="../assets/fighters/duck.webp"><img src="../assets/fighters/duck.webp" alt="High kick and duck"></a><figcaption>Kickboxing × Boxing</figcaption></figure>
-    <figure><a href="../assets/fighters/single-leg.webp"><img src="../assets/fighters/single-leg.webp" alt="Sword cut and single leg takedown"></a><figcaption>HEMA × Combat sambo</figcaption></figure>
-    <figure><a href="../assets/fighters/slip.webp"><img src="../assets/fighters/slip.webp" alt="Elbow strike and slip"></a><figcaption>MMA × Muay Thai</figcaption></figure>
-    <figure><a href="../assets/fighters/dodge.webp"><img src="../assets/fighters/dodge.webp" alt="Dodge and punch"></a><figcaption>Judo × Combat sambo</figcaption></figure>
+    <figure><a href="../assets/fighters/duck.webp"><svg preserveAspectRatio="xMidYMax meet" role="img" aria-label="High kick and duck" viewBox="0 0 1487 1058"><image href="../assets/fighters/duck.webp" width="1487" height="1058"/><use href="../assets/brawler-brain.svg#kit-duck"/></svg></a><figcaption>Kickboxing × Boxing</figcaption></figure>
+    <figure><a href="../assets/fighters/single-leg.webp"><svg preserveAspectRatio="xMidYMax meet" role="img" aria-label="Sword cut and single leg takedown" viewBox="0 0 1512 1040"><image href="../assets/fighters/single-leg.webp" width="1512" height="1040"/><use href="../assets/brawler-brain.svg#kit-single-leg"/></svg></a><figcaption>HEMA × Combat sambo</figcaption></figure>
+    <figure><a href="../assets/fighters/slip.webp"><svg preserveAspectRatio="xMidYMax meet" role="img" aria-label="Elbow strike and slip" viewBox="0 0 1779 884"><image href="../assets/fighters/slip.webp" width="1779" height="884"/><use href="../assets/brawler-brain.svg#kit-slip"/></svg></a><figcaption>MMA × Muay Thai</figcaption></figure>
+    <figure><a href="../assets/fighters/dodge.webp"><svg preserveAspectRatio="xMidYMax meet" role="img" aria-label="Dodge and punch" viewBox="0 0 1536 1024"><image href="../assets/fighters/dodge.webp" width="1536" height="1024"/><use href="../assets/brawler-brain.svg#kit-dodge"/></svg></a><figcaption>Judo × Combat sambo</figcaption></figure>
   </aside>
 </main>
 </body>

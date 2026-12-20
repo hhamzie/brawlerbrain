@@ -96,7 +96,7 @@ h1 span:first-child { display: block; font-size: 1.91em; line-height: .9; }
 .label-count { top: 88%; width: 100%; color: #ffb0c9; font-size: 3.75cqw; font-weight: 800; letter-spacing: .05em; }
 
 .faq .wrap { display: grid; grid-template-columns: 51% 43%; gap: 6%; align-items: center; }
-.food { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.food { width: 100%; height: auto; aspect-ratio: 1; }
 h3, .subtotal { font-size: clamp(20px, 1.85vw, 28px); font-weight: 850; line-height: 1.15; letter-spacing: -.04em; }
 strong { color: var(--berry); font-size: clamp(17px, 1.5vw, 23px); white-space: nowrap; font-weight: 800; }
 small { font-size: .68em; }
@@ -227,8 +227,11 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
   .launch-note { text-align: center; }
 }
 .art { position: relative; grid-area: 1 / 2 / 3 / 3; align-self: center; width: 100%; aspect-ratio: 1.61; margin-block: 28px; }
-.lookdown, .exchange, .dodge, .single-leg { height: auto; }
-.lookdown { position: absolute; width: 89%; top: 7%; right: -2%; border-radius: 16px; border: 3px solid var(--ink); box-shadow: 5px 6px 0 var(--ink); transform: rotate(2deg); }
+.fighter { position: relative; display: block; isolation: isolate; }
+.fighter img { width: 100%; height: auto; }
+.fighter > svg { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: hard-light; pointer-events: none; }
+.fighter.food img { height: 100%; object-fit: contain; }
+.lookdown { position: absolute; overflow: hidden; width: 89%; top: 7%; right: -2%; border-radius: 16px; border: 3px solid var(--ink); box-shadow: 5px 6px 0 var(--ink); transform: rotate(2deg); }
 .art .bottle { width: 30%; left: -4%; bottom: -1%; }
 .softgels { position: absolute; height: auto; pointer-events: none; }
 .art .softgels { width: 17%; left: 21%; bottom: -3%; }
