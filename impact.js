@@ -1,17 +1,15 @@
 // The reel and its transparent overlay share the same 4:3 frame.
 // Each row specifies a 30 fps contact frame, position, strike angle, art and duration.
 const contacts = [
-  [21, .29, .49, -2.91, spray, 11],     // Muay Thai high kick
-  [84, .315, .319, -2.97, snap, 8],     // Combat sambo counter
-  [142, .42, .46, -.35, scythe, 9],     // Kickboxing high kick
-  [191, .724, .448, -.4, pressure, 10]  // MMA head kick
+  [17, .298, .506, -2.91, spray, 10],   // Muay Thai high kick
+  [70, .29, .476, -3.04, cross, 8],      // Boxing counter at ringside
+  [115, .734, .432, -.4, pressure, 9],   // MMA head kick
+  [174, .352, .385, -2.97, snap, 8]      // Combat sambo counter
 ];
 
 const plum = '#2b0e26', ivory = '#fff9e7', pink = '#ff4f91', gold = '#ffbc38';
 const flick = new Path2D('M0 0Q24 -3 56 -2L100 0L84 2L93 3Q54 6 0 0');
-const curve = new Path2D('M-103 -75Q-23 -38 0 5Q-26 -55 -103 -75');
-const star = new Path2D('M-95 0Q-3 -4 0 -12L5 -67L10 -10Q13 -3 89 0Q14 4 8 8L3 79L-1 14Q-4 3 -95 0');
-const edge = new Path2D('M-216 60C-75 -16 16 -18 117 -9L84 -5L140 -2C8 -1 -71 3 -216 60');
+const shard = new Path2D('M0 0L36 -6L32 -2L94 -10L56 -3L64 -1L25 4Z');
 const crescent = new Path2D('M-36 -128Q39 -71 36 -12L41 -36Q46 44 -30 112Q38 29 16 -45L25 -31Q11 -85 -36 -128');
 const bolt = new Path2D('M-126 -19L-48 -20L-57 -6L4 -16L-2 -4L92 -27L77 -12L152 -34L60 1L69 -10L-23 14L-16 1L-79 7L-66 -9Z');
 
@@ -25,57 +23,50 @@ function mark(ctx, shape, color, x, y, sx, sy, angle = 0) {
   ctx.restore();
 }
 
-// Follow the spray already in the Muay Thai footage, fanning up off the jaw.
+// Extend the real plume of sweat above the head, leaving the strike in view.
 function spray(ctx, p) {
-  if (p < .3) {
-    mark(ctx, curve, plum, 4, 0, 1.8, .53, .06);
-    mark(ctx, curve, ivory, 5, 1, 1.85, .54, .06);
-  }
-  for (let i = 0; i < 35; i++) {
-    const a = .1 + (i * 1.6316 % 2.64);
-    const distance = (34 + i * 67 % 175) * Math.sqrt(p + .05);
-    const x = distance * Math.cos(a), y = distance * Math.sin(a) - p * p * 61;
-    const radius = (1 - p) * (i % 4 + 1);
-    mark(ctx, flick, i % 5 ? ivory : '#ffc2dd', x, y, radius * .109, radius * .23, a);
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, 2 * Math.PI);
-    ctx.fillStyle = ivory;
-    ctx.fill();
+  for (let i = 0; i < 28; i++) {
+    const a = .34 + (i * 1.6316 % 1.88);
+    const distance = 62 + i * 29 % 46 + (39 + i * 67 % 92) * Math.sqrt(p);
+    const x = distance * Math.cos(a), y = distance * Math.sin(a);
+    const size = (1 - p) * (i % 5 + 1);
+    mark(ctx, flick, i % 5 ? ivory : '#ffc2dd', x, y, size * .046, size * .119, a);
   }
 }
 
-// Two long, tapering brush strokes follow the arc of the shin.
-function scythe(ctx, p) {
-  ctx.scale(.84, .84);
-  const x = 148 * p, size = Math.max(0, 1 - p * 1.35);
-  mark(ctx, edge, plum, x - 9, 2, 1.05, 1.4 * size, .04);
-  mark(ctx, edge, gold, x - 6, 0, 1.06, 1.22 * size, .04);
-  mark(ctx, edge, ivory, x, 0, 1, size, .04);
-  mark(ctx, edge, ivory, x + 11, 17 + p * 42, .69, .7 * size, -.17);
-  mark(ctx, star, ivory, x, 0, size * .48, size * .93, -.12);
+// Short ink splinters open out from the glove.
+function cross(ctx, p) {
+  for (let i = 0; i < 13; i++) {
+    const a = i * .49 + .13;
+    const r = 54 + (39 + i * 19 % 41) * p;
+    const x = r * Math.cos(a), y = r * Math.sin(a);
+    const length = (.43 + i * 31 % 54 / 100) * (1 - p * p);
+    mark(ctx, shard, plum, x + 1, y + 1, length, 1.38 - p, a);
+    mark(ctx, shard, i % 3 ? ivory : gold, x, y, length, 1.08 - p, a);
+  }
 }
 
-// A bent double wave rolls through the raised guard.
+// The wave travels past the guard as the fighter recoils.
 function pressure(ctx, p) {
   for (let i = 0; i < 2; i++) {
-    const q = p - i * .19;
+    const q = p - i * .22;
     if (q < 0) continue;
-    const x = q * 108, h = .45 + 1.18 * q, w = 1 - q;
+    const x = 68 + q * 120, h = .55 + .77 * q, w = 1 - q;
     mark(ctx, crescent, plum, x + 3, 0, w, h);
     mark(ctx, crescent, i ? pink : ivory, x, 0, w, h);
-    mark(ctx, crescent, ivory, x - 22, -6, -.36 * w, h * .71);
+    mark(ctx, crescent, ivory, x - 8, -6, -.28 * w, h * .71);
   }
 }
 
-// Broken lightning follows the sudden sideways snap of the red headguard.
+// Lightning splits above and below the red headguard.
 function snap(ctx, p) {
-  ctx.scale(.62, .54);
-  const dx = p * 123, h = 1 - p;
-  mark(ctx, bolt, plum, dx, 1, 1.06, h * 1.5, .22);
-  mark(ctx, bolt, pink, dx, 0, 1, h * 1.2, .22);
-  mark(ctx, bolt, ivory, dx, 0, .97, h * .7, .22);
-  mark(ctx, bolt, ivory, dx - 14, -25 - 48 * p, .6, h * .64, -.11);
-  mark(ctx, bolt, pink, dx + 9, 18 + 60 * p, .64, -h * .7, .34);
+  for (const side of [-1, 1]) {
+    const x = 36 + p * 107, y = side * (69 + p * 40);
+    const sx = .68 - p * .33, sy = side * (1 - p);
+    mark(ctx, bolt, plum, x, y + 1, sx, sy, side * .22);
+    mark(ctx, bolt, pink, x, y, sx, sy * .8, side * .22);
+    mark(ctx, bolt, ivory, x, y, sx * .99, sy * .43, side * .22);
+  }
 }
 
 // Ink at the edges converges on the hit, keeping the middle of the shot clear.
@@ -86,7 +77,7 @@ function speedLines(ctx, x, y, angle, p) {
     const edgeX = (dx > 0 ? 1 - x : x) * 480 / Math.abs(dx);
     const edgeY = (dy > 0 ? 1 - y : y) * 360 / Math.abs(dy);
     const edge = Math.min(edgeX, edgeY);
-    const r = Math.max(84, edge * (.51 + i * 23 % 37 / 100 + p * .6));
+    const r = Math.max(95, edge * (.56 + i * 23 % 37 / 100 + p * .63));
     if (r >= edge) continue;
     const w = i % 4 ? .55 : 1.8;
     mark(ctx, flick, plum, dx * r, dy * r + 1, 3, w + .6, a);
@@ -115,11 +106,11 @@ function createImpactLayer(canvas) {
       ctx.globalAlpha = .85 * (1 - age / 5);
       speedLines(ctx, x, y, angle, p);
     }
-    // Leave the first two contact frames clear so the strike reads before the accent.
+    // Edge lines lead by two frames. The accents travel away from the point of contact.
     if (age >= 2) {
       ctx.rotate(angle);
       ctx.globalAlpha = 1 - p * p;
-      draw(ctx, p);
+      draw(ctx, (age - 2) / (duration - 2));
     }
     ctx.restore();
     painted = true;

@@ -6,6 +6,9 @@ import { runInNewContext } from 'node:vm';
 const effects = readFileSync(new URL('../impact.js', import.meta.url), 'utf8');
 const source = readFileSync(new URL('../film.js', import.meta.url), 'utf8');
 
+const cuts = [[0, 'Muay Thai'], [53, 'Boxing'], [97, 'MMA'], [158, 'Combat sambo']];
+const frameCount = 211;
+
 function mount(reducedMotion, frameCallbacks = false) {
   const target = () => new EventTarget();
   const film = Object.assign(target(), {
@@ -120,7 +123,6 @@ test('the video accepts Space and Enter without a separate playback button', () 
 });
 
 test('sport and count follow all four cuts and wrap with the video', () => {
-  const cuts = [[0, 'Muay Thai'], [65, 'Combat sambo'], [126, 'Kickboxing'], [172, 'MMA']];
   for (const frameCallbacks of [true, false]) {
     const { film, sport, count, visible, showFrame } = mount(false, frameCallbacks);
     visible(1);
@@ -140,9 +142,13 @@ test('sport and count follow all four cuts and wrap with the video', () => {
 test('each shot accents only the decisive hit and clears before the next shot', () => {
   const { contacts, visible, showFrame, ink, media, film } = mount(false, true);
   visible(1);
-  const hits = [21, 84, 142, 191];
+  const hits = [17, 70, 115, 174];
   assert.deepEqual(Array.from(contacts, cue => cue[0]), hits);
   const first = hits[0];
+  for (const [i, [frame, , , , , length]] of contacts.entries()) {
+    const end = cuts[i + 1]?.[0] ?? frameCount;
+    assert.ok(frame > cuts[i][0] && frame + length < end, 'one complete accent inside ' + cuts[i][1]);
+  }
   showFrame(first - 1);
   assert.equal(ink.visible, false);
   for (const [start, x, y, angle, , duration] of contacts) {

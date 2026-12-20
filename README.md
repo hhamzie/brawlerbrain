@@ -12,7 +12,7 @@ Use the [fighter reference](art-direction/fighters.html) and `assets/fighters/li
 
 ## Footage
 
-One muted 30 fps video loops through Muay Thai, combat sambo, kickboxing and MMA. Each shot shows one decisive hit and its immediate reaction. Keep at most two setup strikes leading directly to that hit. It starts when at least half the picture is visible. Click, tap or press Space or Enter on the video to pause and resume. Opening a dialog, leaving the page or scrolling out of view pauses playback. With reduced motion, the poster waits for an explicit start and the impact graphics stay off.
+One muted 30 fps video loops through Muay Thai, boxing, MMA and combat sambo. Each shot shows one decisive hit and its immediate reaction. Keep at most two setup strikes leading directly to that hit. It starts when at least half the picture is visible. Click, tap or press Space or Enter on the video to pause and resume. Opening a dialog, leaving the page or scrolling out of view pauses playback. With reduced motion, the poster waits for an explicit start and the impact graphics stay off.
 
 When recutting the reel, update the sport boundaries in `film.js` and the contact frames in `impact.js` together. Coordinates are fractions of the full 4:3 frame and angles are in radians. Keep the poster aligned with the opening shot. After building, test the player with a server that supports HTTP byte ranges.
 
