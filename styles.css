@@ -244,7 +244,15 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .story { margin-bottom: 14px; text-align: left; }
 .story h2 { font-size: clamp(34px, 3.6vw, 56px); }
 .story p, .launch-invite p { font-size: clamp(16px, 1.34vw, 20px); margin-top: 10px; line-height: 1.46; }
-.exchange { width: 78%; margin: auto; border-bottom: 3px solid var(--ink); }
+.exchange { width: 88%; margin: 20px auto 0; border-bottom: 3px solid var(--ink); }
+.exchange::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#ef367c4d 1px, transparent 1.3px) 0 0 / 5px 5px, var(--blush);
+  clip-path: polygon(0 33%, 100% 10%, 100% 100%, 0 100%);
+}
 #sport-name { margin-top: 18px; text-align: center; font-size: clamp(30px, 3.6vw, 52px); white-space: nowrap; }
 #sport-name::after { content: "."; color: var(--pink); }
 @media (max-width: 760px) {
@@ -255,7 +263,7 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
   .story p { text-wrap: pretty; }
   #sport-name { order: -1; margin: 0 0 12px; font-size: clamp(26px, 8vw, 38px); }
   .scene figcaption { font-size: 13px; }
-  .reel-side .exchange { width: min(72%, 290px); margin: 12px auto; }
+  .reel-side .exchange { width: min(88%, 350px); margin: 16px auto 8px; }
 }
 @media (max-width: 1100px) and (min-width: 761px) {
   .stage { grid-template-columns: 42% 58%; }
@@ -278,7 +286,7 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
   .guard { border-width: 2px; box-shadow: 3px 4px 0 var(--ink); border-radius: 11px; }
 }
 .ink-filter { position: absolute; }
-.intro .fighter, .exchange, .single-leg, .double-leg, .dodge { filter: url(#clean-ink); }
+.intro .fighter img, .exchange img, .single-leg, .back-flex img, .challenge img { filter: url(#clean-ink); }
 .cadence { display: block; font-size: 14px; font-weight: 700; }
 .cadence select { display: block; font: inherit; font-size: 16px; color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 8px; padding: 8px; margin: 4px 0 14px; width: 100%; }
 
@@ -286,8 +294,8 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .intro { display: grid; grid-template-columns: 1fr 48% 1fr; align-items: center; gap: 4%; text-align: center; }
 .intro h2 { font-size: clamp(43px, 4.9vw, 72px); }
 .intro .targets { font-weight: 750; color: var(--berry); font-size: clamp(14px, 1.1vw, 16px); }
-.intro .fighter { width: 100%; height: auto; max-width: 185px; justify-self: center; }
-.intro .fighter:first-child { max-width: 208px; }
+.intro .fighter { width: 88%; max-width: 196px; justify-self: center; }
+.intro .fighter:first-child { width: 100%; max-width: 222px; }
 .intro p { font-size: clamp(15px, 1.24vw, 18px); margin: 14px auto 0; text-wrap: balance; }
 .ingredients { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(24px, 3vw, 46px) 0 0; list-style: none; }
 .ingredients li { padding-inline: clamp(12px, 1.3vw, 23px); text-align: center; }
@@ -310,10 +318,15 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 #launch .launch-help { font-size: 15px; overflow-wrap: anywhere; }
 #launch > a:last-child { font-size: 15px; font-weight: 750; }
 
-.dodge { width: 115%; align-self: end; margin-inline: -7.5%; }
-.single-leg, .double-leg { order: 1; width: min(20%, 208px); }
-.double-leg { width: min(16%, 164px); }
+.challenge { width: 115%; align-self: end; margin-inline: -7.5%; }
+.single-leg, .back-flex { order: 1; width: min(20%, 208px); }
+.back-flex { align-self: end; margin-bottom: -18px; }
 footer .wrap { padding-block: 18px; }
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .home-footer .wrap { gap: 2vw; }
+  .home-footer .wrap > a { white-space: nowrap; }
+}
 
 @media (max-width: 1070px) {
   .formula { padding-bottom: 24px; }
@@ -325,7 +338,7 @@ footer .wrap { padding-block: 18px; }
   .amount { flex-direction: row; flex-wrap: wrap; gap: 4px 10px; }
   .amount h3 { font-size: 21px; }
   .ingredients p { font-size: 16px; margin-top: 4px; }
-  .dodge { width: 121%; margin-left: -10%; }
+  .challenge { width: 121%; margin-left: -10%; }
 }
 
 @media (max-width: 760px) {
@@ -336,20 +349,20 @@ footer .wrap { padding-block: 18px; }
   .intro h2 { font-size: clamp(37px, 11vw, 54px); }
   .launch-invite { flex-direction: column; text-align: center; }
   .intro p { margin-top: 10px; }
-  .intro .fighter { max-width: 136px; width: 82%; }
-  .intro .fighter:first-child { max-width: 154px; width: 93%; justify-self: end; }
+  .intro .fighter { max-width: 152px; }
+  .intro .fighter:first-child { max-width: 172px; justify-self: end; }
   .intro .fighter:last-child { justify-self: start; }
   .ingredients p { margin-top: 6px; }
   .ingredients li { gap: 4%; grid-template-columns: min(22%, 94px) 1fr; padding: 17px 0; }
   .ingredients p { font-size: 15px; }
   .amount h3 { font-size: 19px; }
   .amount strong { font-size: 16px; }
-  .dodge { width: min(95%, 420px); margin: 12px auto 0; }
+  .challenge { width: min(95%, 420px); margin: 12px auto 0; }
   footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 7px 18px; padding-block: 20px; }
   footer .brand { margin-bottom: 4px; }
   footer .wrap > a:not(.brand) { min-height: 30px; display: flex; align-items: center; }
-  .single-leg, .double-leg { width: min(36vw, 180px); grid-area: 1 / 2 / 5 / 3; }
-  .double-leg { grid-row: 1 / 4; width: min(33vw, 144px); }
+  .single-leg, .back-flex { width: min(36vw, 180px); grid-area: 1 / 2 / 5 / 3; }
+  .back-flex { grid-row: 1 / 6; justify-self: end; width: min(40vw, 200px); margin-bottom: -20px; }
 }
 @media (max-width: 365px) {
   .amount h3 { font-size: 17px; }
@@ -360,5 +373,6 @@ footer .wrap { padding-block: 18px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 410px) {
   .footer-contact { grid-column: 1 / -1; }
-  .single-leg, .double-leg { grid-row: 2 / 5; justify-self: end; }
+  .single-leg { grid-row: 2 / 5; justify-self: end; }
+  .back-flex { grid-row: 2 / 6; }
 }

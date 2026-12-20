@@ -71,17 +71,16 @@ dl { margin: 0; }
 .plans input { accent-color: var(--berry); margin: 0; width: 16px; height: 16px; }
 .plans span { grid-column: 2; font-size: 14px; font-weight: 500; }
 .purchase { margin-top: 14px; }
-.slip { grid-column: 2; width: min(56%, 285px); align-self: end; justify-self: center; }
+.approach { grid-column: 2; width: min(62%, 276px); align-self: end; justify-self: center; }
 .product-page { row-gap: 16px; grid-template-rows: min-content auto; }
 .info { grid-area: 1/2/2/3; }
 .gallery { grid-row: 1 / 3; }
 @media (max-width: 760px) {
-  .slip { align-self: center; }
+  .approach { align-self: center; }
   .info { width: 100%; }
   .plans label { padding: 11px 8px; font-size: 15px; gap: 0 6px; }
   .plans span { font-size: 13px; }
 }
-.slip { border-bottom: 3px solid var(--ink); }
 @media (max-width: 480px) {
   .add { white-space: nowrap; flex-wrap: wrap; }
 }

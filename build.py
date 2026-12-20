@@ -18,7 +18,7 @@ for path in (
     "assets/bottle.webp", "assets/red-softgels.webp", "assets/brain-icon.svg", "assets/brain-icon.png",
     "assets/icons.svg",
     *(f"assets/ingredients/{name}.webp" for name in ("salmon-judo", "fish", "turmeric-muay-thai", "algae-longsword", "sunflower-combat-sambo")),
-    *(f"assets/fighters/{name}.webp" for name in ("counter", "duck", "single-leg", "dodge", "slip", "long-guard", "side-kick", "double-leg")),
+    *(f"assets/fighters/{name}.webp" for name in ("cross-counter", "duck", "single-leg", "challenge", "approach", "sword-point", "axe-kick", "back-flex")),
     "assets/fonts/lilita-one.woff2", "assets/fonts/lilitaone-OFL.txt",
     "assets/brawler-brain.svg", "assets/fonts/barlow-semi-800.woff2",
     "assets/fonts/barlow-OFL.txt", "assets/fonts/dm-sans.woff2", "assets/fonts/dmsans-OFL.txt",

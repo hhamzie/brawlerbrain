@@ -66,6 +66,31 @@
       <use xlink:href="#cotton" transform="translate(1610 685) rotate(25) skewX(-9) scale(.81 .75)"/>
       <use xlink:href="#band" transform="translate(1564 101) rotate(-26) skewX(-6) scale(1.37 1.44)"/>
     </g>
+    <g id="kit-cross-counter">
+      <use xlink:href="#leather" transform="translate(207 448) rotate(17) skewX(-8) scale(.68 .63)"/>
+      <use xlink:href="#cotton" transform="translate(939 472) rotate(-14) scale(.61 .57)"/>
+    </g>
+    <!-- A hand-lettered ゴ, repeated in the space around each standoff. -->
+    <g id="rumble">
+      <path fill="#f85493" d="M4 31L92 22 77 99 52 102 53 95 0 104 4 85 58 77 64 47 7 54Z"/>
+      <path fill="#38102d" d="M6 25L92 17 74 93 53 96 54 89 2 98 4 79 59 72 65 41 9 48ZM61 4L72 1 79 14 69 16ZM81 1L92 0 98 12 88 15Z"/>
+    </g>
+    <g id="kit-challenge">
+      <use xlink:href="#cotton" transform="translate(746 544) rotate(-22) skewX(8) scale(.86)"/>
+      <use xlink:href="#band" transform="translate(922 135) rotate(10) skewX(6) scale(1.17 1.26)"/>
+      <use xlink:href="#rumble" transform="translate(23 102) rotate(-19) scale(.98)"/>
+      <use xlink:href="#rumble" transform="translate(165 52) rotate(-9) scale(.73)"/>
+      <use xlink:href="#rumble" transform="translate(1106 30) rotate(9) scale(.72)"/>
+      <use xlink:href="#rumble" transform="translate(1242 74) rotate(16) scale(.98)"/>
+    </g>
+    <g id="kit-approach">
+      <use xlink:href="#knit" transform="translate(267 254) rotate(-17) skewX(-8) scale(.46 .42)"/>
+      <use xlink:href="#knit" transform="translate(658 195) rotate(8) scale(.31 .29)"/>
+      <use xlink:href="#rumble" transform="translate(4 88) rotate(-21) scale(.71)"/>
+      <use xlink:href="#rumble" transform="translate(82 31) rotate(-14) scale(.51)"/>
+      <use xlink:href="#rumble" transform="translate(463 46) rotate(7) scale(.53)"/>
+      <use xlink:href="#rumble" transform="translate(792 220) rotate(15) scale(.71)"/>
+    </g>
     <g id="kit-counter">
       <use xlink:href="#knit" transform="translate(282 362) rotate(-13) skewX(-8) scale(.37 .4)"/>
       <use xlink:href="#leather" transform="translate(933 432) rotate(18) skewX(-6) scale(.56 .51)"/>
