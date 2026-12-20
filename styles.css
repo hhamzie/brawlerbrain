@@ -364,7 +364,7 @@ footer .wrap { padding-block: 18px; }
   footer .brand { margin-bottom: 4px; }
   footer .wrap > a:not(.brand) { min-height: 30px; display: flex; align-items: center; }
   .approach, .back-flex { width: min(36vw, 180px); grid-area: 1 / 2 / 5 / 3; }
-  .back-flex { grid-row: 1 / 6; justify-self: end; width: min(40vw, 200px); margin-bottom: -20px; }
+  .back-flex { grid-row: 1 / 5; justify-self: end; width: min(40vw, 200px); margin-bottom: -20px; }
 }
 @media (max-width: 365px) {
   .amount h3 { font-size: 17px; }
@@ -376,5 +376,5 @@ footer .wrap { padding-block: 18px; }
 @media (max-width: 410px) {
   .footer-contact { grid-column: 1 / -1; }
   .approach { grid-row: 2 / 5; justify-self: end; }
-  .back-flex { grid-row: 2 / 6; }
+  .back-flex { grid-row: 2 / 5; }
 }
