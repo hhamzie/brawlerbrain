@@ -149,6 +149,7 @@ footer .wrap { padding-block: 36px; }
 @media (max-width: 1050px) {
   .wrap { width: 89%; }
   .stage { grid-template-columns: 50% 50%; }
+  h1 { font-size: 7.05vw; }
   .intro { max-width: 95%; }
   .ing-top h3, .ing-top strong { font-size: 23px; }
   h2 { font-size: 62px; }
