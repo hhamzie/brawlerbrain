@@ -1,7 +1,13 @@
 # Brawler Brain
 
-The static concept site for [brawlerbrain.com](https://brawlerbrain.com). The formula and packaging are under development. This site does not take orders.
+The static concept site for [brawlerbrain.com](https://brawlerbrain.com). The proposed formula and packaging are in development. This site does not take orders.
 
-To preview locally, run `python3 -m http.server 4173 --bind 127.0.0.1` in this directory and open [localhost:4173](http://localhost:4173).
+## Public site
 
-GitHub Pages publishes the root of `main`. Keep the custom domain in `CNAME`. Only public site files belong here.
+Run `python3 build.py` and then `python3 -m http.server 4182 --bind 127.0.0.1 --directory dist`. Open [the public build](http://127.0.0.1:4182/).
+
+The Render static site tracks the `render` branch, runs `python3 build.py`, and publishes `dist`. GitHub Pages on `main` is separate. Keep DNS pointed at the current host until the replacement has been verified.
+
+## Local footage review
+
+The source page includes an automatic six-sport reel for local review. Run a range-capable local server at the repository root with the local video files in `assets/clips`. The reel uses `reel.js` for playback and `impact.js` for frame timing. The public build excludes the reel, scripts and footage. Confirm marketing rights and review implied health claims before making any sports footage public.

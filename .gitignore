@@ -1,3 +1,7 @@
 .DS_Store
 .*.swp
 .env*
+
+# Render output and local shoot / licensing review assets
+/dist/
+/assets/clips/
