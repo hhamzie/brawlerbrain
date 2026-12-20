@@ -192,9 +192,16 @@ dialog::backdrop { background: #260d20a6; }
 }
 .bag-art { width: min(90%, 315px); height: auto; margin: 24px auto 0; }
 .footer-contact { margin-right: auto; }
-.footer-contact > a:last-child { display: inline-block; font-size: 15px; margin-top: 7px; text-decoration: underline; font-weight: 650; }
+.footer-contact > a[href^="mailto:"] { display: inline-block; font-size: 15px; margin-top: 7px; text-decoration: underline; font-weight: 650; }
+.socials { display: flex; width: fit-content; margin-inline: -11px; }
+.socials a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.socials a:focus-visible { outline-offset: -3px; }
+.socials svg { width: 22px; height: 22px; }
+@media (max-width: 599px) {
+  header .socials { display: none; }
+}
 @media (max-width: 760px) {
-  .footer-contact > a:last-child { font-size: 14px; overflow-wrap: anywhere; }
+  .footer-contact > a[href^="mailto:"] { font-size: 14px; overflow-wrap: anywhere; }
   .footer-contact { min-width: 0; }
 }
 .icon { width: 1.2em; height: 1.2em; flex: none; display: inline-block; vertical-align: middle; }

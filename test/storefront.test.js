@@ -33,6 +33,31 @@ test('the storefront contains only static pages, browser code and public media',
   }
 });
 
+test('both pages link to the Brawler Brain profiles from the header and footer', () => {
+  const icons = readFileSync(join(dist, 'assets/icons.svg'), 'utf8');
+  const profiles = [
+    ['Instagram', 'https://www.instagram.com/brawlerbrain/'],
+    ['TikTok', 'https://www.tiktok.com/@brawlerbrain'],
+  ];
+  for (const page of ['index.html', 'shop.html']) {
+    const html = readFileSync(join(dist, page), 'utf8');
+    for (const tag of ['header', 'footer']) {
+      const section = html.split('<' + tag)[1].split('</' + tag + '>')[0];
+      for (const [name, url] of profiles) {
+        const id = name.toLowerCase();
+        const links = [...section.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].filter(([link]) => link.includes('href="' + url + '"'));
+        assert.equal(links.length, 1, page + ' ' + tag + ' ' + name);
+        const [[link]] = links;
+        assert.ok(link.includes('aria-label="Brawler Brain on ' + name));
+        assert.match(link, /target="_blank"/);
+        assert.match(link, /rel="[^"]*\bnoopener\b/);
+        assert.ok(link.includes('href="assets/icons.svg#' + id + '"'));
+        assert.ok(icons.includes('<symbol id="' + id + '"'));
+      }
+    }
+  }
+});
+
 test('each highlight starts with a local poster and a nonempty inline video source', () => {
   const html = readFileSync(join(dist, 'index.html'), 'utf8');
   const videos = html.match(/<video\b[^>]*>/gi) ?? [];
