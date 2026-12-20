@@ -12,6 +12,7 @@
   <link rel="preload" href="assets/fonts/barlow-semi-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
+  <script defer src="impact.js"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,7 +38,7 @@
       <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
       <nav id="nav" aria-label="Main">
         <a href="#formula">Ingredients</a>
-        <!-- reel-link --><a href="#highlights">Fight reel</a><!-- /reel-link -->
+        <a href="#film">Fight film</a>
         <a href="#faq">FAQ</a>
       </nav>
     </div>
@@ -160,7 +161,6 @@
       </div>
       <p class="wrap credit">Footage includes <a href="https://t.me/hemakonigsberg/199">Freyfechter von Königsberger</a> and the <a href="https://t.me/sambo_fias_official/1640">FIAS World Sambo Cup</a>.</p>
     </section>
-    <script defer src="impact.js"></script>
     <script defer src="reel.js"></script>
     <!-- /local-reel -->
     <section class="faq" id="faq" aria-labelledby="faq-title">
@@ -185,6 +185,20 @@
         </div>
       </div>
     </section>
+    <section id="film" class="film" aria-labelledby="film-title">
+      <div class="wrap film-inner">
+        <div class="film-copy">
+          <p class="kicker">Boxing drill &nbsp; / &nbsp; High guard</p>
+          <h2 id="film-title">Prepare<br> for this<span class="period">.</span></h2>
+          <p>Gloves up. Chin tucked. Watch how each boxer resets his guard between punches.</p>
+        </div>
+        <div class="guard">
+          <video data-sport="High guard" muted loop playsinline preload="none" poster="assets/film/guard.jpg" src="assets/film/high-guard.mp4" aria-label="Two boxers bring their gloves up to block incoming punches." width="960" height="540"></video>
+          <canvas class="impact" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+    <script defer src="film.js"></script>
   </main>
   <footer>
     <div class="wrap">

@@ -10,4 +10,8 @@ The Render static site tracks the `render` branch, runs `python3 build.py`, and 
 
 ## Local footage review
 
-The source page includes an automatic six-sport reel for local review. Run a range-capable local server at the repository root with the local video files in `assets/clips`. The reel uses `reel.js` for playback and `impact.js` for frame timing. The public build excludes the reel, scripts and footage. Confirm marketing rights and review implied health claims before making any sports footage public.
+The source page includes an automatic six-sport reel for local review. Run a range-capable local server at the repository root with the local video files in `assets/clips`. The reel uses `reel.js` for playback and `impact.js` for frame timing. The public build excludes those six clips and the local reel player.
+
+## Published boxing film
+
+The short, silent high-guard montage and its poster use [40967](https://mixkit.co/free-stock-video/boxers-hitting-in-a-fight-40967/), [40956](https://mixkit.co/free-stock-video/boxers-in-the-ring-in-a-fight-40956/), and [40966](https://mixkit.co/free-stock-video/slow-motion-video-of-a-boxing-fight-40966/) under the [Mixkit Stock Video Free License](https://mixkit.co/license/modal/videoFree/). The crops, color grade, cuts and contact marks are specific to this site. The athletes are demonstrating boxing technique. No athlete endorsement or use of the product is implied. Keep product claims out of the fight film.

@@ -208,3 +208,16 @@ footer .wrap { padding-block: 36px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+.film { background: var(--ink); color: var(--paper); padding-block: clamp(56px, 7vw, 120px); }
+.film-inner { display: grid; align-items: center; grid-template-columns: 35% 60%; gap: 5%; }
+.film .kicker, .film .period { color: #ff91b6; }
+.film h2 { font-size: clamp(52px, 6.7vw, 98px); }
+.film-copy > p:last-child { font-size: clamp(16px, 1.32vw, 20px); margin-top: 22px; max-width: 22em; text-wrap: pretty; }
+.guard { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border-radius: clamp(16px, 2vw, 32px); background: #200b19; }
+.guard video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; pointer-events: none; }
+@media (max-width: 760px) {
+  .film-inner { grid-template-columns: 100%; gap: 26px; }
+  .film h2 { font-size: clamp(40px, 11.6vw, 70px); }
+  .film-copy > p:last-child { margin-top: 15px; max-width: 29em; }
+}

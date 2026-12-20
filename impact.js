@@ -1,5 +1,10 @@
 // Each cue uses the first contact frame and a position in the uncropped source.
 const contacts = {
+  'High guard': [
+    { start: 9 * 1001 / 24000, x: .548, y: .52, direction: -42, size: .60, duration: .18 },
+    { start: 37 * 1001 / 24000, x: .60, y: .50, direction: -157, size: .58, duration: .18 },
+    { start: 64 * 1001 / 24000, x: .597, y: .706, direction: -48, size: .60, duration: .18 }
+  ],
   'Muay Thai': [
     { start: 24 / 60, x: .293, y: .425, direction: -165, size: 1, duration: .205 }
   ],
