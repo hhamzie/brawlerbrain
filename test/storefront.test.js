@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
 test('the storefront contains only static pages, browser code and public media', () => {
-  const rootFiles = ['assets', 'film.js', 'index.html', 'script.js', 'shop.css', 'shop.html', 'store.js', 'styles.css'];
+  const rootFiles = ['assets', 'film.js', 'impact.js', 'index.html', 'script.js', 'shop.css', 'shop.html', 'store.js', 'styles.css'];
   assert.deepEqual(readdirSync(dist).sort(), rootFiles);
   const media = [
     /^assets\/[\w-]+\.(webp|png|svg)$/,
@@ -35,7 +35,9 @@ test('the storefront contains only static pages, browser code and public media',
 test('each highlight starts with a local poster and a nonempty inline video source', () => {
   const html = readFileSync(join(dist, 'index.html'), 'utf8');
   const videos = html.match(/<video\b[^>]*>/gi) ?? [];
-  assert.ok(videos.length > 0, 'The homepage has highlights');
+  assert.equal(videos.length, 1, 'One continuous reel');
+  assert.match(html, /<script defer src="impact\.js"><\/script>\s*<script defer src="film\.js"><\/script>/);
+  assert.match(html, /<\/video>\s*<canvas [^>]*aria-hidden="true"/);
   for (const video of videos) {
     assert.match(video, /\bmuted\b/);
     assert.match(video, /\bplaysinline\b/);

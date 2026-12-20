@@ -1,23 +1,19 @@
-// One continuous 30 fps timeline. Chapter cuts are keyframes, so manual
-// navigation never needs to replace the video or flash a fresh poster.
+// Each sport starts on the indicated frame of the continuous 30 fps reel.
 const reel = document.querySelector('.reel');
 const film = reel.querySelector('video');
 const count = reel.querySelector('.chapter-count');
 const sportName = reel.querySelector('#sport-name');
-const [previous, next] = reel.querySelectorAll('.sport-picker button');
 const announcement = reel.querySelector('[role="status"]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const paintImpact = window.createImpactLayer?.(reel.querySelector('canvas'));
 const chapters = [
-  [0, 'Boxing'], [114, 'Muay Thai'], [236, 'Kickboxing'], [353, 'MMA'],
-  [444, 'HEMA'], [560, 'Judo'], [685, 'Combat sambo']
+  [0, 'Boxing'], [187, 'Muay Thai'], [324, 'Kickboxing'], [490, 'MMA'], [639, 'Combat sambo']
 ];
 let chapter = 0;
 let inView = false;
 let mostlyVisible = false;
 let manuallyStarted = false;
-let pendingChapter;
 let enabled = !reduced.matches;
-film.defaultPlaybackRate = film.playbackRate = 0.86;
 
 function setChapter(index) {
   if (chapter === index) return;
@@ -43,46 +39,32 @@ function syncFilm() {
   });
 }
 
-function goToSport(direction) {
-  const index = (chapter + direction + chapters.length) % chapters.length;
-  setChapter(index);
-  announcement.textContent = chapters[index][1] + ' highlights selected';
-  if (film.readyState === 0) {
-    if (pendingChapter === undefined) {
-      film.preload = 'auto';
-      film.load();
-    }
-    pendingChapter = index;
-  } else {
-    seek(index);
-  }
-  syncFilm();
-}
-
-function seek(index) {
-  film.removeAttribute('poster');
-  film.currentTime = chapters[index][0] / 30;
-}
-
-film.addEventListener('loadedmetadata', () => {
-  if (pendingChapter === undefined) return;
-  seek(pendingChapter);
-  pendingChapter = undefined;
-});
-function followChapter(time) {
-  if (pendingChapter !== undefined || film.seeking) return;
-  const frame = Math.round(time * 30);
+function showFrame(frame) {
   setChapter(chapters.findLastIndex(([start]) => frame >= start));
+  if (!reduced.matches) paintImpact?.(frame);
 }
 
 if (film.requestVideoFrameCallback) {
   function onFrame(now, metadata) {
-    followChapter(metadata.mediaTime);
+    showFrame(Math.round(metadata.mediaTime * 30));
     film.requestVideoFrameCallback(onFrame);
   }
   film.requestVideoFrameCallback(onFrame);
 } else {
-  film.addEventListener('timeupdate', () => followChapter(film.currentTime));
+  // timeupdate alone can skip an entire punch on older browsers.
+  let timer, lastFrame;
+  function tick() {
+    // Allow for rounding just below integer frame boundaries.
+    const frame = Math.floor(film.currentTime * 30 + 1e-6);
+    if (frame !== lastFrame) showFrame(frame);
+    lastFrame = frame;
+    timer = requestAnimationFrame(tick);
+  }
+  film.addEventListener('playing', () => {
+    cancelAnimationFrame(timer);
+    tick();
+  });
+  film.addEventListener('pause', () => cancelAnimationFrame(timer));
 }
 
 function togglePlayback() {
@@ -97,16 +79,10 @@ film.addEventListener('keydown', event => {
   event.preventDefault();
   if (!event.repeat) togglePlayback();
 });
-previous.addEventListener('click', () => goToSport(-1));
-next.addEventListener('click', () => goToSport(1));
-reel.addEventListener('keydown', event => {
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-  event.preventDefault();
-  goToSport(event.key === 'ArrowLeft' ? -1 : 1);
-});
 reduced.addEventListener('change', event => {
   if (event.matches) {
     enabled = false;
+    paintImpact?.(-1);
     syncFilm();
   }
 });
@@ -121,4 +97,3 @@ new IntersectionObserver(entries => {
   if (!inView) manuallyStarted = false;
   syncFilm();
 }, { threshold: [0, 0.5] }).observe(film);
-previous.disabled = next.disabled = false;

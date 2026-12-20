@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="store.js"></script>
   <script defer src="script.js"></script>
+  <script defer src="impact.js"></script>
   <script defer src="film.js"></script>
 </head>
 <body id="top">
@@ -65,12 +66,13 @@
     <section class="wrap reel" aria-label="Fight highlights" id="highlights">
       <figure class="scene">
         <div class="guard">
-          <video width="768" height="576" muted playsinline loop preload="none" tabindex="0" aria-describedby="sport-name fight-description" aria-keyshortcuts="Space Enter ArrowLeft ArrowRight" poster="assets/highlights/fights.jpg" src="assets/highlights/fights.mp4" aria-label="Silent fight highlights across seven combat sports"></video>
+          <video width="960" height="720" muted playsinline loop preload="none" tabindex="0" aria-describedby="sport-name fight-description" aria-keyshortcuts="Space Enter" poster="assets/highlights/fights.jpg" src="assets/highlights/fights.mp4" aria-label="Silent fight highlights across five combat sports"></video>
+          <canvas width="1152" height="864" aria-hidden="true"></canvas>
         </div>
         <figcaption>
-          <span class="visually-hidden" id="fight-description">Punches, kicks, sword strikes and throws from competition, training and demonstrations. Tap the video or press Space or Enter to pause or resume. Use the left and right arrows to change sports.</span>
+          <span class="visually-hidden" id="fight-description">Boxing, Muay Thai, kickboxing, MMA and combat sambo play in sequence. Tap the video or press Space or Enter to pause or resume.</span>
           <span class="visually-hidden" role="status"></span>
-          <span class="chapter-count" aria-hidden="true">1 / 7</span>
+          <span class="chapter-count" aria-hidden="true">1 / 5</span>
         </figcaption>
       </figure>
       <div class="reel-side">
@@ -82,11 +84,7 @@
           <img src="assets/fighters/counter.webp" width="1100" height="550" loading="lazy" alt="The blue-haired boxer slips a jab from the Muay Thai fighter.">
           <svg viewBox="0 0 1100 550" aria-hidden="true"><use href="assets/brawler-brain.svg#kit-counter"/></svg>
         </span>
-        <div class="sport-picker">
-          <button type="button" aria-label="Previous sport" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button>
-          <h2 id="sport-name">Boxing</h2>
-          <button type="button" aria-label="Next sport" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button>
-        </div>
+        <h2 id="sport-name">Boxing</h2>
       </div>
     </section>
     <section class="wrap formula" id="formula" aria-labelledby="ingredients-title">

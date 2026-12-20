@@ -234,34 +234,26 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .reel { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 6%; align-items: center; padding-block: clamp(32px, 4vw, 56px) clamp(22px, 3vw, 42px); }
 .scene { min-width: 0; }
 .guard { position: relative; aspect-ratio: 4/3; border: 3px solid var(--ink); background: var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 5px 6px var(--ink); }
-.guard video { cursor: pointer; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.guard video, .guard canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.guard video { cursor: pointer; }
+.guard canvas { pointer-events: none; }
 .guard video:focus-visible { outline: 3px solid var(--paper); outline-offset: -6px; border-radius: inherit; }
 .scene figcaption { text-align: center; padding-top: 12px; color: #694058; font-size: 14px; }
 .chapter-count { font-variant-numeric: tabular-nums; font-weight: 750; }
-.reel-side { text-align: center; padding-bottom: 18px; }
+.reel-side { padding-bottom: 18px; }
 .story { margin-bottom: 14px; text-align: left; }
 .story h2 { font-size: clamp(34px, 3.6vw, 56px); }
 .story p, .launch-invite p { font-size: clamp(16px, 1.34vw, 20px); margin-top: 10px; line-height: 1.46; }
 .exchange { width: 78%; margin: auto; border-bottom: 3px solid var(--ink); }
-.sport-picker { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-top: 18px; }
-.sport-picker h2 { font-size: clamp(30px, 3.35vw, 52px); white-space: nowrap; }
-.sport-picker h2::after { content: "."; color: var(--pink); }
-.sport-picker button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; }
-.sport-picker svg { width: 26px; height: 26px; }
-.sport-picker button:first-child svg { transform: rotate(180deg); }
-.sport-picker button:hover { color: var(--berry); }
-@media (min-width: 761px) and (max-width: 960px) {
-  .sport-picker h2 { font-size: 3.2vw; }
-  .sport-picker button { width: 36px; }
-}
+#sport-name { margin-top: 18px; text-align: center; font-size: clamp(30px, 3.6vw, 52px); white-space: nowrap; }
+#sport-name::after { content: "."; color: var(--pink); }
 @media (max-width: 760px) {
   .reel { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: 520px; padding-block: 18px 26px; }
   .reel-side { display: contents; }
   .story { order: -2; text-align: center; padding: 12px 0 10px; margin-bottom: 9px; }
   .story h2 { font-size: 38px; }
   .story p { text-wrap: pretty; }
-  .sport-picker { order: -1; margin: 0 0 12px; }
-  .sport-picker h2 { font-size: clamp(26px, 8vw, 38px); }
+  #sport-name { order: -1; margin: 0 0 12px; font-size: clamp(26px, 8vw, 38px); }
   .scene figcaption { font-size: 13px; }
   .reel-side .exchange { width: min(72%, 290px); margin: 12px auto; }
 }
