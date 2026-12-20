@@ -3,6 +3,8 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 for (const video of document.querySelectorAll('.guard video')) {
   const frame = video.parentElement;
   frame.style.backgroundImage = 'url("' + video.poster + '")';
+  // Apply the same modest slowdown on first load and on media reloads.
+  video.defaultPlaybackRate = video.playbackRate = 0.86;
   comicImpact(frame);
   let visible = false;
   let enabled = !reducedMotion.matches;

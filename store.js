@@ -33,9 +33,9 @@ document.body.insertAdjacentHTML('beforeend', `
           <div class="thumbnail" aria-hidden="true"></div>
           <div>
             <h3>Brawler Brain</h3>
-            <p>60 softgels · $50 per bottle</p>
+            <p>60 softgels · <span id="bottle-price"></span></p>
             <label class="cadence">Delivery for all bottles
-              <select id="cadence"><option value="once">One-time</option><option value="monthly">Monthly</option></select>
+              <select id="cadence"><option value="once">Buy once</option><option value="monthly">Monthly</option></select>
             </label>
             <div class="controls">
               <div class="stepper" role="group" aria-label="Number of bottles">

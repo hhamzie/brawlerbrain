@@ -2,7 +2,7 @@
 const bag = document.querySelector('dialog[aria-labelledby="bag-title"]');
 const trigger = document.querySelector('.bag');
 const key = 'brawler-brain:bag:v1';
-const price = 50;
+const prices = { once: 50, monthly: 45 };
 const limit = 200;
 const cadence = bag.querySelector('#cadence');
 const plans = document.querySelectorAll('input[name="plan"]');
@@ -37,11 +37,13 @@ function selectCount(count) {
   document.querySelector('#pick-less').disabled = pick <= 1;
   document.querySelector('#pick-more').disabled = pick + quantity >= limit;
   add.disabled = quantity === limit;
-  add.querySelector('.add-total').textContent = '$' + price * pick + (plan === 'monthly' ? '/mo' : '');
+  add.querySelector('.add-total').textContent = '$' + prices[plan] * pick + (plan === 'monthly' ? '/mo' : '');
 }
 
 function render(count) {
   quantity = count;
+  const price = prices[plan];
+  const monthly = plan === 'monthly';
   trigger.querySelector('#count').textContent = count;
   trigger.setAttribute('aria-label', 'Open bag, ' + count + (count === 1 ? ' bottle' : ' bottles'));
   bag.querySelector('#empty').hidden = count !== 0;
@@ -49,8 +51,9 @@ function render(count) {
   bag.querySelector('#quantity').textContent = count;
   bag.querySelector('#less').disabled = count <= 1;
   bag.querySelector('#more').disabled = count >= limit;
-  bag.querySelector('#total').textContent = '$' + count * price + (plan === 'monthly' ? ' / month' : '');
-  bag.querySelector('.subtotal span').textContent = plan === 'monthly' ? 'Monthly total' : 'Subtotal';
+  bag.querySelector('#bottle-price').textContent = '$' + price + ' per bottle';
+  bag.querySelector('#total').textContent = '$' + count * price + (monthly ? ' / month' : '');
+  bag.querySelector('.subtotal span').textContent = monthly ? 'Total' : 'Subtotal';
   bag.querySelector('#save').textContent = isSaved() ? 'Continue shopping' : 'Save preorder';
   bag.querySelector('#status').textContent = count && isSaved() ? 'Saved on this device.' : '';
   if (add) selectCount(pick);

@@ -1,15 +1,19 @@
 # Brawler Brain
 
-Static preview of the $50 bottle and experimental formula at [brawlerbrain.com](https://brawlerbrain.com). Two softgels per day and the ingredient amounts are design targets. One delivery plan applies to the whole bag. Quantity and cadence stay in session storage until saved to local storage. The planned 200-bottle run is a preview calculation, with no inventory, order, subscription or payment backend.
+Static preview of the $50 single purchase, $45 monthly plan and experimental formula at [brawlerbrain.com](https://brawlerbrain.com). Two softgels per day and the ingredient amounts are design targets. One delivery plan applies to the whole bag. Quantity and cadence stay in session storage until saved to local storage. The planned 200-bottle run is a preview calculation, with no inventory, order, subscription or payment backend.
 
 ## Release
 
-Run `python3 build.py` and serve `dist` locally. Render publishes this directory from the `render` branch. Keep `main` in sync. Private media stays outside the build. Never publish raw clips. Curated art and the two supplied group images are in `assets/fighters`. The icon sheet, fish and favicon are SVG artwork.
+Run `python3 build.py` and serve `dist` locally. Render publishes this directory from the `render` branch. Keep `main` in sync. Private media stays outside the build. Never publish raw clips. The icon sheet and favicon are SVG artwork. The five ingredient illustrations live in `assets/ingredients`.
+
+## Fighter continuity
+
+Use the [fighter reference](art-direction/fighters.html) and `assets/fighters/lineup.webp` before making any new art. Each sport has one recurring illustrated fighter. Preserve their appearance across poses and matchups unless the owner requests a change. Match the portrait and the relevant action image, including hair, skin tone, equipment and proportions. Keep faces expressive, with smooth tapered contours and crisp shadows. The roster is an internal art reference excluded from the storefront build.
 
 ## Footage
 
-The seven independent, silent loops show competition contact. Timing, crop, speed and graphic effects are edited. Contact cues in `impact.js` correspond to the local video files. Reduced motion and stopped clips show the contact posters. Each video can be toggled by click or by a focus-visible keyboard control.
+The seven independent, silent loops show competition contact. Timing, crop, speed and graphic effects are edited. Each 30 fps edit has a distinct drawing and a zero based contact frame in `impact.js`. Playback at 0.86× in `film.js` keeps these cues tied to the decoded video frame. Reduced motion and stopped clips show the contact posters. Each video can be toggled by click or by a focus-visible keyboard control.
 
 - ONE Championship [boxing](https://www.onefc.com/videos/the-first-ever-boxing-fight-in-one-was-madness/) and [kickboxing](https://www.onefc.com/videos/one-kick-ko-now-superbon-takes-on-the-man-who-defeated-tawanchai-masaaki-noiri-at-one-173/).
-- HEMA [Longsword Tournament, Simon vs. Michael](https://www.youtube.com/watch?v=TqSEfbQAMgk) by Ochs - historical Martial Arts at Swordtrip The Gathering 2022, [Creative Commons Attribution](https://www.youtube.com/t/creative_commons). Retain the visible credit in the site footer.
+- HEMA [Longsword Tournament, Simon vs. Michael](https://www.youtube.com/watch?v=TqSEfbQAMgk) by Ochs - historical Martial Arts at Swordtrip The Gathering 2022, [Creative Commons Attribution](https://www.youtube.com/t/creative_commons). The HEMA label opens attribution and editing details.
 - UFC MMA, Muay Thai, World Judo Championships and [FIAS World Sambo Cup](https://t.me/sambo_fias_official/1640) use the project footage. The owner confirmed rights to these four clips and the ONE competition footage. No endorsements implied.
