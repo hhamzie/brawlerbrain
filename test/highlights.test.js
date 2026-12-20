@@ -18,9 +18,8 @@ function mount(reducedMotion) {
   const elements = { video: film, '.chapter-count': {}, '#sport-name': sport,
     '[role="status"]': status };
   const reel = Object.assign(target(), { querySelector: key => elements[key], querySelectorAll: () => [target(), target()] });
-  const credits = Object.assign(target(), { matches: () => false });
   const document = Object.assign(target(), {
-    querySelector: key => ({ '.reel': reel, '#film-credits': credits })[key] ?? null,
+    querySelector: key => key === '.reel' ? reel : null,
     querySelectorAll: () => [],
   });
   const media = Object.assign(target(), { matches: reducedMotion });

@@ -6,7 +6,6 @@ const count = reel.querySelector('.chapter-count');
 const sportName = reel.querySelector('#sport-name');
 const [previous, next] = reel.querySelectorAll('.sport-picker button');
 const announcement = reel.querySelector('[role="status"]');
-const credits = document.querySelector('#film-credits');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const chapters = [
   [0, 'Boxing'], [114, 'Muay Thai'], [236, 'Kickboxing'], [353, 'MMA'],
@@ -32,8 +31,7 @@ function shouldPlay() {
 }
 
 function syncFilm() {
-  if (!shouldPlay() || document.hidden || credits.matches(':popover-open') ||
-      document.querySelector('dialog[open]')) {
+  if (!shouldPlay() || document.hidden || document.querySelector('dialog[open]')) {
     film.pause();
     return;
   }
@@ -113,7 +111,6 @@ reduced.addEventListener('change', event => {
   }
 });
 document.addEventListener('visibilitychange', syncFilm);
-credits.addEventListener('toggle', syncFilm);
 const dialogs = new MutationObserver(syncFilm);
 document.querySelectorAll('dialog').forEach(dialog =>
   dialogs.observe(dialog, { attributes: true, attributeFilter: ['open'] }));
