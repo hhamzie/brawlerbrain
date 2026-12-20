@@ -50,3 +50,16 @@ test('each highlight starts with a local poster and a nonempty inline video sour
     }
   }
 });
+
+test('both launch buttons offer the same email request without collecting payment', () => {
+  const home = readFileSync(join(dist, 'index.html'), 'utf8');
+  assert.equal(home.match(/aria-controls="launch"/g)?.length, 2);
+  const dialog = home.match(/<dialog id="launch"[\s\S]*?<\/dialog>/)?.[0];
+  assert.ok(dialog);
+  const request = new URL(dialog.match(/href="(mailto:[^"]+)"/)[1].replaceAll('&amp;', '&'));
+  assert.equal(request.pathname, 'contact@brawlerbrain.com');
+  assert.equal(request.searchParams.get('subject'), 'Brawler Brain launch alert');
+  assert.match(request.searchParams.get('body'), /email me when Brawler Brain launches/);
+  assert.doesNotMatch(dialog, /<input|checkout|stripe/i);
+  assert.match(home, /train in combat sambo, BJJ and HEMA/);
+});

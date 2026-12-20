@@ -183,6 +183,7 @@ dialog::backdrop { background: #260d20a6; }
 }
 
 .price { font-size: 14px; font-weight: 600; }
+.buy .cta svg { margin-left: .4em; }
 .price b { font-size: 1.3em; font-weight: 850; }
 @media (max-width: 380px), (min-width: 761px) and (max-width: 850px) {
   .buy .price { font-size: 12px; }
@@ -238,8 +239,11 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .scene figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 9px; color: #694058; font-size: 14px; }
 .chapter-count { font-variant-numeric: tabular-nums; font-weight: 750; }
 .credit-link { text-decoration: underline; text-underline-offset: .18em; min-height: 40px; }
-.reel-side { text-align: center; padding-bottom: 32px; }
-.exchange { width: 100%; border-bottom: 3px solid var(--ink); }
+.reel-side { text-align: center; padding-bottom: 18px; }
+.story { margin-bottom: 14px; text-align: left; }
+.story h2 { font-size: clamp(34px, 3.6vw, 56px); }
+.story p, .omega-compare p, .launch-invite p { font-size: clamp(16px, 1.34vw, 20px); margin-top: 10px; line-height: 1.46; }
+.exchange { width: 78%; margin: auto; border-bottom: 3px solid var(--ink); }
 .sport-picker { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-top: 18px; }
 .sport-picker h2 { font-size: clamp(30px, 3.35vw, 52px); white-space: nowrap; }
 .sport-picker h2::after { content: "."; color: var(--pink); }
@@ -258,6 +262,9 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 @media (max-width: 760px) {
   .reel { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: 520px; padding-block: 18px 26px; }
   .reel-side { display: contents; }
+  .story { order: -2; text-align: center; padding: 12px 0 10px; margin-bottom: 9px; }
+  .story h2 { font-size: 38px; }
+  .story p { text-wrap: pretty; }
   .sport-picker { order: -1; margin: 0 0 12px; }
   .sport-picker h2 { font-size: clamp(26px, 8vw, 38px); }
   .scene figcaption { font-size: 13px; }
@@ -289,7 +296,9 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .cadence select { display: block; font: inherit; font-size: 16px; color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 8px; padding: 8px; margin: 4px 0 14px; width: 100%; }
 
 .formula { border-block: var(--line); padding-block: clamp(36px, 4.5vw, 68px); }
-.intro { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4%; text-align: center; }
+.intro { display: grid; grid-template-columns: 1fr 48% 1fr; align-items: center; gap: 4%; text-align: center; }
+.intro h2 { font-size: clamp(43px, 4.9vw, 72px); }
+.intro .targets { font-weight: 750; color: var(--berry); font-size: clamp(14px, 1.1vw, 16px); }
 .intro .fighter { width: 100%; height: auto; max-width: 185px; justify-self: center; }
 .intro .fighter:first-child { max-width: 208px; }
 .intro p { font-size: clamp(15px, 1.24vw, 18px); margin: 14px auto 0; text-wrap: balance; }
@@ -304,6 +313,21 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .amount strong { font-size: clamp(17px, 1.34vw, 21px); }
 .ingredients p { font-size: clamp(15px, 1.16vw, 17px); line-height: 1.46; margin-top: 10px; text-wrap: pretty; }
 .ingredients p strong { font: inherit; font-weight: 750; color: inherit; white-space: normal; }
+
+.omega-compare { text-align: center; max-width: 740px; padding: 30px 12px 0; margin: 32px auto 0; border-top: var(--line); }
+.omega-compare h3 { font: 400 clamp(28px, 3vw, 42px)/1 Lilita, sans-serif; letter-spacing: -.015em; }
+.omega-compare b { white-space: nowrap; }
+.launch-invite { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: clamp(34px, 5vw, 76px); }
+.launch-invite h2 { font-size: clamp(34px, 4vw, 56px); }
+.launch-invite .cta { white-space: nowrap; }
+#launch { inset: 0; margin: auto; width: min(92vw, 436px); height: fit-content; max-height: 94dvh; border: 2px solid var(--ink); border-radius: 22px; padding: 30px clamp(16px, 5vw, 28px); text-align: center; box-shadow: 5px 5px var(--ink); font-size: 17px; }
+#launch .close { position: absolute; top: 8px; right: 8px; }
+.launch-mascot { width: 78px; margin: 0 auto 18px; }
+#launch h2 { font-size: 40px; }
+#launch p { margin: 14px 0 20px; }
+#launch .cta { width: 100%; }
+#launch .launch-help { font-size: 15px; overflow-wrap: anywhere; }
+#launch > a:last-child { font-size: 15px; font-weight: 750; }
 
 .dodge { width: 115%; align-self: end; margin-inline: -7.5%; }
 .single-leg, .double-leg { order: 1; width: min(20%, 208px); }
@@ -330,7 +354,9 @@ footer .wrap { padding-block: 18px; }
   .formula { padding-block: 28px 10px; }
   .intro { grid-template-columns: 1fr 1fr; gap: 15px 5%; }
   .intro > div { grid-area: 1 / 1 / 2 / 3; }
-  .intro h2 { font-size: clamp(42px, 11vw, 56px); }
+  .intro h2 { font-size: clamp(37px, 11vw, 54px); }
+  .omega-compare { padding: 24px 0 20px; margin-top: 15px; }
+  .launch-invite { flex-direction: column; text-align: center; }
   .intro p { margin-top: 10px; }
   .intro .fighter { max-width: 136px; width: 82%; }
   .intro .fighter:first-child { max-width: 154px; width: 93%; justify-self: end; }

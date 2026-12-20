@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf4">
   <title>Brawler Brain</title>
-  <meta name="description" content="Brawler Brain 5 in 1 for fighters. Explore the five ingredients, see the research and compare plans for a 30-day supply.">
+  <meta name="description" content="Daily brain nutrition for fighters. Explore our five proposed ingredients, compare plans and request a Brawler Brain launch alert.">
   <link rel="canonical" href="https://brawlerbrain.com/">
   <link rel="icon" href="assets/brain-icon.png" sizes="64x64" type="image/png">
   <link rel="icon" href="assets/brain-icon.svg" sizes="any" type="image/svg+xml">
@@ -44,7 +44,7 @@
       <div class="wrap stage">
         <div class="pitch">
           <h1 id="headline"><span>5 in 1</span> for fighters<span class="dot">.</span></h1>
-          <p>Five ingredients in two daily softgels.</p>
+          <p>Daily brain nutrition in two softgels.</p>
         </div>
         <figure class="art">
           <span class="fighter lookdown">
@@ -57,8 +57,8 @@
           <img class="softgels" src="assets/red-softgels.webp" width="512" height="210" alt="Two dark red softgels, shown for illustration.">
         </figure>
         <div class="buy">
-          <a class="cta" href="shop.html">Choose a plan <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
-          <span class="price"><b>$1.50 a day</b><br>on the monthly plan</span>
+          <button type="button" class="cta" aria-haspopup="dialog" aria-controls="launch">Launch alert <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button>
+          <span class="price"><b>$1.50 a day</b><br><a href="shop.html" aria-label="Compare monthly and one-time prices">on the monthly plan</a></span>
         </div>
       </div>
     </section>
@@ -75,6 +75,10 @@
         </figcaption>
       </figure>
       <div class="reel-side">
+        <div class="story">
+          <h2>We train, too<span class="dot">.</span></h2>
+          <p>We’re Hamzeh and Michael. Between work and college, we train in combat sambo, BJJ and HEMA. We want to keep training for years, and our brain health comes first.</p>
+        </div>
         <span class="fighter exchange">
           <img src="assets/fighters/counter.webp" width="1100" height="550" loading="lazy" alt="The blue-haired boxer slips a jab from the Muay Thai fighter.">
           <svg viewBox="0 0 1100 550" aria-hidden="true"><use href="assets/brawler-brain.svg#kit-counter"/></svg>
@@ -93,8 +97,9 @@
           <svg viewBox="0 0 724 624" aria-hidden="true"><use href="assets/brawler-brain.svg#knit" transform="translate(205 182) rotate(-21) skewX(-7) scale(.41 .43)"/></svg>
         </span>
         <div>
-          <h2 id="ingredients-title">Ingredients<span class="dot">.</span></h2>
-          <p>Experimental formula<span class="separator"> · </span><span>Target amounts per two softgels</span></p>
+          <h2 id="ingredients-title">Meet the five<span class="dot">.</span></h2>
+          <p>Our starting point was DHA, an omega-3 found in brain cell membranes. We’re pairing it with EPA and three more ingredients in one daily serving.</p>
+          <p class="targets">Experimental formula<span class="separator"> · </span><span>Target amounts per two softgels</span></p>
         </div>
         <span class="fighter">
           <img src="assets/fighters/side-kick.webp" width="724" height="706" loading="lazy" alt="The kickboxer extends a high side kick toward the fencer.">
@@ -168,12 +173,20 @@
           </div>
         </li>
       </ol>
+      <div class="omega-compare">
+        <h3>Already taking omega-3s?</h3>
+        <p>Compare the DHA and EPA amounts per serving on your label. Our target is <b>1,200 mg of DHA</b> and <b>70 mg of EPA</b>, plus turmeric extract, astaxanthin and vitamin E. We haven’t established that this blend works better than fish oil.</p>
+      </div>
     </section>
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="questions">
           <h2 id="faq-title">FAQ<span class="dot">.</span></h2>
-          <details open>
+          <details>
+            <summary>Can this protect me from a hit?</summary>
+            <p>No. Never rely on a supplement for protection in sparring or competition.</p>
+          </details>
+          <details>
             <summary>Who made Brawler Brain?</summary>
             <p>We’re Hamzeh Hammad and Michael Benfield. We’re working professionals and college students studying engineering and finance. Between us, we train in combat sambo, Brazilian jiu-jitsu and HEMA (historical European martial arts). We love to fight, and we put our brain health above all else.</p>
           </details>
@@ -185,6 +198,10 @@
             <summary>What does the research cover?</summary>
             <p>The studies linked above look at individual ingredients. They don’t establish how our experimental formula affects memory or brain health.</p>
           </details>
+          <details>
+            <summary>Is the formula final?</summary>
+            <p>We’re still developing it. The amounts shown are targets. We haven’t published a final label or sport certification.</p>
+          </details>
         </div>
         <span class="fighter dodge">
           <img src="assets/fighters/dodge.webp" width="1536" height="1024" loading="lazy" alt="The judoka leans back under a combat sambo fighter’s punch.">
@@ -192,7 +209,23 @@
         </span>
       </div>
     </section>
+    <section class="wrap launch-invite" aria-labelledby="invite-title">
+      <div>
+        <h2 id="invite-title">Get the launch email<span class="dot">.</span></h2>
+        <p>Get the final label, pricing and release date when they’re ready.</p>
+      </div>
+      <button type="button" class="cta" aria-haspopup="dialog" aria-controls="launch">Notify me <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button>
+    </section>
   </main>
+  <dialog id="launch" aria-labelledby="launch-title" aria-describedby="launch-how">
+    <form method="dialog"><button class="close" aria-label="Close launch alert"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button></form>
+    <svg class="launch-mascot" viewBox="72 74 1060 736" aria-hidden="true"><use href="assets/brawler-brain.svg#mascot"/></svg>
+    <h2 id="launch-title">Launch alert<span class="dot">.</span></h2>
+    <p id="launch-how">Send us the prefilled email and we’ll reply when Brawler Brain launches.</p>
+    <a class="cta" href="mailto:contact@brawlerbrain.com?subject=Brawler%20Brain%20launch%20alert&amp;body=Please%20email%20me%20when%20Brawler%20Brain%20launches%20with%20the%20final%20label%2C%20price%20and%20release%20date.">Open email app <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
+    <p class="launch-help">No email app? Send “Launch alert” to<br><b>contact@brawlerbrain.com</b></p>
+    <a href="shop.html">See planned prices</a>
+  </dialog>
   <footer class="home-footer">
     <div class="wrap">
       <span class="fighter double-leg">
