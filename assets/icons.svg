@@ -31,4 +31,10 @@
     <path d="M10 19Q15 16 22 19L27 27H5Z" fill="currentColor"/>
     <circle cx="12" cy="23" r="1.6" fill="#ffefd9"/><circle cx="17" cy="25" r="1" fill="#ffefd9"/>
   </symbol>
+  <symbol id="pause" viewBox="0 0 24 24">
+    <path d="M7.5 5v14M16.5 5v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24">
+    <path d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z" fill="currentColor"/>
+  </symbol>
 </svg>

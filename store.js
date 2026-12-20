@@ -26,7 +26,7 @@ document.body.insertAdjacentHTML('beforeend', `
       </div>
       <div id="empty">
         <p>Your bag is empty.</p>
-        <a class="cta" href="shop.html">Shop Brawler Brain</a>
+        <a class="cta" href="shop.html">Preview plans</a>
       </div>
       <div id="order" hidden>
         <div class="product">
@@ -48,10 +48,18 @@ document.body.insertAdjacentHTML('beforeend', `
           </div>
         </div>
         <div class="line subtotal"><span>Subtotal</span><output id="total" aria-live="polite"></output></div>
-        <p class="note">This preview stays on your device. No order, payment or subscription starts when you save.</p>
-        <button id="save" class="cta">Save preorder</button>
+        <p class="note">Checkout is closed. Saving a plan won’t reserve bottles, charge you or start a subscription.</p>
+        <button id="save" class="cta">Save plan on this device</button>
         <p id="status" role="status"></p>
       </div>
     </div>
+  </dialog>
+  <dialog class="plan-change" aria-labelledby="change-title" aria-describedby="change-detail">
+    <form method="dialog">
+      <h2 id="change-title">Change delivery plan?</h2>
+      <p id="change-detail"></p>
+      <button class="cta" id="apply-plan" value="apply"></button>
+      <button class="cancel-plan" value="cancel" autofocus>Cancel</button>
+    </form>
   </dialog>
 `);

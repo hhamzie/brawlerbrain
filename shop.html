@@ -11,6 +11,7 @@
   <link rel="icon" href="assets/brain-icon.svg" sizes="any" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-semi-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="shop.css">
   <script defer src="store.js"></script>
@@ -57,18 +58,16 @@
               </div>
             </div>
           </div>
+          <img class="softgels" src="assets/red-softgels.webp" width="512" height="210" alt="Two dark red softgels, shown for illustration.">
           <button class="zoom" aria-label="Enlarge both bottle labels" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom"/></svg></button>
-        </div>
-        <div class="ticket">
-          <span>First run <b>200 bottles planned</b></span>
-          <span><output id="left">199</output> left after selection</span>
         </div>
       </div>
       <div class="info">
-        <div class="availability"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#time"/></svg> Preorder preview</div>
+        <div class="availability">First run · 200 bottles planned</div>
         <h1 id="product-title">Brawler Brain</h1>
         <p>60 softgels · 30 days</p>
-        <p class="serving">Two a day, designed to be easy to swallow.</p>
+        <p class="serving">Five ingredients in two daily softgels.</p>
+        <p class="shipping"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#time"/></svg> Checkout is closed. No ship date yet.</p>
         <fieldset class="plans">
           <legend>Delivery plan</legend>
           <label><input type="radio" name="plan" value="once" checked> Buy once <span>$50 per bottle</span></label>
@@ -82,15 +81,11 @@
               </div>
           <button class="cta add"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bag"/></svg> Add to bag <span class="add-total">$50</span></button>
         </div>
-        <p class="availability-note">Saving a plan doesn’t charge you, reserve stock or start a subscription.</p>
+        <p class="availability-note">Preview a plan and save it on this device. No payment, reservation or subscription.</p>
         <details>
           <summary>What’s inside?</summary>
           <dl class="facts"><div><dt>DHA</dt><dd>1,200 mg</dd></div><div><dt>EPA</dt><dd>70 mg</dd></div><div><dt>Turmeric extract</dt><dd>300 mg</dd></div><div><dt>Astaxanthin</dt><dd>6 mg</dd></div><div><dt>Vitamin E</dt><dd>7.5 mg</dd></div></dl>
           <p>Target amounts per two softgels for our experimental formula. <a href="./#formula">Read the ingredient research</a></p>
-        </details>
-        <details>
-          <summary>Order status and shipping</summary>
-          <p>Checkout is closed and no ship date is set. The first run estimate counts only your first delivery.</p>
         </details>
       </div>
       <img class="slip" src="assets/fighters/slip.webp" alt="An MMA fighter slips under a Muay Thai elbow." loading="lazy">

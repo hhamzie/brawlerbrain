@@ -6,12 +6,15 @@ const prices = { once: 50, monthly: 45 };
 const limit = 200;
 const cadence = bag.querySelector('#cadence');
 const plans = document.querySelectorAll('input[name="plan"]');
+const confirmPlan = document.querySelector('.plan-change');
+let previewPlan = 'once';
 let savedPlan = 'once';
 let plan = 'once';
 
 function setPlan(value) {
   plan = value === 'monthly' ? 'monthly' : 'once';
   cadence.value = plan;
+  previewPlan = plan;
   for (const option of plans) option.checked = option.value === plan;
 }
 
@@ -32,12 +35,11 @@ for (const item of document.querySelectorAll('summary')) {
 
 function selectCount(count) {
   pick = quantity === limit ? 0 : Math.max(1, Math.min(count, limit - quantity));
-  document.querySelector('#left').textContent = limit - quantity - pick;
   document.querySelector('#pick-quantity').textContent = pick;
   document.querySelector('#pick-less').disabled = pick <= 1;
   document.querySelector('#pick-more').disabled = pick + quantity >= limit;
   add.disabled = quantity === limit;
-  add.querySelector('.add-total').textContent = '$' + prices[plan] * pick + (plan === 'monthly' ? '/mo' : '');
+  add.querySelector('.add-total').textContent = '$' + prices[previewPlan] * pick + (previewPlan === 'monthly' ? '/mo' : '');
 }
 
 function render(count) {
@@ -54,8 +56,8 @@ function render(count) {
   bag.querySelector('#bottle-price').textContent = '$' + price + ' per bottle';
   bag.querySelector('#total').textContent = '$' + count * price + (monthly ? ' / month' : '');
   bag.querySelector('.subtotal span').textContent = monthly ? 'Total' : 'Subtotal';
-  bag.querySelector('#save').textContent = isSaved() ? 'Continue shopping' : 'Save preorder';
-  bag.querySelector('#status').textContent = count && isSaved() ? 'Saved on this device.' : '';
+  bag.querySelector('#save').textContent = isSaved() ? 'Continue shopping' : 'Save plan on this device';
+  bag.querySelector('#status').textContent = count && isSaved() ? 'Plan saved on this device. No bottles reserved.' : '';
   if (add) selectCount(pick);
 }
 
@@ -98,12 +100,50 @@ function save(count) {
   }
 }
 
-for (const control of [...plans, cadence]) {
-  control.addEventListener('change', () => {
-    setPlan(control.value);
-    update(quantity);
+// Product-page comparisons never edit the bag. Confirm a switch for the entire
+// bag, including any new bottles, before touching the draft or saved plan.
+function changePlan(nextPlan, extra = 0) {
+  const count = quantity + extra;
+  function apply() {
+    setPlan(nextPlan);
+    update(count);
+    if (extra) {
+      selectCount(1);
+      bag.showModal();
+    }
+  }
+  if (!quantity || plan === nextPlan) {
+    apply();
+    return;
+  }
+
+  const describe = (value, n) => {
+    const bottles = n === 1 ? '1 bottle' : n + ' bottles';
+    const price = '$' + prices[value] * n;
+    return bottles + ' for ' + price + (value === 'monthly' ? ' per month' : ' once');
+  };
+  const action = extra ? 'Adding ' + extra + (extra === 1 ? ' bottle' : ' bottles') + ' will change' : 'This will change';
+  confirmPlan.querySelector('#change-detail').textContent =
+    action + ' your whole bag from ' + describe(plan, quantity) + ' to ' + describe(nextPlan, count) + '.';
+  confirmPlan.querySelector('#apply-plan').textContent = extra ? 'Switch plan and add' : 'Switch plan';
+  confirmPlan.returnValue = '';
+  confirmPlan.addEventListener('close', () => {
+    if (confirmPlan.returnValue === 'apply') apply();
+  }, { once: true });
+  confirmPlan.showModal();
+}
+
+for (const option of plans) {
+  option.addEventListener('change', () => {
+    previewPlan = option.value;
+    selectCount(pick);
   });
 }
+cadence.addEventListener('change', () => {
+  const nextPlan = cadence.value;
+  cadence.value = plan;
+  changePlan(nextPlan);
+});
 restore();
 window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
 trigger.addEventListener('click', () => bag.showModal());
@@ -127,11 +167,7 @@ bag.querySelector('#save').addEventListener('click', () => {
 if (add) {
   document.querySelector('#pick-less').addEventListener('click', () => selectCount(pick - 1));
   document.querySelector('#pick-more').addEventListener('click', () => selectCount(pick + 1));
-  add.addEventListener('click', () => {
-    update(quantity + pick);
-    selectCount(1);
-    bag.showModal();
-  });
+  add.addEventListener('click', () => changePlan(previewPlan, pick));
 
   const stage = document.querySelector('.packshot');
   const lightbox = document.querySelector('.lightbox');

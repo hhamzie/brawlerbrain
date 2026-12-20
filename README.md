@@ -1,6 +1,6 @@
 # Brawler Brain
 
-Static preview of the $50 single purchase, $45 monthly plan and experimental formula at [brawlerbrain.com](https://brawlerbrain.com). Two softgels per day and the ingredient amounts are design targets. One delivery plan applies to the whole bag. Quantity and cadence stay in session storage until saved to local storage. The planned 200-bottle run is a preview calculation, with no inventory, order, subscription or payment backend.
+Static preview of the $50 single purchase, $45 monthly plan and experimental formula at [brawlerbrain.com](https://brawlerbrain.com). Two softgels per day and the ingredient amounts are design targets. One delivery plan applies to the whole bag. Comparing prices leaves the bag untouched. Switching an existing bag requires confirmation. Quantity and cadence stay in session storage until saved to local storage. The planned 200-bottle run is a static estimate. The dark red softgels are illustrative. There is no inventory, order, subscription or payment backend.
 
 ## Release
 
@@ -12,7 +12,7 @@ Use the [fighter reference](art-direction/fighters.html) and `assets/fighters/li
 
 ## Footage
 
-The seven independent, silent loops show competition contact. Timing, crop, speed and graphic effects are edited. Each 30 fps edit has a distinct drawing and a zero based contact frame in `impact.js`. Playback at 0.86× in `film.js` keeps these cues tied to the decoded video frame. Reduced motion and stopped clips show the contact posters. Each video can be toggled by click or by a focus-visible keyboard control.
+The seven silent highlights show competition contact. Each starts on a still poster and plays once at 0.86× speed on request. Pausing and finishing hold the current frame. Each clip has a keyboard-accessible toggle. The shared control starts or pauses all seven, with offscreen clips waiting until they come into view.
 
 - ONE Championship [boxing](https://www.onefc.com/videos/the-first-ever-boxing-fight-in-one-was-madness/) and [kickboxing](https://www.onefc.com/videos/one-kick-ko-now-superbon-takes-on-the-man-who-defeated-tawanchai-masaaki-noiri-at-one-173/).
 - HEMA [Longsword Tournament, Simon vs. Michael](https://www.youtube.com/watch?v=TqSEfbQAMgk) by Ochs - historical Martial Arts at Swordtrip The Gathering 2022, [Creative Commons Attribution](https://www.youtube.com/t/creative_commons). The HEMA label opens attribution and editing details.

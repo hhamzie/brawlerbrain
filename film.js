@@ -1,41 +1,75 @@
-// Every visible panel runs independently. A stopped panel shows its contact frame.
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// The native poster stays in place until playback. Pausing leaves the frame intact.
+const allMotion = document.querySelector('.motion-all');
+const clips = [];
+
+function showAction(button, enabled, subject) {
+  const action = enabled ? 'Pause' : 'Play';
+  const label = action + ' ' + subject;
+  if (button.getAttribute('aria-label') === label) return;
+  button.setAttribute('aria-label', label);
+  button.querySelector('use').setAttribute('href', 'assets/icons.svg#' + action.toLowerCase());
+  if (button === allMotion) button.lastChild.textContent = label;
+}
+
+function syncAll() {
+  showAction(allMotion, clips.some(clip => clip.enabled), 'all clips');
+}
+
 for (const video of document.querySelectorAll('.guard video')) {
   const frame = video.parentElement;
-  frame.style.backgroundImage = 'url("' + video.poster + '")';
-  // Apply the same modest slowdown on first load and on media reloads.
+  const sport = frame.querySelector('.discipline').textContent;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'motion';
+  toggle.append(allMotion.querySelector('svg').cloneNode(true));
+  frame.append(toggle);
   video.defaultPlaybackRate = video.playbackRate = 0.86;
-  comicImpact(frame);
   let visible = false;
-  let enabled = !reducedMotion.matches;
+  let enabled = false;
 
   function syncPlayback() {
-    if (visible && enabled && !document.hidden) {
-      video.play().catch(() => frame.classList.remove('playing'));
-    } else {
+    if (!visible || !enabled || document.hidden) {
       video.pause();
-      frame.classList.remove('playing');
+    } else if (video.paused) {
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') stop();
+      });
     }
   }
 
-  video.addEventListener('playing', () => frame.classList.toggle('playing', !video.paused));
-  video.addEventListener('pause', () => frame.classList.remove('playing'));
-  video.addEventListener('error', () => frame.classList.remove('playing'));
-  const toggle = document.createElement('button');
-  toggle.className = 'motion';
-  const sport = frame.querySelector('.discipline').textContent;
   function setMotion(value) {
     enabled = value;
-    toggle.textContent = (enabled ? 'Pause ' : 'Play ') + sport;
+    showAction(toggle, enabled, sport);
     syncPlayback();
   }
-  toggle.addEventListener('click', () => setMotion(!enabled));
-  frame.append(toggle);
-  reducedMotion.addEventListener('change', () => setMotion(!reducedMotion.matches));
+
+  function stop() {
+    setMotion(false);
+    syncAll();
+  }
+
+  clips.push({ setMotion, get enabled() { return enabled; } });
+  toggle.addEventListener('click', () => {
+    setMotion(!enabled);
+    syncAll();
+  });
+  video.addEventListener('ended', stop);
+  video.addEventListener('error', stop);
   document.addEventListener('visibilitychange', syncPlayback);
-  setMotion(enabled);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  showAction(toggle, false, sport);
+  new IntersectionObserver(entries => {
+    visible = entries.at(-1).isIntersecting;
     syncPlayback();
   }).observe(frame);
 }
+
+function setAllMotion(enabled) {
+  for (const clip of clips) clip.setMotion(enabled);
+  syncAll();
+}
+allMotion.addEventListener('click', () => setAllMotion(!clips.some(clip => clip.enabled)));
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', event => {
+  if (event.matches) setAllMotion(false);
+});
+syncAll();
+allMotion.disabled = false;

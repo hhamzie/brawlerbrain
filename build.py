@@ -14,9 +14,9 @@ out.mkdir()
 sports = ("boxing", "muay-thai", "kickboxing", "mma", "hema", "judo", "sambo")
 for path in (
     "index.html", "shop.html", "store.js", "shop.css", "styles.css", "script.js",
-    "impact.js", "film.js", "assets/fighters/lookdown.webp",
+    "film.js", "assets/fighters/lookdown.webp",
     *(f"assets/highlights/{sport}.{ext}" for sport in sports for ext in ("jpg", "mp4")),
-    "assets/bottle.webp", "assets/brain-icon.svg", "assets/brain-icon.png",
+    "assets/bottle.webp", "assets/red-softgels.webp", "assets/brain-icon.svg", "assets/brain-icon.png",
     "assets/icons.svg",
     *(f"assets/ingredients/{name}.webp" for name in ("salmon", "fish", "turmeric", "algae", "sunflower")),
     *(f"assets/fighters/{name}.webp" for name in ("duck", "single-leg", "dodge", "slip", "lineup")),
