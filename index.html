@@ -57,159 +57,133 @@
           <img class="softgels" src="assets/red-softgels.webp" width="512" height="210" alt="Two dark red softgels, shown for illustration.">
         </figure>
         <div class="buy">
-          <a class="cta" href="shop.html">Preview plans <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
+          <a class="cta" href="shop.html">Choose a plan <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
           <span class="price"><b>$1.50 a day</b><br>on the monthly plan</span>
-          <span class="launch-note">Checkout is closed. No ship date yet.</span>
         </div>
       </div>
     </section>
-    <div class="wrap film-tools">
-      <p>Never rely on Brawler Brain for protection from a hit.</p>
-      <button class="motion-all" type="button" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Play all clips</button>
-    </div>
-    <div class="wrap rings">
+    <section class="wrap reel" aria-label="Fight highlights" id="highlights">
       <figure class="scene">
         <div class="guard">
-          <video data-cut="boxing" aria-label="A punch to the face in the Srisaket and Díaz title bout" muted playsinline preload="none" poster="assets/highlights/boxing.jpg" src="assets/highlights/boxing.mp4"></video>
-          <span class="discipline">Boxing</span>
+          <video width="768" height="576" muted playsinline loop preload="none" tabindex="0" aria-describedby="sport-name fight-description" aria-keyshortcuts="Space Enter ArrowLeft ArrowRight" poster="assets/highlights/fights.jpg" src="assets/highlights/fights.mp4" aria-label="Silent fight highlights across seven combat sports"></video>
         </div>
+        <figcaption>
+          <span class="visually-hidden" id="fight-description">Punches, kicks, sword strikes and throws from competition, training and demonstrations. Tap the video or press Space or Enter to pause or resume. Use the left and right arrows to change sports.</span>
+          <span class="visually-hidden" role="status"></span>
+          <span class="chapter-count" aria-hidden="true">1 / 7</span>
+          <button type="button" class="credit-link" popovertarget="film-credits">Footage credits</button>
+        </figcaption>
       </figure>
-      <figure class="scene">
-        <div class="guard">
-          <video data-cut="muay-thai" aria-label="A high kick connects with the side of the head in the ring" muted playsinline preload="none" poster="assets/highlights/muay-thai.jpg" src="assets/highlights/muay-thai.mp4"></video>
-          <span class="discipline">Muay Thai</span>
+      <div class="reel-side">
+        <span class="fighter exchange">
+          <img src="assets/fighters/counter.webp" width="1100" height="550" loading="lazy" alt="The blue-haired boxer slips a jab from the Muay Thai fighter.">
+          <svg viewBox="0 0 1100 550" aria-hidden="true"><use href="assets/brawler-brain.svg#kit-counter"/></svg>
+        </span>
+        <div class="sport-picker">
+          <button type="button" aria-label="Previous sport" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button>
+          <h2 id="sport-name">Boxing</h2>
+          <button type="button" aria-label="Next sport" disabled><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button>
         </div>
-      </figure>
-      <figure class="scene">
-        <div class="guard">
-          <video data-cut="kickboxing" aria-label="Superbon lands a head kick against Giorgio Petrosyan" muted playsinline preload="none" poster="assets/highlights/kickboxing.jpg" src="assets/highlights/kickboxing.mp4"></video>
-          <span class="discipline">Kickboxing</span>
-        </div>
-      </figure>
-      <span class="fighter exchange">
-        <img src="assets/fighters/duck.webp" width="1487" height="1058" loading="lazy" alt="A boxer ducks under a high kick.">
-        <svg viewBox="0 0 1487 1058" aria-hidden="true"><use href="assets/brawler-brain.svg#kit-duck"/></svg>
-      </span>
-    </div>
+      </div>
+    </section>
     <section class="wrap formula" id="formula" aria-labelledby="ingredients-title">
       <div class="intro">
-        <h2 id="ingredients-title">Ingredients<span class="dot">.</span></h2>
-        <p>Experimental formula<span class="separator"> · </span><span>Target amounts per two softgels</span></p>
+        <span class="fighter">
+          <img src="assets/fighters/long-guard.webp" width="724" height="624" loading="lazy" alt="The masked HEMA fencer lunges with both hands on a longsword.">
+          <svg viewBox="0 0 724 624" aria-hidden="true"><use href="assets/brawler-brain.svg#knit" transform="translate(205 182) rotate(-21) skewX(-7) scale(.41 .43)"/></svg>
+        </span>
+        <div>
+          <h2 id="ingredients-title">Ingredients<span class="dot">.</span></h2>
+          <p>Experimental formula<span class="separator"> · </span><span>Target amounts per two softgels</span></p>
+        </div>
+        <span class="fighter">
+          <img src="assets/fighters/side-kick.webp" width="724" height="706" loading="lazy" alt="The kickboxer extends a high side kick toward the fencer.">
+          <svg viewBox="0 0 724 706" aria-hidden="true"><use href="assets/brawler-brain.svg#knit" transform="translate(512 234) rotate(12) skewX(8) scale(.35 .34)"/></svg>
+        </span>
       </div>
       <ol class="ingredients">
         <li>
           <span class="fighter food">
-            <img width="500" height="508" loading="lazy" src="assets/ingredients/salmon.webp" alt="">
-            <svg viewBox="0 0 500 508" aria-hidden="true"><use href="assets/brawler-brain.svg#leather" transform="translate(246 329) rotate(-15) scale(.55 .5)"/></svg>
+            <img width="626" height="626" loading="lazy" src="assets/ingredients/salmon-judo.webp" alt="Salmon sushi in a judo gi, ready to grapple.">
+            <svg viewBox="0 0 626 626" aria-hidden="true"><use href="assets/brawler-brain.svg#cotton" transform="translate(181 501) rotate(16) scale(.6 .58)"/></svg>
           </span>
           <div>
             <div class="amount">
               <h3><a href="https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/" aria-label="DHA research" title="NIH on DHA">DHA <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a></h3>
               <strong>1,200 mg</strong>
             </div>
-            <span class="food-source">Found in salmon</span>
-            <p>DHA helps build the membranes that brain cells use to send and receive signals.</p>
+            <p><strong>DHA is an omega-3 found in salmon.</strong> It helps form the membranes that brain cells use to communicate.</p>
           </div>
         </li>
         <li>
           <span class="fighter food">
-            <img width="768" height="768" loading="lazy" src="assets/ingredients/fish.webp" alt="">
+            <img width="768" height="768" loading="lazy" src="assets/ingredients/fish.webp" alt="A blue fish boxing in pink gloves.">
             <svg viewBox="0 0 768 768" aria-hidden="true"><use href="assets/brawler-brain.svg#leather" transform="translate(426 447) rotate(15) scale(.68 .64)"/></svg>
           </span>
           <div>
             <div class="amount">
-              <h3><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6451074/" aria-label="EPA research" title="EPA and the resolution of inflammation">EPA <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a></h3>
+              <h3><a href="https://pubmed.ncbi.nlm.nih.gov/26718448/" aria-label="EPA research" title="EPA-derived resolvin E1 in cultured brain immune cells">EPA <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a></h3>
               <strong>70 mg</strong>
             </div>
-            <span class="food-source">Found in sardines</span>
-            <p>Your body uses EPA to make signals that help wind down inflammation.</p>
+            <p><strong>EPA is an omega-3 found in sardines.</strong> In lab studies, a molecule made from EPA helped calm inflammation in the brain’s immune cells.</p>
           </div>
         </li>
         <li>
           <span class="fighter food">
-            <img width="504" height="508" loading="lazy" src="assets/ingredients/turmeric.webp" alt="">
-            <svg viewBox="0 0 504 508" aria-hidden="true"><use href="assets/brawler-brain.svg#leather" transform="translate(66 232) rotate(-23) skewX(-10) scale(.71 .61)"/></svg>
+            <img width="626" height="626" loading="lazy" src="assets/ingredients/turmeric-muay-thai.webp" alt="Turmeric root throwing a Muay Thai knee.">
+            <svg viewBox="0 0 626 626" aria-hidden="true"><use href="assets/brawler-brain.svg#cotton" transform="translate(380 413) rotate(17) scale(.37 .38)"/></svg>
           </span>
           <div>
             <div class="amount">
               <h3><a href="https://pubmed.ncbi.nlm.nih.gov/32512782/" aria-label="Turmeric extract research" title="Curcumin and working memory in a 12-week trial">Turmeric extract <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a></h3>
               <strong>300 mg</strong>
             </div>
-            <span class="food-source">Curcumin in turmeric root</span>
-            <p>In a 12-week trial, a form of curcumin improved working memory.</p>
+            <p><strong>Curcumin is found in turmeric root.</strong> In a 12-week study, older adults who took a specific form of curcumin did better on working memory tests.</p>
           </div>
         </li>
         <li>
           <span class="fighter food">
-            <img width="502" height="508" loading="lazy" src="assets/ingredients/algae.webp" alt="">
-            <svg viewBox="0 0 502 508" aria-hidden="true"><use href="assets/brawler-brain.svg#leather" transform="translate(183 327) rotate(-15) scale(.58 .52)"/></svg>
+            <img width="626" height="626" loading="lazy" src="assets/ingredients/algae-longsword.webp" alt="A red microalga in a mesh HEMA mask and padded fencing jacket guards with a two-handed longsword.">
+            <svg viewBox="0 0 626 626" aria-hidden="true"><use href="assets/brawler-brain.svg#knit" transform="translate(187 355) rotate(-19) scale(.56 .58)"/></svg>
           </span>
           <div>
             <div class="amount">
               <h3><a href="https://pubmed.ncbi.nlm.nih.gov/29610561/" aria-label="Astaxanthin research" title="Astaxanthin and word recall in a trial subgroup">Astaxanthin <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a></h3>
               <strong>6 mg</strong>
             </div>
-            <span class="food-source">Found in microalgae</span>
-            <p>In one trial, a subgroup recalled more words with astaxanthin than with a placebo.</p>
+            <p><strong>Astaxanthin is a pigment found in microalgae.</strong> One study found better word recall in adults aged 45–54, but no memory benefit across the full group.</p>
           </div>
         </li>
         <li>
           <span class="fighter food">
-            <img width="514" height="508" loading="lazy" src="assets/ingredients/sunflower.webp" alt="">
-            <svg viewBox="0 0 514 508" aria-hidden="true"><use href="assets/brawler-brain.svg#leather" transform="translate(175 308) rotate(-19) scale(.51 .46)"/></svg>
+            <img width="626" height="626" loading="lazy" src="assets/ingredients/sunflower-sambo.webp" alt="A sunflower in red combat sambo headgear, jacket and boots reaches for a takedown.">
+            <svg viewBox="0 0 626 626" aria-hidden="true"><use href="assets/brawler-brain.svg#leather" transform="translate(167 299) rotate(-17) scale(.51 .48)"/></svg>
           </span>
           <div>
             <div class="amount">
-              <h3><a href="https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/" aria-label="Vitamin E research" title="Vitamin E and oxidation">Vitamin E <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a></h3>
+              <h3><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9719402/" aria-label="Vitamin E research" title="Vitamin E and the nervous system">Vitamin E <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a></h3>
               <strong>7.5 mg</strong>
             </div>
-            <span class="food-source">Found in sunflower seeds</span>
-            <p>Vitamin E helps protect the fats in cell membranes from oxidative damage.</p>
+            <p><strong>Vitamin E is an antioxidant found in sunflower seeds.</strong> It helps protect the fats in brain cell membranes from oxidative damage.</p>
           </div>
         </li>
       </ol>
     </section>
-    <div class="wrap rings">
-      <figure class="scene">
-        <div class="guard">
-          <video data-cut="mma" aria-label="A head kick connects in a UFC bout" muted playsinline preload="none" poster="assets/highlights/mma.jpg" src="assets/highlights/mma.mp4"></video>
-          <span class="discipline">MMA</span>
-        </div>
-      </figure>
-      <figure class="scene">
-        <div class="guard">
-          <video data-cut="hema" aria-label="A tournament strike connects with a fencing mask" muted playsinline preload="none" poster="assets/highlights/hema.jpg" src="assets/highlights/hema.mp4"></video>
-          <button class="discipline" popovertarget="hema-source" aria-label="HEMA video source and license">HEMA<svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button>
-        </div>
-      </figure>
-      <figure class="scene">
-        <div class="guard">
-          <video data-cut="judo" aria-label="A competitor lands head first at the World Judo Championships" muted playsinline preload="none" poster="assets/highlights/judo.jpg" src="assets/highlights/judo.mp4"></video>
-          <span class="discipline">Judo</span>
-        </div>
-      </figure>
-      <figure class="scene">
-        <div class="guard">
-          <video data-cut="sambo" aria-label="A punch lands during a World Sambo Cup bout" muted playsinline preload="none" poster="assets/highlights/sambo.jpg" src="assets/highlights/sambo.mp4"></video>
-          <span class="discipline">Combat sambo</span>
-        </div>
-      </figure>
-    </div>
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="questions">
           <h2 id="faq-title">FAQ<span class="dot">.</span></h2>
           <details open>
             <summary>Who made Brawler Brain?</summary>
-            <p>We’re Hamzeh Hammad and Michael Benfield. We train in combat sambo, Brazilian Jiu Jitsu and HEMA (historical European martial arts). We love training, but brain injuries scare us. We both have careers outside the gym, and our health comes first.</p>
+            <p>We’re Hamzeh Hammad and Michael Benfield. We’re working professionals and college students studying engineering and finance. Between us, we train in combat sambo, Brazilian jiu-jitsu and HEMA (historical European martial arts). We love to fight, and we put our brain health above all else.</p>
           </details>
           <details>
-            <summary>When will it ship?</summary>
-            <p>We haven’t set a ship date. You can save a plan on this device while checkout is closed.</p>
+            <summary>How long does a bottle last?</summary>
+            <p>Each bottle contains 60 softgels. At two a day, that’s a 30-day supply.</p>
           </details>
           <details>
-            <summary>Can I rely on it for protection in sparring?</summary>
-            <p>No. Brawler Brain is a dietary supplement. Never rely on it for protection from a hit.</p>
+            <summary>What does the research cover?</summary>
+            <p>The studies linked above look at individual ingredients. They don’t establish how our experimental formula affects memory or brain health.</p>
           </details>
         </div>
         <span class="fighter dodge">
@@ -221,9 +195,9 @@
   </main>
   <footer class="home-footer">
     <div class="wrap">
-      <span class="fighter single-leg">
-        <img src="assets/fighters/single-leg.webp" width="1512" height="1040" loading="lazy" alt="A sambo fighter catches a HEMA fencer’s lead leg under a sword cut.">
-        <svg viewBox="0 0 1512 1040" aria-hidden="true"><use href="assets/brawler-brain.svg#kit-single-leg"/></svg>
+      <span class="fighter double-leg">
+        <img src="assets/fighters/double-leg.webp" width="724" height="526" loading="lazy" alt="The MMA fighter shoots for a double-leg takedown.">
+        <svg viewBox="0 0 724 526" aria-hidden="true"><use href="assets/brawler-brain.svg#knit" transform="translate(517 332) rotate(-17) skewX(6) scale(.51 .49)"/></svg>
       </span>
       <div class="footer-contact">
         <a class="brand" href="#top" aria-label="Brawler Brain home">
@@ -237,11 +211,16 @@
       <a href="#top">Back to top</a>
     </div>
   </footer>
-  <aside id="hema-source" popover aria-label="HEMA video source">
-    <button class="close" popovertarget="hema-source" popovertargetaction="hide" aria-label="Close source"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
-    <h3>HEMA</h3>
-    <p><a href="https://www.youtube.com/watch?v=TqSEfbQAMgk">Longsword Tournament: Simon vs. Michael</a> by Ochs Historical Martial Arts, Swordtrip The Gathering 2022.</p>
-    <p><a href="https://www.youtube.com/t/creative_commons">Creative Commons Attribution</a>. Cropped, slowed and muted.</p>
+  <aside id="film-credits" popover aria-label="Footage credits">
+    <button class="close" popovertarget="film-credits" popovertargetaction="hide" aria-label="Close credits"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
+    <h3>Footage credits</h3>
+    <p>Competition, training and demonstrations. Clips are trimmed, muted, reframed and retimed. Some colors are adjusted. No endorsement is implied.</p>
+    <p><b>Boxing and kickboxing</b> · ONE Championship, <a href="https://www.onefc.com/videos/the-first-ever-boxing-fight-in-one-was-madness/">Srisaket vs. Díaz</a> and <a href="https://www.onefc.com/videos/one-kick-ko-now-superbon-takes-on-the-man-who-defeated-tawanchai-masaaki-noiri-at-one-173/">Superbon vs. Petrosyan</a>.</p>
+    <p><b>Muay Thai</b> · Competition footage and <a href="https://commons.wikimedia.org/wiki/File:Muay_Thai_in_Lamai.webm">Muay Thai in Lamai</a> by Christophe95. The <a href="assets/highlights/lamai.mp4">edited Lamai clip</a> is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    <p><b>MMA</b> · UFC competition and <a href="https://mixkit.co/free-stock-video/intense-mixed-martial-arts-combat-between-two-women-40985/">training footage</a> from Mixkit under its <a href="https://mixkit.co/license/#videoFree">Free License</a>.</p>
+    <p><b>HEMA</b> · <a href="https://www.youtube.com/watch?v=TqSEfbQAMgk">Longsword Tournament: Simon vs. Michael</a> by Ochs Historical Martial Arts, Swordtrip The Gathering 2022. <a href="https://www.youtube.com/t/creative_commons">Creative Commons Attribution</a>.</p>
+    <p><b>Judo</b> · World Judo Championships and the <a href="https://commons.wikimedia.org/wiki/File:Kata-Guruma.webm">Kata-Guruma</a> demonstration by 1muffe, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+    <p><b>Combat sambo</b> · FIAS, <a href="https://t.me/sambo_fias_official/1640">2025 World Sambo Cup final</a>.</p>
   </aside>
 </body>
 </html>

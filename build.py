@@ -11,15 +11,14 @@ for page in ("index.html", "shop.html"):
 if out.exists():
     shutil.rmtree(out)
 out.mkdir()
-sports = ("boxing", "muay-thai", "kickboxing", "mma", "hema", "judo", "sambo")
 for path in (
     "index.html", "shop.html", "store.js", "shop.css", "styles.css", "script.js",
     "film.js", "assets/fighters/lookdown.webp",
-    *(f"assets/highlights/{sport}.{ext}" for sport in sports for ext in ("jpg", "mp4")),
+    "assets/highlights/fights.jpg", "assets/highlights/fights.mp4", "assets/highlights/lamai.mp4",
     "assets/bottle.webp", "assets/red-softgels.webp", "assets/brain-icon.svg", "assets/brain-icon.png",
     "assets/icons.svg",
-    *(f"assets/ingredients/{name}.webp" for name in ("salmon", "fish", "turmeric", "algae", "sunflower")),
-    *(f"assets/fighters/{name}.webp" for name in ("duck", "single-leg", "dodge", "slip", "lineup")),
+    *(f"assets/ingredients/{name}.webp" for name in ("salmon-judo", "fish", "turmeric-muay-thai", "algae-longsword", "sunflower-sambo")),
+    *(f"assets/fighters/{name}.webp" for name in ("counter", "duck", "single-leg", "dodge", "slip", "long-guard", "side-kick", "double-leg")),
     "assets/fonts/lilita-one.woff2", "assets/fonts/lilitaone-OFL.txt",
     "assets/brawler-brain.svg", "assets/fonts/barlow-semi-800.woff2",
     "assets/fonts/barlow-OFL.txt", "assets/fonts/dm-sans.woff2", "assets/fonts/dmsans-OFL.txt",

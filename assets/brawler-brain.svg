@@ -66,6 +66,10 @@
       <use xlink:href="#cotton" transform="translate(1610 685) rotate(25) skewX(-9) scale(.81 .75)"/>
       <use xlink:href="#band" transform="translate(1564 101) rotate(-26) skewX(-6) scale(1.37 1.44)"/>
     </g>
+    <g id="kit-counter">
+      <use xlink:href="#knit" transform="translate(282 362) rotate(-13) skewX(-8) scale(.37 .4)"/>
+      <use xlink:href="#leather" transform="translate(933 432) rotate(18) skewX(-6) scale(.56 .51)"/>
+    </g>
     <g id="kit-dodge">
       <use xlink:href="#cotton" transform="translate(936 708) rotate(-16) skewX(-10) scale(.87 .92)"/>
       <use xlink:href="#band" transform="translate(1135 203) rotate(5) skewX(3) scale(1.22 1.32)"/>

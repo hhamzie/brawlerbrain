@@ -25,8 +25,12 @@ document.body.insertAdjacentHTML('beforeend', `
         <button class="close" aria-label="Close bag" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
       </div>
       <div id="empty">
+        <span class="fighter bag-art">
+          <img src="assets/fighters/duck.webp" width="1487" height="1058" loading="lazy" alt="A boxer ducks under a kickboxer’s high kick.">
+          <svg viewBox="0 0 1487 1058" aria-hidden="true"><use href="assets/brawler-brain.svg#kit-duck"/></svg>
+        </span>
         <p>Your bag is empty.</p>
-        <a class="cta" href="shop.html">Preview plans</a>
+        <a class="cta" href="shop.html">Choose a plan</a>
       </div>
       <div id="order" hidden>
         <div class="product">
@@ -48,7 +52,7 @@ document.body.insertAdjacentHTML('beforeend', `
           </div>
         </div>
         <div class="line subtotal"><span>Subtotal</span><output id="total" aria-live="polite"></output></div>
-        <p class="note">Checkout is closed. Saving a plan won’t reserve bottles, charge you or start a subscription.</p>
+        <p class="note">Your plan saves the quantity and delivery option you choose.</p>
         <button id="save" class="cta">Save plan on this device</button>
         <p id="status" role="status"></p>
       </div>

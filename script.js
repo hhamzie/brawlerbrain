@@ -57,7 +57,7 @@ function render(count) {
   bag.querySelector('#total').textContent = '$' + count * price + (monthly ? ' / month' : '');
   bag.querySelector('.subtotal span').textContent = monthly ? 'Total' : 'Subtotal';
   bag.querySelector('#save').textContent = isSaved() ? 'Continue shopping' : 'Save plan on this device';
-  bag.querySelector('#status').textContent = count && isSaved() ? 'Plan saved on this device. No bottles reserved.' : '';
+  bag.querySelector('#status').textContent = count && isSaved() ? 'Plan saved on this device.' : '';
   if (add) selectCount(pick);
 }
 
