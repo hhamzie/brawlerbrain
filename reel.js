@@ -13,7 +13,7 @@
     }
   }));
   if (!available.every(Boolean)) return;
-  template.replaceWith(template.content);
+  template.replaceWith(document.importNode(template.content, true));
   if (location.hash === '#highlights') document.getElementById('highlights').scrollIntoView({ behavior: 'instant' });
 
   const frame = document.querySelector('.footage');
@@ -33,6 +33,7 @@
       effects.clear();
       return;
     }
+    if (clip.error) unavailable.add(clip);
     if (clip.ended || clip.error) return advance();
     if (!clip.paused) return;
     clip.play().catch(error => {
