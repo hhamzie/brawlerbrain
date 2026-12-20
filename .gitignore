@@ -5,3 +5,6 @@
 # Render output and local shoot / licensing review assets
 /dist/
 /assets/clips/
+
+# Local preview alias
+/dist-local

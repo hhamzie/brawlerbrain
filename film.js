@@ -1,24 +1,39 @@
-(() => {
-  const video = document.querySelector('.guard video');
-  const effect = createImpactLayer(document.querySelector('.guard .impact'));
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let onScreen = false;
+// Every visible panel runs independently. A stopped panel shows its contact frame.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+for (const video of document.querySelectorAll('.guard video')) {
+  const frame = video.parentElement;
+  frame.style.backgroundImage = 'url("' + video.poster + '")';
+  comicImpact(frame);
+  let visible = false;
+  let enabled = !reducedMotion.matches;
 
-  function sync() {
-    if (reduced.matches || !onScreen || document.hidden) {
+  function syncPlayback() {
+    if (visible && enabled && !document.hidden) {
+      video.play().catch(() => frame.classList.remove('playing'));
+    } else {
       video.pause();
-      effect.stop();
-      effect.clear();
-      return;
+      frame.classList.remove('playing');
     }
-    // The poster remains in place if a device blocks muted playback.
-    video.play().catch(() => {});
   }
-  video.addEventListener('playing', () => effect.follow(video));
-  reduced.addEventListener('change', sync);
-  document.addEventListener('visibilitychange', sync);
+
+  video.addEventListener('playing', () => frame.classList.toggle('playing', !video.paused));
+  video.addEventListener('pause', () => frame.classList.remove('playing'));
+  video.addEventListener('error', () => frame.classList.remove('playing'));
+  const toggle = document.createElement('button');
+  toggle.className = 'motion';
+  const sport = frame.querySelector('.discipline').textContent;
+  function setMotion(value) {
+    enabled = value;
+    toggle.textContent = (enabled ? 'Pause ' : 'Play ') + sport;
+    syncPlayback();
+  }
+  toggle.addEventListener('click', () => setMotion(!enabled));
+  frame.append(toggle);
+  reducedMotion.addEventListener('change', () => setMotion(!reducedMotion.matches));
+  document.addEventListener('visibilitychange', syncPlayback);
+  setMotion(enabled);
   new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
-    sync();
-  }).observe(video);
-})();
+    visible = entry.isIntersecting;
+    syncPlayback();
+  }).observe(frame);
+}

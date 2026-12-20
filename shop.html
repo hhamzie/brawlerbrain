@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf4">
+  <title>Shop Brawler Brain | 60 softgels</title>
+  <meta name="description" content="Brawler Brain 5-in-1 for fighters. Explore the experimental formula and preview a $50 preorder for 60 softgels.">
+  <link rel="canonical" href="https://brawlerbrain.com/shop.html">
+  <link rel="icon" href="assets/brain-icon.png" sizes="64x64" type="image/png">
+  <link rel="icon" href="assets/brain-icon.svg" sizes="any" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shop.css">
+  <script defer src="store.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body id="top" class="shop-page">
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="Brawler Brain home">
+        <svg viewBox="72 74 1060 736" aria-hidden="true"><use href="assets/brawler-brain.svg#mascot"/></svg>
+        <svg viewBox="68 860 1064 128" aria-hidden="true"><use href="assets/brawler-brain.svg#wordmark"/></svg>
+      </a>
+      <nav aria-label="Main">
+        <a href="shop.html" aria-current="page">Shop</a>
+        <a href="./#formula">Ingredients</a>
+        <a href="./#faq">FAQ</a>
+        <button class="bag" aria-label="Open bag" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bag"/></svg><span id="count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap shop-main">
+    <a class="return" href="./"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg> Back to home</a>
+    <section class="product-page" aria-labelledby="product-title">
+      <div class="gallery">
+        <div class="packshot">
+          <div class="front-view" role="img" aria-label="Front of the Brawler Brain bottle. The Brain Health Supplement for Fighters. 60 softgels.">
+            <div class="bottle">
+            <img src="assets/bottle.webp" alt="" width="1024" height="1536" fetchpriority="high">
+          </div>
+          </div>
+          <div class="back-view">
+            <div class="bottle back">
+              <img src="assets/bottle.webp" width="1024" height="1536" alt="">
+              <div class="label back-label">
+                <div class="panel">
+                  <b>Experimental formula</b>
+                  <p>Serving size <strong>2 softgels</strong></p>
+                  <p>Servings per bottle <strong>30</strong></p>
+                  <div class="rule">Amount per serving</div>
+                  <dl><div><dt>DHA</dt><dd>1,200 mg</dd></div><div><dt>EPA</dt><dd>70 mg</dd></div><div><dt>Turmeric extract</dt><dd>300 mg</dd></div><div><dt>Astaxanthin</dt><dd>6 mg</dd></div><div><dt>Vitamin E</dt><dd>7.5 mg</dd></div></dl>
+                  <small>Amounts may change before launch.</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="zoom" aria-label="Enlarge both bottle labels" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom"/></svg></button>
+        </div>
+        <div class="ticket">
+          <span>First run <b>200 bottles planned</b></span>
+          <span><output id="left">199</output> left after selection</span>
+        </div>
+      </div>
+      <div class="info">
+        <div class="availability"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#time"/></svg> Preorder preview</div>
+        <h1 id="product-title">Brawler Brain</h1>
+        <p class="tagline">The Brain Health Supplement for Fighters</p>
+        <div class="unit-price"><strong>$50</strong> <span>60 softgels / 30 servings</span></div>
+        <p>We’re designing two easy-to-swallow softgels for your daily routine. One bottle lasts 30 days.</p>
+        <fieldset class="plans">
+          <legend>Delivery plan for all bottles</legend>
+          <label><input type="radio" name="plan" value="once" checked> One-time <span>$50 each</span></label>
+          <label><input type="radio" name="plan" value="monthly"> Monthly <span>$50 each month</span></label>
+        </fieldset>
+        <div class="purchase">
+          <div class="stepper" role="group" aria-label="Number of bottles">
+                <button id="pick-less" aria-label="One fewer bottle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#minus"/></svg></button>
+                <output id="pick-quantity" aria-label="Bottles">1</output>
+                <button id="pick-more" aria-label="One more bottle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></button>
+              </div>
+          <button class="cta add"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bag"/></svg> Add to bag <span class="add-total">$50</span></button>
+        </div>
+        <p class="availability-note">Preview only. Saving a plan doesn’t reserve stock, take payment or start a subscription.</p>
+        <details>
+          <summary>What’s inside?</summary>
+          <dl class="facts"><div><dt>DHA</dt><dd>1,200 mg</dd></div><div><dt>EPA</dt><dd>70 mg</dd></div><div><dt>Turmeric extract</dt><dd>300 mg</dd></div><div><dt>Astaxanthin</dt><dd>6 mg</dd></div><div><dt>Vitamin E</dt><dd>7.5 mg</dd></div></dl>
+          <p>Target amounts per two softgels for our experimental formula. <a href="./#formula">Read the ingredient research</a></p>
+        </details>
+        <details>
+          <summary>Order status and shipping</summary>
+          <p>Your plan stays on this device. Checkout isn’t open and there’s no ship date yet. The ticket previews the planned first run, including only the first delivery of a monthly plan.</p>
+        </details>
+      </div>
+      <img class="slip" src="assets/fighters/slip.webp" alt="An MMA fighter slips under a Muay Thai elbow." loading="lazy">
+    </section>
+  </main>
+  <dialog class="lightbox" aria-label="Enlarged bottle labels">
+    <button class="close" aria-label="Close enlarged view" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
+    <div class="enlarged"></div>
+  </dialog>
+  <footer>
+    <img class="lineup" src="assets/fighters/lineup.webp" alt="The seven Brawler Brain fighters, with the HEMA fencer in the middle." loading="lazy">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Brawler Brain home">
+        <svg viewBox="72 74 1060 736" aria-hidden="true"><use href="assets/brawler-brain.svg#mascot"/></svg>
+        <svg viewBox="68 860 1064 128" aria-hidden="true"><use href="assets/brawler-brain.svg#wordmark"/></svg>
+      </a>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="./#formula">Ingredients</a>
+      <a href="./#faq">FAQ</a>
+    </div>
+  </footer>
+</body>
+</html>

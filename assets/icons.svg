@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bag" viewBox="0 0 32 32">
+    <path d="M5 10Q14 9 27 10L29 28Q18 30 3 28L5 10ZM11 14V9C11 1 21 1 21 9V14" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="minus" viewBox="0 0 24 24">
+    <path d="M4 12Q11 11.5 20 12" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="plus" viewBox="0 0 24 24">
+    <path d="M4 12Q11 11.5 20 12M12 4Q12.5 11 12 20" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="M4 4Q11 12 20 20M4 20Q13 12 20 4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="next" viewBox="0 0 24 24">
+    <path d="M2 12Q13 11 21 12M14 5 21 12 14 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none"/>
+  </symbol>
+  <symbol id="shine" viewBox="0 0 30 34">
+    <path d="M15 0Q17 14 30 17Q17 19 15 34Q13 20 0 17Q13 15 15 0Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="time" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7">
+      <path d="M14 3C-1 4-1 29 16 29S34 1 14 3Z"/>
+      <path d="M16 9V17L22 20"/>
+    </g>
+  </symbol>
+  <symbol id="zoom" viewBox="0 0 30 30">
+    <path d="M19 5C10-3-2 9 5 18S28 16 19 5ZM19 19 27 27M8 12H16M12 8V16" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="flask" viewBox="0 0 32 32">
+    <path d="M10 3H22M13 4V12L4 25Q2 29 7 29H25Q30 29 28 25L19 12V4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M10 19Q15 16 22 19L27 27H5Z" fill="currentColor"/>
+    <circle cx="12" cy="23" r="1.6" fill="#ffefd9"/><circle cx="17" cy="25" r="1" fill="#ffefd9"/>
+  </symbol>
+</svg>

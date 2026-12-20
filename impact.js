@@ -1,137 +1,124 @@
-// Each cue uses the first contact frame and a position in the uncropped source.
+// Each edit has one contact. Time, fractional position and angle of the blow.
 const contacts = {
-  'High guard': [
-    { start: 9 * 1001 / 24000, x: .548, y: .52, direction: -42, size: .60, duration: .18 },
-    { start: 37 * 1001 / 24000, x: .60, y: .50, direction: -157, size: .58, duration: .18 },
-    { start: 64 * 1001 / 24000, x: .597, y: .706, direction: -48, size: .60, duration: .18 }
-  ],
-  'Muay Thai': [
-    { start: 24 / 60, x: .293, y: .425, direction: -165, size: 1, duration: .205 }
-  ],
-  'Boxing': [
-    { start: 5 / 30, x: .265, y: .312, direction: -158, size: .83, duration: .205 },
-    { start: 10 / 30, x: .48, y: .315, direction: -12, size: .52, duration: .205 }
-  ],
-  'MMA': [
-    { start: 53 / 60, x: .704, y: .439, direction: -19, size: .96, duration: .205 }
-  ],
-  'Combat Sambo': [
-    { start: 24 / 30, x: .29, y: .183, direction: -149, size: .83, duration: .205 }
-  ],
-  'Judo': [
-    { start: 40 / 30, x: .947, y: .82, direction: 66, size: 1.12, duration: .205 }
-  ],
-  'HEMA': [
-    { start: 24 / 30, x: .76, y: .422, direction: -24, size: .86, duration: .205 }
-  ]
+  boxing: [.63, .51, .36, 2.94],
+  kickboxing: [1, .43, .39, -.21],
+  'muay-thai': [.51, .26, .45, -2.97],
+  mma: [.73, .71, .57, -.1],
+  hema: [.84, .72, .35, .04],
+  sambo: [.68, .29, .24, -2.85],
+  judo: [1.02, .74, .80, 1.34]
 };
 
-function createImpactLayer(canvas) {
+function comicImpact(frame) {
+  const video = frame.querySelector('video');
+  const canvas = frame.querySelector('canvas');
+  const [t, x, y, direction] = contacts[video.dataset.cut];
   const ctx = canvas.getContext('2d');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let source, frameId, painted = false;
-  let fit, offsetX, offsetY;
+  let painted = false;
+  let handle;
 
   function clear() {
-    if (painted) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!painted) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     painted = false;
+    frame.classList.remove('contact');
   }
+
+  // Brush silhouettes for the contact cel and the two edges of a dissipating arc.
+  const slash = new Path2D('M-85 3Q-27 -7 -7 -4L-25 -30L-3 -15L4 -61L10 -21L63 -51L29 -14L125 -31L31 0L50 9L16 9L53 62L9 24L5 42L-5 12L-39 24L-16 7Z');
+  const arc = new Path2D('M-30 -91Q68 -48 42 31L48 22Q31 73 -40 91Q48 50 29 -27L27 -9Q23 -58 -30 -91Z');
+  const stroke = new Path2D('M0 0 Q36 -6 100 -1 L64 0 L92 2 Q32 4 0 0');
 
   function paint(time) {
-    clear();
-    if (!source || !source.videoWidth || motion.matches) return;
-    for (const cue of contacts[source.dataset.sport]) {
-      const phase = (time - cue.start) / cue.duration;
-      if (phase < -.0001 || phase >= 1) continue;
+    const elapsed = time - t;
+    if (elapsed < -.06 || elapsed >= .39) return clear();
+    const { width, height } = canvas;
+    const cel = Math.floor(elapsed * 24);
+    const phase = Math.max(cel, 0) / 10;
+    const ink = '#260f28';
+    const paper = '#fff9e2';
+    ctx.clearRect(0, 0, width, height);
+    frame.classList.toggle('contact', cel === 0 || cel === 1);
+    painted = true;
+    ctx.save();
+    ctx.translate(width * x, height * y);
+    ctx.scale(width / 500, width / 500);
+    ctx.rotate(direction);
 
-      // Apply the player's fixed object-fit and object-position to the source point.
-      const { width, height } = canvas;
-      const { videoWidth, videoHeight } = source;
-      const scale = fit(width / videoWidth, height / videoHeight);
-      const x = (width - videoWidth * scale) * offsetX + cue.x * videoWidth * scale;
-      const y = (height - videoHeight * scale) * offsetY + cue.y * videoHeight * scale;
+    // Tapered smears along the incoming strike rather than a full-frame flash.
+    if (cel < 4) {
+      for (let i = 0; i < 11; i++) {
+        ctx.save();
+        ctx.translate(-30 - i * 9 + 45 * phase, (i % 2 ? -1 : 1) * (27 + (i * 13 % 70)));
+        ctx.rotate(i % 2 ? .17 : -.17);
+        ctx.scale(-5, i % 4 === 0 ? 1.5 : .47);
+        ctx.fillStyle = i % 3 ? paper : ink;
+        ctx.globalAlpha = (cel < 0 ? .4 : .9) - phase * 2;
+        ctx.fill(stroke);
+        ctx.restore();
+      }
+    }
+    if (cel >= 0 && cel < 2) {
       ctx.save();
-      ctx.translate(x, y);
-      const unit = width / 440 * cue.size;
-      ctx.scale(unit, unit);
-      ctx.rotate(cue.direction * Math.PI / 180);
-      drawHit(ctx, Math.max(0, phase));
+      ctx.scale(cel ? .88 : .62, cel ? .8 : .64);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = ink;
+      ctx.stroke(slash);
+      ctx.fillStyle = cel ? '#fc518d' : paper;
+      ctx.fill(slash);
+      ctx.scale(.65, .54);
+      ctx.fillStyle = cel ? paper : '#ff5698';
+      ctx.fill(slash);
       ctx.restore();
-      painted = true;
     }
+    if (cel >= 1) {
+      ctx.globalAlpha = 1 - phase;
+      ctx.save();
+      ctx.translate(18 + 104 * phase, 0);
+      ctx.scale(.66 + phase, .43 + phase * 1.4);
+      ctx.fillStyle = ink;
+      ctx.fill(arc);
+      ctx.translate(4, 0);
+      ctx.fillStyle = paper;
+      ctx.fill(arc);
+      ctx.restore();
+      // Staggered flecks travel with the strike and drop under gravity.
+      for (let i = 0; i < 27; i++) {
+        ctx.save();
+        const angle = (i * 2.39996 % 3.8) - 1.9;
+        const d = (70 + (i * 113 % 220)) * Math.sqrt(phase);
+        ctx.translate(d * Math.cos(angle), d * Math.sin(angle) + phase * phase * 52);
+        ctx.rotate(angle + phase * .35);
+        ctx.scale((1 - phase) * (.06 + (i % 5) * .135), (i % 4 + 1) * .34);
+        ctx.fillStyle = i % 6 === 0 ? '#ff6199' : i % 3 ? paper : ink;
+        ctx.fill(stroke);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
   }
-
-  function drawFrame(now, info) {
-    frameId = undefined;
-    paint(info ? info.mediaTime : source.currentTime);
-    if (!source.paused && !source.ended) schedule();
+  function next(now, info) {
+    handle = undefined;
+    if (video.paused || video.ended) return;
+    paint(info ? info.mediaTime : video.currentTime);
+    if (!video.paused && !video.ended) schedule();
   }
-
   function schedule() {
-    if (frameId !== undefined || motion.matches) return;
-    frameId = source.requestVideoFrameCallback
-      ? source.requestVideoFrameCallback(drawFrame)
-      : requestAnimationFrame(drawFrame);
+    if (handle !== undefined) return;
+    handle = video.requestVideoFrameCallback ? video.requestVideoFrameCallback(next) : requestAnimationFrame(next);
   }
-
-  function stop() {
-    if (frameId !== undefined) {
-      if (source.cancelVideoFrameCallback) source.cancelVideoFrameCallback(frameId);
-      else cancelAnimationFrame(frameId);
-      frameId = undefined;
+  video.addEventListener('playing', schedule);
+  video.addEventListener('pause', () => {
+    if (handle !== undefined) {
+      if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(handle);
+      else cancelAnimationFrame(handle);
     }
-  }
-
-  function follow(video) {
-    stop();
-    source = video;
-    const style = getComputedStyle(video);
-    fit = style.objectFit === 'contain' ? Math.min : Math.max;
-    [offsetX, offsetY] = style.objectPosition.split(' ').map(value => parseFloat(value) / 100);
-    paint(source.currentTime);
-    if (!source.paused) schedule();
-  }
-
+    handle = undefined;
+    clear();
+  });
   new ResizeObserver(() => {
-    const density = Math.min(devicePixelRatio, 2);
-    canvas.width = Math.round(canvas.clientWidth * density);
-    canvas.height = Math.round(canvas.clientHeight * density);
-    if (source) paint(source.currentTime);
-  }).observe(canvas);
-  motion.addEventListener('change', () => { if (source) follow(source); });
-  return { follow, stop, clear };
-}
-
-// A momentary white glint and three tapered strokes leave the contact visible.
-// Media time drives every mark so the cue stays in step at both 30 and 60 fps.
-function drawHit(ctx, t) {
-  const travel = 1 - (1 - t) ** 2;
-  ctx.globalAlpha = Math.min(1, (1 - t) * 2);
-  ctx.fillStyle = '#fffaf4';
-  if (t < .4) {
-    ctx.save();
-    const scale = 1 - t / .4;
-    ctx.scale(scale, scale);
-    ctx.beginPath();
-    ctx.moveTo(-23, 0);
-    ctx.quadraticCurveTo(-2, -2, 0, -19);
-    ctx.quadraticCurveTo(2, -2, 27, 0);
-    ctx.quadraticCurveTo(2, 2, 0, 19);
-    ctx.quadraticCurveTo(-2, 2, -23, 0);
-    ctx.fill();
-    ctx.restore();
-  }
-  for (const [angle, length, offset] of [[-.78, 34, 3], [-.08, 54, 0], [.54, 28, 4]]) {
-    ctx.save();
-    ctx.rotate(angle);
-    ctx.translate(12 + 50 * travel + offset, 0);
-    ctx.scale(1 - travel * .66, 1 - t * .6);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(length - 3, -3.7);
-    ctx.quadraticCurveTo(length + 3, 0, length - 3, 3.7);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
+    const scale = Math.min(2, devicePixelRatio);
+    canvas.width = Math.round(canvas.clientWidth * scale);
+    canvas.height = Math.round(canvas.clientHeight * scale);
+  }).observe(frame);
 }

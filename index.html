@@ -4,30 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf4">
-  <title>Brawler Brain: Brain Health Supplements</title>
-  <meta name="description" content="Meet Brawler Brain, a 5-in-1 brain health supplement in development for combat sports athletes. See the five ingredients and proposed amounts per two softgels.">
+  <title>Brawler Brain</title>
+  <meta name="description" content="Brawler Brain 5-in-1 for fighters. Explore the experimental formula and preview a $50 preorder for 60 softgels.">
   <link rel="canonical" href="https://brawlerbrain.com/">
-  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="icon" href="assets/brain-icon.png" sizes="64x64" type="image/png">
+  <link rel="icon" href="assets/brain-icon.svg" sizes="any" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/barlow-semi-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="store.js"></script>
   <script defer src="script.js"></script>
   <script defer src="impact.js"></script>
+  <script defer src="film.js"></script>
 </head>
 <body id="top">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="shine" viewBox="0 0 48 56">
-      <path d="M23.7 1C26 19 30 24 47 27.5 30 31 26 36 23.7 55 21.4 36 17 31 1 27.5 17 24 21.4 19 23.7 1Z"/>
-    </symbol>
-    <symbol id="down" viewBox="0 0 24 24">
-      <path d="M12 3v17M4 12l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="gel" viewBox="0 0 50 52">
-      <g fill="currentColor" transform="rotate(36 25 26)">
-        <rect x="6" y="7" width="17" height="36" rx="9"/><rect x="27" y="10" width="17" height="36" rx="9"/>
-        <path d="M11 18v-3q0-3 3-3m18 9v-3q0-3 3-3" fill="none" stroke="#fffaf4" stroke-width="2.3" stroke-linecap="round"/>
-      </g>
-    </symbol>
+  <svg class="ink-filter" aria-hidden="true" width="0" height="0">
+    <filter id="clean-ink" color-interpolation-filters="sRGB">
+      <feComponentTransfer><feFuncA type="linear" slope="1.7" intercept="-.7"/></feComponentTransfer>
+    </filter>
   </svg>
   <header>
     <div class="wrap nav">
@@ -35,181 +29,181 @@
         <svg viewBox="72 74 1060 736" aria-hidden="true"><use href="assets/brawler-brain.svg#mascot"/></svg>
         <svg viewBox="68 860 1064 128" aria-hidden="true"><use href="assets/brawler-brain.svg#wordmark"/></svg>
       </a>
-      <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
-      <nav id="nav" aria-label="Main">
+      <nav aria-label="Main">
+        <a href="shop.html">Shop</a>
         <a href="#formula">Ingredients</a>
-        <a href="#film">Fight film</a>
         <a href="#faq">FAQ</a>
+        <button class="bag" aria-label="Open bag" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bag"/></svg><span id="count">0</span>
+        </button>
       </nav>
     </div>
   </header>
   <main>
-    <section class="hero" aria-labelledby="headline">
+    <section class="hero" id="shop" aria-labelledby="headline">
       <div class="wrap stage">
         <div class="pitch">
-          <p class="kicker"><svg aria-hidden="true"><use href="#gel"/></svg>Brain health supplements</p>
-          <h1 id="headline"><span>5-in-1</span><br>for fighters<span class="period">.</span></h1>
-          <p class="intro">We’re developing a daily formula for combat sports athletes. Five ingredients, two softgels per serving.</p>
-          <a class="cta" href="#formula">Meet the five ingredients <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <h1 id="headline"><span>5-in-1</span> for fighters<span class="dot">.</span></h1>
+          <p>Make brain health part of your daily routine.<br>Two softgels a day. One bottle a month.</p>
         </div>
-        <figure class="art" aria-label="Brawler Brain 5-in-1 bottle concept with two softgels">
-          <svg class="swirl" aria-hidden="true" viewBox="0 0 720 720">
-            <defs>
-              <pattern id="screen" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
-                <circle cx="5" cy="5" r="2.05" fill="#cd2c6d"/>
-              </pattern>
-            </defs>
-            <path fill="#ff92b5" d="M143 161C234 41 446 8 569 118S739 382 606 547C489 692 264 734 126 590 20 481 43 293 143 161Z"/>
-            <path fill="url(#screen)" opacity=".48" d="M109 217C19 442 199 699 485 538Q650 449 662 287C729 558 360 830 125 600Q-21 464 109 217Z"/>
-            <g fill="none" stroke="#fffaf4" stroke-width="4" stroke-linecap="round">
-              <path d="M202 498C-212 665 77 369 314 248S919 30 576 287"/>
-              <path d="M527 184Q593 158 642 159"/>
-            </g>
-            <g fill="#fffaf4">
-              <use href="#shine" x="92" y="238" width="58" height="70"/>
-              <use href="#shine" x="149" y="221" width="21" height="26"/>
-              <use href="#shine" x="540" y="452" width="65" height="77"/>
-            </g>
-          </svg>
-          <div class="shadow"></div>
+        <figure class="art">
+          <img class="lookdown" src="assets/fighters/lookdown.webp" alt="A masked HEMA fencer and four other fighters lean in for a closer look." fetchpriority="high">
           <div class="bottle">
             <img src="assets/bottle.webp" alt="" width="1024" height="1536" fetchpriority="high">
-            <div class="label" aria-hidden="true">
-              <svg class="wrap-art" viewBox="0 0 400 400" preserveAspectRatio="none">
-                <path fill="#ff78a5" d="M0 0H400V400H0Z"/>
-                <path fill="#fff7ea" d="M0 63Q101 -5 329 14L400 20V265Q128 293 0 335Z"/>
-                <path fill="#fff7ea" d="M0 37L155 8 0 53ZM400 278L325 286 400 296Z"/>
-                <path fill="#38102d" d="M0 309Q87 280 400 271V400H0Z"/>
-                <path fill="#38102d" d="M0 292L138 284 0 322ZM400 255L249 277 400 281Z"/>
-                <path fill="#ff78a5" d="M0 388L105 399H0ZM400 359L310 388 400 378Z"/>
-                <g fill="#ec427e"><use href="#shine" x="53" y="73" width="24" height="29"/><use href="#shine" x="323" y="39" width="21" height="27"/></g>
-              </svg>
-              <svg class="label-face" viewBox="72 74 1060 736"><use href="assets/brawler-brain.svg#mascot"/></svg>
-              <svg class="label-type" viewBox="68 860 1064 128"><use href="assets/brawler-brain.svg#wordmark"/></svg>
-              <div class="label-desc">5-in-1 Brain Health</div>
-              <div class="label-count">Dietary supplement <b>✦</b> 60 softgels</div>
-            </div>
           </div>
-          <span class="softgel one" aria-hidden="true"></span>
-          <span class="softgel two" aria-hidden="true"></span>
-          <svg class="accent" viewBox="0 0 100 85" aria-hidden="true"><path d="M28 56 10 15Q9 8 15 7L24 5Q31 3 31 12L33 55Q33 61 28 56ZM47 54 60 9Q62 4 67 6L76 11Q82 13 78 20L52 57Q46 64 47 54ZM58 70 90 45Q96 42 99 47L100 57Q101 62 95 64L60 75Q53 77 58 70Z"/></svg>
         </figure>
+        <div class="buy">
+          <a class="cta" href="shop.html">Shop Brawler Brain <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
+          <span class="price">$50 per bottle</span>
+        </div>
       </div>
     </section>
-    <div class="stats">
-      <div class="wrap">
-        <p><strong>5</strong>ingredients</p>
-        <svg aria-hidden="true"><use href="#shine"/></svg>
-        <p><strong>2</strong>softgels per serving</p>
-        <svg aria-hidden="true"><use href="#shine"/></svg>
-        <p><strong>30</strong>servings per bottle</p>
-      </div>
+    <div class="wrap rings">
+      <figure class="scene">
+        <div class="guard">
+          <video data-cut="boxing" aria-label="A punch to the face in the Srisaket and Díaz title bout" muted playsinline loop preload="none" poster="assets/highlights/boxing.jpg" src="assets/highlights/boxing.mp4"></video>
+          <canvas class="impact" aria-hidden="true"></canvas>
+          <span class="discipline">Boxing</span>
+        </div>
+      </figure>
+      <figure class="scene">
+        <div class="guard">
+          <video data-cut="muay-thai" aria-label="A high kick connects with the side of the head in the ring" muted playsinline loop preload="none" poster="assets/highlights/muay-thai.jpg" src="assets/highlights/muay-thai.mp4"></video>
+          <canvas class="impact" aria-hidden="true"></canvas>
+          <span class="discipline">Muay Thai</span>
+        </div>
+      </figure>
+      <figure class="scene">
+        <div class="guard">
+          <video data-cut="kickboxing" aria-label="Superbon lands a head kick against Giorgio Petrosyan" muted playsinline loop preload="none" poster="assets/highlights/kickboxing.jpg" src="assets/highlights/kickboxing.mp4"></video>
+          <canvas class="impact" aria-hidden="true"></canvas>
+          <span class="discipline">Kickboxing</span>
+        </div>
+      </figure>
     </div>
     <section class="wrap formula" id="formula" aria-labelledby="ingredients-title">
-      <div class="summary">
-        <p class="kicker">The formula</p>
-        <h2 id="ingredients-title">What’s<br> inside<span class="period">?</span></h2>
-        <p>Proposed amounts per two softgels. The studies cover individual ingredients, not the full formula.</p>
+      <div class="intro">
+        <img class="exchange" src="assets/fighters/duck.webp" loading="lazy" alt="A boxer ducks under a high kick.">
+        <h2 id="ingredients-title">What’s inside<span class="dot">?</span></h2>
+        <p>These are our target amounts for two softgels. The formula is experimental. The research below covers each ingredient individually.</p>
+      <figure class="scene">
+        <div class="guard">
+          <video data-cut="mma" aria-label="A head kick connects in a UFC bout" muted playsinline loop preload="none" poster="assets/highlights/mma.jpg" src="assets/highlights/mma.mp4"></video>
+          <canvas class="impact" aria-hidden="true"></canvas>
+          <span class="discipline">MMA</span>
+        </div>
+      </figure>
       </div>
       <ol class="ingredients">
         <li>
-          <div class="ing-top"><h3>DHA</h3><strong>1,200 mg</strong></div>
-          <p>An omega-3 fat that helps form the membranes around brain cells.</p>
-          <a href="https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/">NIH guide to omega-3s</a>
+          <img class="food" width="320" height="320" loading="lazy" src="assets/ingredients/salmon.webp" alt="">
+          <div>
+            <div class="amount"><h3>DHA</h3><strong>1,200 mg</strong></div>
+            <p>DHA is an omega-3 fat your body uses to build brain cell membranes. It makes up most of the omega-3s in this blend.</p>
+            <a href="https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/">NIH on omega-3s <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
+          </div>
         </li>
         <li>
-          <div class="ing-top"><h3>EPA</h3><strong><small>At least</small> 70 mg</strong></div>
-          <p>An omega-3 your body uses to make chemical signals that help cells communicate.</p>
-          <a href="https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/">NIH guide to omega-3s</a>
+          <img class="food" width="320" height="320" loading="lazy" src="assets/ingredients/fish.svg" alt="">
+          <div>
+            <div class="amount"><h3>EPA</h3><strong>70 mg</strong></div>
+            <p>EPA is another omega-3. Your body uses it to make chemical signals that help regulate inflammation.</p>
+            <a href="https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/">NIH on omega-3s <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
+          </div>
         </li>
         <li>
-          <div class="ing-top"><h3>Turmeric extract</h3><strong>300 mg</strong></div>
-          <p>TurmiPure Gold is designed to help your body absorb curcumin, a natural compound in turmeric.</p>
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8245892/">Curcumin absorption study</a>
+          <img class="food" width="320" height="320" loading="lazy" src="assets/ingredients/turmeric.webp" alt="">
+          <div>
+            <div class="amount"><h3>Turmeric extract</h3><strong>300 mg</strong></div>
+            <p>In a small trial of TurmiPure Gold, some measures of muscle function improved after exercise. Overall soreness didn’t.</p>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41040018/">Exercise study <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
+          </div>
         </li>
         <li>
-          <div class="ing-top"><h3>Astaxanthin</h3><strong>6 mg</strong></div>
-          <p>A red-orange pigment found in algae. Researchers are studying its antioxidant effects in people.</p>
-          <a href="https://pubmed.ncbi.nlm.nih.gov/41710469/">Review of antioxidant research</a>
+          <img class="food" width="320" height="320" loading="lazy" src="assets/ingredients/algae.webp" alt="">
+          <div>
+            <div class="amount"><h3>Astaxanthin</h3><strong>6 mg</strong></div>
+            <p>This antioxidant comes from microalgae. Researchers are studying whether it can reduce oxidative stress after hard exercise. Results so far are mixed.</p>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41710469/">Research review <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
+          </div>
         </li>
         <li>
-          <div class="ing-top"><h3>Vitamin E</h3><strong>7.5 mg</strong></div>
-          <p>An antioxidant that helps protect cells from damage by free radicals.</p>
-          <a href="https://ods.od.nih.gov/factsheets/VitaminE-Consumer/">NIH guide to vitamin E</a>
+          <img class="food" width="320" height="320" loading="lazy" src="assets/ingredients/sunflower.webp" alt="">
+          <div>
+            <div class="amount"><h3>Vitamin E</h3><strong>7.5 mg</strong></div>
+            <p>Vitamin E helps protect the fats in cell membranes from oxidative damage. Our proposed serving provides half the daily amount recommended for most adults.</p>
+            <a href="https://ods.od.nih.gov/factsheets/VitaminE-Consumer/">NIH on vitamin E <svg class="external" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
+          </div>
         </li>
       </ol>
     </section>
-    <!-- local-reel -->
-    <template id="review-film">
-      <section class="highlights" id="highlights" aria-label="Combat sports highlights">
-        <div class="wrap reel">
-          <div class="offscreen-title">
-            <p class="kicker">Combat sports</p>
-            <h2>Fight reel<span class="period">.</span></h2>
-            <ol class="disciplines" aria-label="Disciplines">
-              <li aria-current="true">Muay Thai</li><li>Boxing</li><li>HEMA</li><li>MMA</li><li>Combat Sambo</li><li>Judo</li>
-            </ol>
-          </div>
-          <div class="footage" aria-hidden="true">
-            <video class="is-current" src="assets/clips/muay-thai.mp4" data-sport="Muay Thai" muted playsinline preload="none" poster="assets/clips/muay-thai.webp"></video>
-            <video src="assets/clips/boxing.mp4" data-sport="Boxing" muted playsinline preload="none"></video>
-            <video src="assets/clips/hema.mp4" data-sport="HEMA" muted playsinline preload="none"></video>
-            <video src="assets/clips/mma.mp4" data-sport="MMA" muted playsinline preload="none"></video>
-            <video src="assets/clips/combat-sambo.mp4" data-sport="Combat Sambo" muted playsinline preload="none"></video>
-            <video src="assets/clips/judo.mp4" data-sport="Judo" muted playsinline preload="none"></video>
-            <canvas class="impact"></canvas>
-          </div>
+    <div class="wrap rings">
+      <figure class="scene">
+        <div class="guard">
+          <video data-cut="hema" aria-label="A tournament strike connects with a fencing mask" muted playsinline loop preload="none" poster="assets/highlights/hema.jpg" src="assets/highlights/hema.mp4"></video>
+          <canvas class="impact" aria-hidden="true"></canvas>
+          <span class="discipline">HEMA</span>
         </div>
-        <p class="wrap credit">Footage includes <a href="https://t.me/hemakonigsberg/199">Freyfechter von Königsberger</a> and the <a href="https://t.me/sambo_fias_official/1640">FIAS World Sambo Cup</a>.</p>
-      </section>
-    </template>
-    <script defer src="reel.js"></script>
-    <!-- /local-reel -->
+      </figure>
+      <figure class="scene">
+        <div class="guard">
+          <video data-cut="judo" aria-label="A competitor lands head first at the World Judo Championships" muted playsinline loop preload="none" poster="assets/highlights/judo.jpg" src="assets/highlights/judo.mp4"></video>
+          <canvas class="impact" aria-hidden="true"></canvas>
+          <span class="discipline">Judo</span>
+        </div>
+      </figure>
+      <figure class="scene">
+        <div class="guard">
+          <video data-cut="sambo" aria-label="A punch lands during a World Sambo Cup bout" muted playsinline loop preload="none" poster="assets/highlights/sambo.jpg" src="assets/highlights/sambo.mp4"></video>
+          <canvas class="impact" aria-hidden="true"></canvas>
+          <span class="discipline">Combat sambo</span>
+        </div>
+      </figure>
+    </div>
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
-        <div>
-          <p class="kicker">FAQ</p>
-          <h2 id="faq-title">The basics<span class="period">.</span></h2>
-        </div>
         <div class="questions">
-          <details>
-            <summary>What does 5-in-1 mean?</summary>
-            <p>It’s one formula with five ingredients. DHA and EPA are two different omega-3 fats. The other three are turmeric extract, astaxanthin and vitamin E.</p>
+          <h2 id="faq-title">FAQ<span class="dot">.</span></h2>
+          <details open>
+            <summary>Who made Brawler Brain?</summary>
+            <p>We’re Hamzeh Hammad and Michael Benfield. Between us, we train in combat sambo and HEMA (historical European martial arts). We love our sports. The thought of a brain injury terrifies us. We both have careers outside the gym, and we need our brains at work every bit as much as we do in training. Our health comes first.</p>
           </details>
           <details>
-            <summary>How many servings are in a bottle?</summary>
-            <p>We’re planning for 60 softgels per bottle. At two softgels per serving, that’s 30 servings.</p>
+            <summary>Can I preorder now?</summary>
+            <p>You can save a one-time or monthly plan on this device for $50 per bottle. Checkout isn’t open yet. Saving a plan doesn’t reserve stock, start a subscription or take payment. We haven’t set a shipping date.</p>
           </details>
           <details>
-            <summary>Can I buy Brawler Brain yet?</summary>
-            <p>We’re still developing the formula and packaging. The amounts may change before launch, and orders aren’t open yet.</p>
+            <summary>What’s in one bottle?</summary>
+            <p>We’re planning 60 softgels, enough for 30 days. Our goal is two easy-to-swallow softgels a day. We’re still working on the final size.</p>
           </details>
+          <details>
+            <summary>Can I rely on it for protection in sparring?</summary>
+            <p>No. Brawler Brain is a dietary supplement. Never rely on it for protection from a hit.</p>
+          </details>
+          <a class="shop-link" href="shop.html">Shop Brawler Brain <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
         </div>
+        <img class="exchange throw" src="assets/fighters/throw.webp" loading="lazy" alt="A judoka throws a sambo fighter over her back.">
       </div>
     </section>
-    <section id="film" class="film" aria-labelledby="film-title">
-      <div class="wrap film-inner">
-        <div class="film-copy">
-          <p class="kicker">Boxing drill &nbsp; / &nbsp; High guard</p>
-          <h2 id="film-title">Prepare<br> for this<span class="period">.</span></h2>
-          <p>Gloves up. Chin tucked. Watch how each boxer resets his guard between punches.</p>
-        </div>
-        <div class="guard">
-          <video data-sport="High guard" muted loop playsinline preload="none" poster="assets/film/guard.jpg" src="assets/film/high-guard.mp4" aria-label="Two boxers bring their gloves up to block incoming punches." width="960" height="540"></video>
-          <canvas class="impact" aria-hidden="true"></canvas>
-        </div>
-      </div>
-    </section>
-    <script defer src="film.js"></script>
   </main>
-  <footer>
+  <footer class="home-footer">
     <div class="wrap">
+      <img class="single-leg" src="assets/fighters/single-leg.webp" loading="lazy" alt="A sambo fighter catches a HEMA fencer’s lead leg under a sword cut.">
       <a class="brand" href="#top" aria-label="Brawler Brain home">
         <svg viewBox="72 74 1060 736" aria-hidden="true"><use href="assets/brawler-brain.svg#mascot"/></svg>
         <svg viewBox="68 860 1064 128" aria-hidden="true"><use href="assets/brawler-brain.svg#wordmark"/></svg>
       </a>
-      <a href="#top">Back to top ↑</a>
+      <a href="shop.html">Shop</a>
+      <a href="#formula">Ingredients</a>
+      <a href="#faq">FAQ</a>
     </div>
+    <details class="credits wrap">
+      <summary>Footage credits</summary>
+      <p>Competition highlights have been cropped, retimed, muted and illustrated. No athlete or organization endorsement is implied.</p>
+      <p>ONE Championship · <a href="https://www.onefc.com/videos/the-first-ever-boxing-fight-in-one-was-madness/">Srisaket Sor Rungvisai vs. Iran Díaz</a> and <a href="https://www.onefc.com/videos/one-kick-ko-now-superbon-takes-on-the-man-who-defeated-tawanchai-masaaki-noiri-at-one-173/">Superbon vs. Giorgio Petrosyan</a>.</p>
+      <p>HEMA · <a href="https://www.youtube.com/watch?v=TqSEfbQAMgk">Longsword Tournament: Simon vs. Michael</a> by Ochs - historical Martial Arts, Swordtrip The Gathering 2022. <a href="https://www.youtube.com/t/creative_commons">Creative Commons Attribution</a>.</p>
+      <p>UFC · MMA. World Judo Championships · Judo. <a href="https://t.me/sambo_fias_official/1640">FIAS World Sambo Cup</a> · Combat sambo.</p>
+    </details>
   </footer>
 </body>
 </html>

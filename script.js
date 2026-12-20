@@ -1,15 +1,142 @@
-const menu = document.querySelector('.menu');
-function openMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+// Keep a draft while moving between pages. Only Save writes a lasting bag.
+const bag = document.querySelector('dialog[aria-labelledby="bag-title"]');
+const trigger = document.querySelector('.bag');
+const key = 'brawler-brain:bag:v1';
+const price = 50;
+const limit = 200;
+const cadence = bag.querySelector('#cadence');
+const plans = document.querySelectorAll('input[name="plan"]');
+let savedPlan = 'once';
+let plan = 'once';
+
+function setPlan(value) {
+  plan = value === 'monthly' ? 'monthly' : 'once';
+  cadence.value = plan;
+  for (const option of plans) option.checked = option.value === plan;
 }
-menu.addEventListener('click', () => openMenu(menu.getAttribute('aria-expanded') !== 'true'));
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) openMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    openMenu(false);
-    menu.focus();
+
+function isSaved() {
+  return quantity === saved && plan === savedPlan;
+}
+const add = document.querySelector('.add');
+let pick = 1;
+let saved = 0;
+let quantity = 0;
+
+const thumbnail = document.querySelector('.bottle').cloneNode(true);
+thumbnail.querySelector('img').removeAttribute('fetchpriority');
+bag.querySelector('.thumbnail').append(thumbnail);
+for (const item of document.querySelectorAll('summary')) {
+  item.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg>');
+}
+
+function selectCount(count) {
+  pick = quantity === limit ? 0 : Math.max(1, Math.min(count, limit - quantity));
+  document.querySelector('#left').textContent = limit - quantity - pick;
+  document.querySelector('#pick-quantity').textContent = pick;
+  document.querySelector('#pick-less').disabled = pick <= 1;
+  document.querySelector('#pick-more').disabled = pick + quantity >= limit;
+  add.disabled = quantity === limit;
+  add.querySelector('.add-total').textContent = '$' + price * pick + (plan === 'monthly' ? '/mo' : '');
+}
+
+function render(count) {
+  quantity = count;
+  trigger.querySelector('#count').textContent = count;
+  trigger.setAttribute('aria-label', 'Open bag, ' + count + (count === 1 ? ' bottle' : ' bottles'));
+  bag.querySelector('#empty').hidden = count !== 0;
+  bag.querySelector('#order').hidden = count === 0;
+  bag.querySelector('#quantity').textContent = count;
+  bag.querySelector('#less').disabled = count <= 1;
+  bag.querySelector('#more').disabled = count >= limit;
+  bag.querySelector('#total').textContent = '$' + count * price + (plan === 'monthly' ? ' / month' : '');
+  bag.querySelector('.subtotal span').textContent = plan === 'monthly' ? 'Monthly total' : 'Subtotal';
+  bag.querySelector('#save').textContent = isSaved() ? 'Continue shopping' : 'Save preorder';
+  bag.querySelector('#status').textContent = count && isSaved() ? 'Saved on this device.' : '';
+  if (add) selectCount(pick);
+}
+
+function restore() {
+  try {
+    const stored = Number(localStorage.getItem(key));
+    saved = Number.isInteger(stored) && stored > 0 && stored <= limit ? stored : 0;
+    savedPlan = localStorage.getItem(key + ':plan') === 'monthly' ? 'monthly' : 'once';
+    const draft = Number(sessionStorage.getItem(key));
+    setPlan(sessionStorage.getItem(key + ':plan') || savedPlan);
+    render(Number.isInteger(draft) && draft > 0 && draft <= limit ? draft : saved);
+  } catch { render(quantity); }
+}
+
+function update(count) {
+  render(count);
+  try {
+    if (!count || isSaved()) {
+      sessionStorage.removeItem(key);
+      sessionStorage.removeItem(key + ':plan');
+    } else {
+      sessionStorage.setItem(key, String(count));
+      sessionStorage.setItem(key + ':plan', plan);
+    }
+  } catch { /* The bag still works on this page. */ }
+}
+
+function save(count) {
+  try {
+    if (count) localStorage.setItem(key, String(count));
+    else localStorage.removeItem(key);
+    if (count) localStorage.setItem(key + ':plan', plan);
+    else localStorage.removeItem(key + ':plan');
+    savedPlan = plan;
+    saved = count;
+    update(count);
+  } catch {
+    if (!count) update(0);
+    bag.querySelector('#status').textContent = 'Storage is blocked. Your changes only last on this page.';
   }
+}
+
+for (const control of [...plans, cadence]) {
+  control.addEventListener('change', () => {
+    setPlan(control.value);
+    update(quantity);
+  });
+}
+restore();
+window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+trigger.addEventListener('click', () => bag.showModal());
+bag.querySelector('.close').addEventListener('click', () => bag.close());
+bag.querySelector('#empty a').addEventListener('click', () => bag.close());
+bag.addEventListener('click', event => {
+  if (event.target === bag && event.clientX < bag.getBoundingClientRect().left) bag.close();
 });
+bag.querySelector('#less').addEventListener('click', () => update(quantity - 1));
+bag.querySelector('#more').addEventListener('click', () => update(quantity + 1));
+bag.querySelector('#remove').addEventListener('click', () => {
+  setPlan("once");
+  save(0);
+  bag.querySelector('#empty a').focus();
+});
+bag.querySelector('#save').addEventListener('click', () => {
+  if (isSaved()) bag.close();
+  else save(quantity);
+});
+
+if (add) {
+  document.querySelector('#pick-less').addEventListener('click', () => selectCount(pick - 1));
+  document.querySelector('#pick-more').addEventListener('click', () => selectCount(pick + 1));
+  add.addEventListener('click', () => {
+    update(quantity + pick);
+    selectCount(1);
+    bag.showModal();
+  });
+
+  const stage = document.querySelector('.packshot');
+  const lightbox = document.querySelector('.lightbox');
+  stage.querySelector('.zoom').addEventListener('click', () => {
+    const views = [...stage.querySelectorAll('.front-view, .back-view')];
+    lightbox.querySelector('.enlarged').replaceChildren(...views.map(view => view.cloneNode(true)));
+    lightbox.showModal();
+    lightbox.scrollTop = 0;
+  });
+  lightbox.querySelector('.close').addEventListener('click', () => lightbox.close());
+}

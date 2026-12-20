@@ -1,0 +1,57 @@
+// The same pack artwork and bag are used on both pages.
+const frontLabel = `<div class="label" aria-hidden="true">
+              <svg class="wrap-art" viewBox="0 0 400 400" preserveAspectRatio="none">
+                <path fill="#ff78a5" d="M0 0H400V400H0Z"/>
+                <path fill="#fff7ea" d="M0 63Q101 -5 329 14L400 20V265Q128 293 0 335Z"/>
+                <path fill="#fff7ea" d="M0 37L155 8 0 53ZM400 278L325 286 400 296Z"/>
+                <path fill="#38102d" d="M0 293Q87 265 400 262V400H0Z"/>
+                <path fill="#38102d" d="M0 275L138 270 0 306ZM400 247L249 266 400 273Z"/>
+                <path fill="#ff78a5" d="M0 388L105 399H0ZM400 359L310 388 400 378Z"/>
+                <g color="#ec427e"><use href="assets/icons.svg#shine" x="53" y="73" width="24" height="29"/><use href="assets/icons.svg#shine" x="323" y="39" width="21" height="27"/></g>
+              </svg>
+              <svg class="label-face" viewBox="72 74 1060 736"><use href="assets/brawler-brain.svg#mascot"/></svg>
+              <svg class="label-type" viewBox="68 860 1064 128"><use href="assets/brawler-brain.svg#wordmark"/></svg>
+              <div class="label-desc">The Brain Health<br>Supplement for Fighters</div>
+              <div class="label-count">Dietary supplement <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shine"/></svg> 60 softgels</div>
+            </div>`;
+for (const bottle of document.querySelectorAll('.bottle:not(.back)')) {
+  bottle.insertAdjacentHTML('beforeend', frontLabel);
+}
+document.body.insertAdjacentHTML('beforeend', `
+  <dialog aria-labelledby="bag-title">
+    <div class="drawer">
+      <div class="line">
+        <h2 id="bag-title">Your bag</h2>
+        <button class="close" aria-label="Close bag" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
+      </div>
+      <div id="empty">
+        <p>Your bag is empty.</p>
+        <a class="cta" href="shop.html">Shop Brawler Brain</a>
+      </div>
+      <div id="order" hidden>
+        <div class="product">
+          <div class="thumbnail" aria-hidden="true"></div>
+          <div>
+            <h3>Brawler Brain</h3>
+            <p>60 softgels · $50 per bottle</p>
+            <label class="cadence">Delivery for all bottles
+              <select id="cadence"><option value="once">One-time</option><option value="monthly">Monthly</option></select>
+            </label>
+            <div class="controls">
+              <div class="stepper" role="group" aria-label="Number of bottles">
+                <button id="less" aria-label="One fewer bottle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#minus"/></svg></button>
+                <output id="quantity" aria-label="Bottles">1</output>
+                <button id="more" aria-label="One more bottle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></button>
+              </div>
+              <button id="remove">Remove</button>
+            </div>
+          </div>
+        </div>
+        <div class="line subtotal"><span>Subtotal</span><output id="total" aria-live="polite"></output></div>
+        <p class="note">This preview stays on your device. No order, payment or subscription starts when you save.</p>
+        <button id="save" class="cta">Save preorder</button>
+        <p id="status" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+`);
