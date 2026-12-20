@@ -96,6 +96,7 @@ h1 span:first-child { display: block; font-size: 1.91em; line-height: .9; }
 
 .faq .wrap { display: grid; grid-template-columns: 51% 43%; gap: 6%; align-items: center; }
 .food { width: 100%; aspect-ratio: 1; }
+.food .face-left { transform: scaleX(-1); }
 h3, .subtotal { font-size: clamp(20px, 1.85vw, 28px); font-weight: 850; line-height: 1.15; letter-spacing: -.04em; }
 strong { color: var(--berry); font-size: clamp(17px, 1.5vw, 23px); white-space: nowrap; font-weight: 800; }
 small { font-size: .68em; }
