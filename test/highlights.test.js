@@ -6,8 +6,8 @@ import { runInNewContext } from 'node:vm';
 const effects = readFileSync(new URL('../impact.js', import.meta.url), 'utf8');
 const source = readFileSync(new URL('../film.js', import.meta.url), 'utf8');
 
-const cuts = [[0, 'Muay Thai'], [53, 'Boxing'], [97, 'MMA'], [158, 'Combat sambo']];
-const frameCount = 211;
+const cuts = [[0, 'Muay Thai'], [61, 'Boxing'], [113, 'MMA'], [182, 'Combat sambo']];
+const frameCount = 243;
 
 function mount(reducedMotion, frameCallbacks = false) {
   const target = () => new EventTarget();
@@ -21,13 +21,16 @@ function mount(reducedMotion, frameCallbacks = false) {
   const sport = { textContent: 'Muay Thai' };
   const count = { textContent: '1 / 4' };
   const ink = {
-    visible: false,
+    visible: false, panels: [],
     clearRect() { this.visible = false; },
     fill() { this.visible = true; },
-    save() {}, restore() {}, scale() {}, rotate() {}, translate() {}, beginPath() {}, arc() {},
+    save() {}, restore() {}, scale() {}, rotate() {}, translate() {}, fillRect() {},
+    createRadialGradient() { return { addColorStop() {} }; },
+    drawImage(source, x, y) { if (source !== film) this.panels.push([x, y]); },
   };
-  const canvas = { width: 1152, height: 864, getContext: () => ink };
+  const canvas = { width: 960, height: 720, getContext: () => ink };
   const elements = { video: film, canvas, '.chapter-count': count, '#sport-name': sport,
+    '.impact-poses': { complete: true, naturalWidth: 1152, naturalHeight: 864 },
     '[role="status"]': {} };
   const reel = Object.assign(target(), { querySelector: key => elements[key] });
   const dialog = {};
@@ -52,7 +55,7 @@ function mount(reducedMotion, frameCallbacks = false) {
     film.currentTime = frame / 30;
     onFrame(0, { mediaTime: film.currentTime });
   };
-  return { film, document, reel, sport, count, dialog, visible, showFrame, ink, contacts, media };
+  return { poses: elements['.impact-poses'], film, document, reel, sport, count, dialog, visible, showFrame, ink, contacts, media };
 }
 
 test('reduced motion waits for play, pauses while hidden and respects manual pause', () => {
@@ -142,9 +145,10 @@ test('sport and count follow all four cuts and wrap with the video', () => {
 test('each shot accents only the decisive hit and clears before the next shot', () => {
   const { contacts, visible, showFrame, ink, media, film } = mount(false, true);
   visible(1);
-  const hits = [17, 70, 115, 174];
+  const hits = [16, 78, 130, 198];
   assert.deepEqual(Array.from(contacts, cue => cue[0]), hits);
   const first = hits[0];
+  assert.deepEqual(Array.from(contacts, c => c[0] + c[6]), [20, 79, 133, 200]);
   for (const [i, [frame, , , , , length]] of contacts.entries()) {
     const end = cuts[i + 1]?.[0] ?? frameCount;
     assert.ok(frame > cuts[i][0] && frame + length < end, 'one complete accent inside ' + cuts[i][1]);
@@ -170,4 +174,32 @@ test('each shot accents only the decisive hit and clears before the next shot', 
   film.dispatchEvent(new Event('click'));
   showFrame(first + 1);
   assert.equal(ink.visible, false);
+});
+
+test('a single three-frame ink pose per hit, with no graphics on the resulting fall', () => {
+  for (const frameCallbacks of [true, false]) {
+    const { visible, showFrame, ink, contacts } = mount(false, frameCallbacks);
+    visible(1);
+    for (let frame = 0; frame < frameCount; frame++) {
+      const active = contacts.find(([start, , , , , length]) => frame >= start && frame < start + length);
+      const before = ink.panels.length;
+      showFrame(frame);
+      assert.equal(ink.visible, !!active, 'frame ' + frame);
+      if (active) {
+        const age = frame - active[0] - active[6];
+        assert.equal(ink.panels.length - before, age >= 0 && age < 3 ? 1 : 0);
+      }
+    }
+    assert.deepEqual(ink.panels.filter((_, i) => i % 3 === 0), [[0, 0], [576, 0], [0, 432], [576, 432]]);
+  }
+});
+
+test('a delayed pose sheet leaves the fight and strike animation playing', () => {
+  const { poses, visible, showFrame, ink, film } = mount(false, true);
+  poses.complete = false;
+  visible(1);
+  showFrame(20);
+  assert.equal(ink.panels.length, 0);
+  assert.equal(ink.visible, true);
+  assert.equal(film.paused, false);
 });

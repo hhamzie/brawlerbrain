@@ -15,6 +15,7 @@ test('the storefront contains only static pages, browser code and public media',
     /^assets\/(fighters|ingredients)\/[\w-]+\.webp$/,
     /^assets\/fonts\/[\w-]+(\.woff2|-OFL\.txt)$/i,
     /^assets\/highlights\/[\w-]+\.(jpg|mp4)$/,
+    /^assets\/highlights\/impact-poses\.webp$/,
   ];
   const home = readFileSync(join(dist, 'index.html'), 'utf8');
   for (const file of readdirSync(dist, { recursive: true })) {
@@ -38,6 +39,9 @@ test('each highlight starts with a local poster and a nonempty inline video sour
   assert.equal(videos.length, 1, 'One continuous reel');
   assert.match(html, /<script defer src="impact\.js"><\/script>\s*<script defer src="film\.js"><\/script>/);
   assert.match(html, /<\/video>\s*<canvas [^>]*aria-hidden="true"/);
+  const poses = 'assets/highlights/impact-poses.webp';
+  assert.ok(html.includes('hidden class="impact-poses" src="' + poses + '"'));
+  assert.ok(lstatSync(join(dist, poses)).size > 0);
   for (const video of videos) {
     assert.match(video, /\bmuted\b/);
     assert.match(video, /\bplaysinline\b/);

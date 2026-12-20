@@ -5,9 +5,9 @@ const count = reel.querySelector('.chapter-count');
 const sportName = reel.querySelector('#sport-name');
 const announcement = reel.querySelector('[role="status"]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const paintImpact = window.createImpactLayer?.(reel.querySelector('canvas'));
+const paintImpact = window.createImpactLayer?.(reel.querySelector('canvas'), film, reel.querySelector('.impact-poses'));
 const chapters = [
-  [0, 'Muay Thai'], [53, 'Boxing'], [97, 'MMA'], [158, 'Combat sambo']
+  [0, 'Muay Thai'], [61, 'Boxing'], [113, 'MMA'], [182, 'Combat sambo']
 ];
 let chapter = 0;
 let inView = false;
