@@ -15,8 +15,8 @@ function mount(reducedMotion, frameCallbacks = false) {
   });
   let onFrame;
   if (frameCallbacks) film.requestVideoFrameCallback = callback => { onFrame = callback; };
-  const sport = { textContent: 'Boxing' };
-  const count = { textContent: '1 / 5' };
+  const sport = { textContent: 'Muay Thai' };
+  const count = { textContent: '1 / 4' };
   const ink = {
     visible: false,
     clearRect() { this.visible = false; },
@@ -73,7 +73,7 @@ test('the reel offers only playback, with no sport selection', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const section = html.match(/<section\b[^>]*id="highlights"[^>]*>[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(section, /<button\b/);
-  assert.match(section, /class="chapter-count"[^>]*>1 \/ 5<\/span>/);
+  assert.match(section, /class="chapter-count"[^>]*>1 \/ 4<\/span>/);
   assert.match(section, /<video\b[^>]*\bloop\b[^>]*aria-keyshortcuts="Space Enter"/);
   assert.doesNotMatch(section, /\bcontrols\b|arrow|sport-picker/i);
 
@@ -86,7 +86,7 @@ test('the reel offers only playback, with no sport selection', () => {
       target.dispatchEvent(event);
       assert.equal(event.defaultPrevented, false);
       assert.equal(film.currentTime, 1);
-      assert.equal(sport.textContent, 'Boxing');
+      assert.equal(sport.textContent, 'Muay Thai');
     }
   }
 });
@@ -119,8 +119,8 @@ test('the video accepts Space and Enter without a separate playback button', () 
   }
 });
 
-test('sport and count follow all five cuts and wrap with the video', () => {
-  const cuts = [[0, 'Boxing'], [187, 'Muay Thai'], [324, 'Kickboxing'], [490, 'MMA'], [639, 'Combat sambo']];
+test('sport and count follow all four cuts and wrap with the video', () => {
+  const cuts = [[0, 'Muay Thai'], [65, 'Combat sambo'], [126, 'Kickboxing'], [172, 'MMA']];
   for (const frameCallbacks of [true, false]) {
     const { film, sport, count, visible, showFrame } = mount(false, frameCallbacks);
     visible(1);
@@ -137,20 +137,24 @@ test('sport and count follow all five cuts and wrap with the video', () => {
   }
 });
 
-test('impact art follows the decoded hits and clears between combinations', () => {
+test('each shot accents only the decisive hit and clears before the next shot', () => {
   const { contacts, visible, showFrame, ink, media, film } = mount(false, true);
   visible(1);
-  const first = contacts[0][0];
+  const hits = [21, 84, 142, 191];
+  assert.deepEqual(Array.from(contacts, cue => cue[0]), hits);
+  const first = hits[0];
   showFrame(first - 1);
   assert.equal(ink.visible, false);
-  for (const [i, [start, x, y, angle, , duration]] of contacts.entries()) {
+  for (const [start, x, y, angle, , duration] of contacts) {
     assert.ok(x > 0 && x < 1 && y > 0 && y < 1 && Number.isFinite(angle));
+    showFrame(start - 1);
+    assert.equal(ink.visible, false, 'no setup effect before frame ' + start);
     showFrame(start);
     assert.equal(ink.visible, true, 'contact at frame ' + start);
-    if (i + 1 === contacts.length || contacts[i + 1][0] > start + duration) {
-      showFrame(start + duration);
-      assert.equal(ink.visible, false, 'clear at frame ' + (start + duration));
-    }
+    showFrame(start + 2);
+    assert.equal(ink.visible, true, 'accent at frame ' + (start + 2));
+    showFrame(start + duration);
+    assert.equal(ink.visible, false, 'clear at frame ' + (start + duration));
   }
   showFrame(first);
   media.matches = true;

@@ -7,7 +7,7 @@ const announcement = reel.querySelector('[role="status"]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const paintImpact = window.createImpactLayer?.(reel.querySelector('canvas'));
 const chapters = [
-  [0, 'Boxing'], [187, 'Muay Thai'], [324, 'Kickboxing'], [490, 'MMA'], [639, 'Combat sambo']
+  [0, 'Muay Thai'], [65, 'Combat sambo'], [126, 'Kickboxing'], [172, 'MMA']
 ];
 let chapter = 0;
 let inView = false;
