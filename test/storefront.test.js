@@ -36,7 +36,7 @@ test('the storefront contains only static pages, browser code and public media',
 test('both pages link to the Brawler Brain profiles from the header and footer', () => {
   const icons = readFileSync(join(dist, 'assets/icons.svg'), 'utf8');
   const profiles = [
-    ['Instagram', 'https://www.instagram.com/brawlerbrain/'],
+    ['Instagram', 'https://www.instagram.com/brawler.brain/'],
     ['TikTok', 'https://www.tiktok.com/@brawlerbrain'],
   ];
   for (const page of ['index.html', 'shop.html']) {
