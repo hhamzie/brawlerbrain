@@ -1,6 +1,63 @@
+// On phones, keep Shop and the bag within reach while the other links fold away.
+const phone = matchMedia('(max-width: 760px)');
+const menu = document.querySelector('.menu-toggle');
+const links = document.querySelector('#menu-links');
+const trigger = document.querySelector('.bag');
+function closeMenu() {
+  if (menu.getAttribute('aria-expanded') === 'true') menu.setAttribute('aria-expanded', 'false');
+}
+function layoutMenu() {
+  closeMenu();
+  if (phone.matches) menu.before(trigger);
+  else links.after(trigger);
+}
+layoutMenu();
+menu.hidden = false;
+menu.addEventListener('click', () => {
+  menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menu.focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) closeMenu();
+});
+document.addEventListener('focusin', event => {
+  if (!links.contains(event.target) && event.target !== menu) closeMenu();
+});
+phone.addEventListener('change', layoutMenu);
+
+// Keep research visible by default without JavaScript and at desktop sizes.
+for (const [index, row] of document.querySelectorAll('.ingredients li').entries()) {
+  const title = row.querySelector('h3');
+  const study = row.querySelector('p:last-child');
+  const toggle = document.createElement('button');
+  toggle.textContent = title.textContent;
+  study.id = 'study-' + index;
+  toggle.setAttribute('aria-controls', study.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => {
+    study.hidden = !study.hidden;
+    toggle.setAttribute('aria-expanded', String(!study.hidden));
+  });
+  function fitIngredient() {
+    if (phone.matches) {
+      title.replaceChildren(toggle);
+      study.hidden = toggle.getAttribute('aria-expanded') === 'false';
+    } else {
+      if (toggle.isConnected) title.replaceChildren(toggle.textContent);
+      study.hidden = false;
+    }
+  }
+  fitIngredient();
+  phone.addEventListener('change', fitIngredient);
+}
+
 // Keep unsaved changes in this tab. A saved link restores a bag across devices.
 const bag = document.querySelector('dialog[aria-labelledby="bag-title"]');
-const trigger = document.querySelector('.bag');
 const key = 'brawler-brain:bag:v1';
 const prices = { once: 50, monthly: 45 };
 const limit = 200;
@@ -61,7 +118,9 @@ function render(count) {
   quantity = count;
   const price = prices[plan];
   const monthly = plan === 'monthly';
-  trigger.querySelector('#count').textContent = count;
+  const badge = trigger.querySelector('#count');
+  badge.textContent = count;
+  badge.classList.toggle('is-empty', count === 0);
   trigger.setAttribute('aria-label', 'Open bag, ' + count + (count === 1 ? ' bottle' : ' bottles'));
   bag.querySelector('#empty').hidden = count !== 0;
   bag.querySelector('#order').hidden = count === 0;
