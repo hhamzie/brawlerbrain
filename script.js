@@ -29,11 +29,6 @@ let pick = 1;
 let saved = 0;
 let quantity = 0;
 
-const launchAlert = document.querySelector('#launch');
-for (const button of document.querySelectorAll('[aria-controls="launch"]')) {
-  button.addEventListener('click', () => launchAlert.showModal());
-}
-
 const thumbnail = document.querySelector('.bottle').cloneNode(true);
 thumbnail.querySelector('img').removeAttribute('fetchpriority');
 bag.querySelector('.thumbnail').append(thumbnail);

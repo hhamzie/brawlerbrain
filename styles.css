@@ -73,7 +73,7 @@ h1 span:first-child { display: block; font-size: 1.65em; line-height: .9; }
 .pitch p { text-wrap: balance; font-size: clamp(17px, 1.43vw, 21px); margin-top: clamp(12px, 1.1vw, 17px); }
 .buy { width: min(88%, 430px); padding: 28px 0 36px; align-self: start; }
 .buy-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; font-size: 14px; font-weight: 650; }
-.buy-meta a, .launch-invite button, .save-link, #edit-bag { font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
+.buy-meta a, .save-link, #edit-bag { font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
 .buy .add { width: 100%; margin-top: 12px; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; border: 0; padding: 0; min-width: 0; }
 .plans label {
@@ -154,13 +154,13 @@ dialog::backdrop { background: #260d20a6; }
 #savings { margin-top: 6px; color: var(--berry); font-size: 15px; font-weight: 750; text-align: right; }
 .drawer [hidden] { display: none; }
 .bag-next { margin-top: 24px; }
-.note, #review-details small { display: block; text-align: center; font-size: 14px; margin: 10px 0 0; }
+.note { display: block; text-align: center; font-size: 14px; margin: 10px 0 0; }
 #review-plan { font-weight: 800; margin-bottom: 0; }
 #review-details { font-size: 16px; }
 #review-details h3 { border-top: var(--line); padding-top: 24px; margin-top: 12px; }
-#review-details p { margin: 9px 0 20px; }
+#review-details p { margin-top: 9px; }
 #edit-bag, .save-link { min-height: 44px; font-size: 16px; }
-#edit-bag:hover, .save-link:hover, .launch-invite button:hover { color: var(--berry); }
+#edit-bag:hover, .save-link:hover { color: var(--berry); }
 .save-link { width: 100%; margin-top: 4px; }
 .drawer h2 { font-size: clamp(31px, 9.3vw, 42px); }
 .drawer .close { flex: none; }
@@ -299,7 +299,7 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .reel-side { padding-bottom: 12px; }
 .story { margin-bottom: 14px; text-align: left; }
 .story h2 { font-size: clamp(34px, 3.6vw, 56px); }
-.story p, .launch-invite p { font-size: clamp(16px, 1.34vw, 20px); margin-top: 10px; line-height: 1.46; }
+.story p, .shop-invite p { font-size: clamp(16px, 1.34vw, 20px); margin-top: 10px; line-height: 1.46; }
 .exchange[hidden] { display: none; }
 /* Each chapter shares the same baseline. Contact ink travels with the drawing. */
 .exchange { width: 100%; aspect-ratio: 3 / 2; margin-top: clamp(18px, 2vw, 32px); pointer-events: none; }
@@ -358,17 +358,9 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .amount strong { font-size: clamp(17px, 1.34vw, 21px); }
 .ingredients p { font-size: clamp(15px, 1.16vw, 17px); line-height: 1.46; margin-top: 8px; text-wrap: balance; }
 
-.launch-invite { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: clamp(34px, 5vw, 76px); }
-.launch-invite h2 { font-size: clamp(34px, 4vw, 56px); }
-.launch-invite .cta { white-space: nowrap; }
-#launch { inset: 0; margin: auto; width: min(92vw, 436px); height: fit-content; max-height: 94dvh; border: 2px solid var(--ink); border-radius: 22px; padding: 30px clamp(16px, 5vw, 28px); text-align: center; box-shadow: 5px 5px var(--ink); font-size: 17px; }
-#launch .close { position: absolute; top: 8px; right: 8px; }
-.launch-mascot { width: 78px; margin: 0 auto 18px; }
-#launch h2 { font-size: 40px; }
-#launch p { margin: 14px 0 20px; }
-#launch .cta { width: 100%; }
-#launch .launch-help { font-size: 15px; overflow-wrap: anywhere; }
-#launch > a:last-child { font-size: 15px; font-weight: 750; }
+.shop-invite { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: clamp(34px, 5vw, 76px); }
+.shop-invite h2 { font-size: clamp(34px, 4vw, 56px); }
+.shop-invite .cta { white-space: nowrap; }
 
 .challenge { width: 115%; align-self: end; margin-inline: -7.5%; }
 /* Stand on the pink footer edge, clear of product and navigation controls. */
@@ -396,7 +388,7 @@ footer .wrap { padding-block: 18px; }
   .discipline { font-size: clamp(13px, 3.6vw, 18px); }
   .formula { padding-block: 28px; }
   .intro h2 { font-size: clamp(37px, 11vw, 54px); }
-  .launch-invite { flex-direction: column; text-align: center; }
+  .shop-invite { flex-direction: column; text-align: center; }
   .intro p { margin-top: 10px; }
   .ingredients p { margin-top: 6px; }
   .ingredients li { gap: 4%; grid-template-columns: min(22%, 94px) 1fr; padding: 17px 0; }

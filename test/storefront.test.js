@@ -105,16 +105,18 @@ test('each highlight starts with a local poster and a nonempty inline video sour
   }
 });
 
-test('the launch alert stays available below the storefront without collecting payment', () => {
+test('the storefront keeps direct contact links without launch alerts', () => {
+  for (const page of ['index.html', 'shop.html']) {
+    const html = readFileSync(join(dist, page), 'utf8');
+    assert.match(html, /<footer\b[\s\S]*?href="mailto:contact@brawlerbrain\.com"/);
+    assert.doesNotMatch(html, /(?:id|aria-controls)="launch"|launch alert|email me at launch|mailto:[^"]*launch/i);
+  }
+  const store = readFileSync(join(dist, 'store.js'), 'utf8');
+  assert.doesNotMatch(store, /request launch email|ask us to email|mailto:[^"]*launch/i);
+});
+
+test('the homepage introduces the founders’ combat sports', () => {
   const home = readFileSync(join(dist, 'index.html'), 'utf8');
-  assert.equal(home.match(/aria-controls="launch"/g)?.length, 1);
-  const dialog = home.match(/<dialog id="launch"[\s\S]*?<\/dialog>/)?.[0];
-  assert.ok(dialog);
-  const request = new URL(dialog.match(/href="(mailto:[^"]+)"/)[1].replaceAll('&amp;', '&'));
-  assert.equal(request.pathname, 'contact@brawlerbrain.com');
-  assert.equal(request.searchParams.get('subject'), 'Brawler Brain launch alert');
-  assert.match(request.searchParams.get('body'), /email me when Brawler Brain launches/);
-  assert.doesNotMatch(dialog, /<input|checkout|stripe/i);
   assert.match(home, /train in combat sambo, BJJ and HEMA/);
 });
 
@@ -207,7 +209,5 @@ test('the hero and shop offer the same two plans and a bag before launch', () =>
   assert.match(store, /Checkout opens at launch/);
   assert.match(store, /id="edit-bag"/);
   assert.match(store, /id="save"/);
-  const request = new URL(store.match(/href="(mailto:[^"]+)"/)[1].replaceAll('&amp;', '&'));
-  assert.equal(request.pathname, 'contact@brawlerbrain.com');
-  assert.equal(request.searchParams.get('subject'), 'Brawler Brain launch alert');
+  assert.match(store, /No order has been placed/);
 });

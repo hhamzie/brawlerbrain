@@ -63,9 +63,7 @@ document.body.insertAdjacentHTML('beforeend', `
         <div id="review-details" hidden>
           <button id="edit-bag">Edit bag</button>
           <h3>Checkout opens at launch.</h3>
-          <p>No order has been placed. Save your bag or ask us to email you when it’s time to order.</p>
-          <a class="cta" href="mailto:contact@brawlerbrain.com?subject=Brawler%20Brain%20launch%20alert&amp;body=Please%20email%20me%20when%20Brawler%20Brain%20launches.">Request launch email <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
-          <small>Opens your email app</small>
+          <p>No order has been placed.</p>
         </div>
         <button id="save" class="save-link">Save bag</button>
         <input id="bag-link" aria-label="Saved bag link" readonly hidden>
