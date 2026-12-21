@@ -1,7 +1,7 @@
 // Each sport starts on the indicated frame of the continuous 30 fps reel.
 const reel = document.querySelector('.reel');
 const film = reel.querySelector('video');
-const count = reel.querySelector('.chapter-count');
+const progress = reel.querySelector('.chapter-progress > span');
 const sportName = reel.querySelector('#sport-name');
 const announcement = reel.querySelector('[role="status"]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,6 +11,7 @@ const chapters = [
   [0, 'Muay Thai'], [61, 'Boxing'], [113, 'HEMA'], [169, 'Combat sambo'], [230, 'Judo'], [286, 'MMA']
 ];
 let chapter = 0;
+let nameTransition;
 let inView = false;
 let mostlyVisible = false;
 let manuallyStarted = false;
@@ -21,7 +22,14 @@ function setChapter(index) {
   chapter = index;
   sportName.textContent = chapters[index][1];
   for (const scene of exchanges) scene.hidden = Number(scene.dataset.exchange) !== index;
-  count.textContent = (index + 1) + ' / ' + chapters.length;
+  if (!reduced.matches) {
+    nameTransition?.cancel();
+    nameTransition = sportName.animate?.([
+      { transform: 'translateX(-.7em) skewX(-13deg)', textShadow: '-.14em .04em var(--pink)' },
+      { transform: 'translateX(.08em) skewX(3deg)', textShadow: 'none', offset: .62 },
+      { transform: 'none' }
+    ], { duration: 240, easing: 'ease-out' });
+  }
 }
 
 function shouldPlay() {
@@ -43,6 +51,11 @@ function syncFilm() {
 
 function showFrame(frame) {
   setChapter(chapters.findLastIndex(([start]) => frame >= start));
+  // Fill on the last displayed frame, then reset on the first frame of the next sport.
+  const start = chapters[chapter][0];
+  const end = chapters[chapter + 1]?.[0] ?? Math.round(film.duration * 30);
+  const fraction = Math.min(1, (frame - start) / (end - 1 - start));
+  progress.style.transform = `scaleX(${fraction})`;
   if (!reduced.matches) paintImpact?.(frame);
 }
 
@@ -84,6 +97,7 @@ film.addEventListener('keydown', event => {
 reduced.addEventListener('change', event => {
   if (event.matches) {
     enabled = false;
+    nameTransition?.cancel();
     paintImpact?.(-1);
     syncFilm();
   }

@@ -12,14 +12,21 @@ const frameCount = 355;
 function mount(reducedMotion, frameCallbacks = false) {
   const target = () => new EventTarget();
   const film = Object.assign(target(), {
-    paused: true, currentTime: 0, playbackRate: 1, defaultPlaybackRate: 1,
+    paused: true, currentTime: 0, duration: frameCount / 30, playbackRate: 1, defaultPlaybackRate: 1,
     play() { this.paused = false; this.dispatchEvent(new Event('playing')); return Promise.resolve(); },
     pause() { this.paused = true; this.dispatchEvent(new Event('pause')); },
   });
   let onFrame;
   if (frameCallbacks) film.requestVideoFrameCallback = callback => { onFrame = callback; };
-  const sport = { textContent: 'Muay Thai' };
-  const count = { textContent: '1 / 6' };
+  const sport = {
+    textContent: 'Muay Thai', transitions: [], active: 0,
+    animate() {
+      this.transitions.push(this.textContent);
+      this.active++;
+      return { cancel: () => { this.active--; } };
+    },
+  };
+  const progress = { style: {} };
   const ink = {
     visible: false, panels: [],
     clearRect() { this.visible = false; },
@@ -29,7 +36,7 @@ function mount(reducedMotion, frameCallbacks = false) {
     drawImage(source, x, y) { if (source !== film) this.panels.push([x, y]); },
   };
   const canvas = { width: 960, height: 720, getContext: () => ink };
-  const elements = { video: film, canvas, '.chapter-count': count, '#sport-name': sport,
+  const elements = { video: film, canvas, '.chapter-progress > span': progress, '#sport-name': sport,
     '.impact-poses': { complete: true, naturalWidth: 1728, naturalHeight: 864 },
     '[role="status"]': {} };
   const exchanges = cuts.map((_, i) => ({ dataset: { exchange: String(i) }, hidden: i !== 0 }));
@@ -59,7 +66,7 @@ function mount(reducedMotion, frameCallbacks = false) {
     film.currentTime = frame / 30;
     onFrame(0, { mediaTime: film.currentTime });
   };
-  return { exchanges, poses: elements['.impact-poses'], film, document, reel, sport, count, dialog, visible, showFrame, ink, contacts, media };
+  return { exchanges, poses: elements['.impact-poses'], film, document, reel, sport, progress, dialog, visible, showFrame, ink, contacts, media };
 }
 
 test('reduced motion waits for play, pauses while hidden and respects manual pause', () => {
@@ -83,7 +90,8 @@ test('the reel offers only playback, with no sport selection', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const section = html.match(/<section\b[^>]*id="highlights"[^>]*>[\s\S]*?<\/section>/)[0];
   assert.doesNotMatch(section, /<button\b/);
-  assert.match(section, /class="chapter-count"[^>]*>1 \/ 6<\/span>/);
+  assert.doesNotMatch(section, /chapter-count|1\s*\/\s*6/);
+  assert.match(section, /class="chapter-progress" aria-hidden="true"><span><\/span>/);
   assert.match(section, /<video\b[^>]*\bloop\b[^>]*aria-keyshortcuts="Space Enter"/);
   assert.doesNotMatch(section, /\bcontrols\b|arrow|sport-picker/i);
 
@@ -129,22 +137,47 @@ test('the video accepts Space and Enter without a separate playback button', () 
   }
 });
 
-test('sport and count follow all six cuts and wrap with the video', () => {
+test('each sport fills its own bar, then resets and animates the new name once per cut', () => {
   for (const frameCallbacks of [true, false]) {
-    const { film, sport, count, visible, showFrame, exchanges } = mount(false, frameCallbacks);
+    const { film, sport, progress, visible, showFrame, exchanges } = mount(false, frameCallbacks);
     visible(1);
-    for (const [i, [frame, name]] of [...cuts, cuts[0]].entries()) {
-      if (frame > 0) {
-        showFrame(frame - 1);
-        assert.equal(sport.textContent, cuts[i - 1][1]);
-      }
-      showFrame(frame);
+    for (const [i, [start, name]] of cuts.entries()) {
+      const last = (cuts[i + 1]?.[0] ?? frameCount) - 1;
+      showFrame(start);
       assert.equal(sport.textContent, name);
-      assert.deepEqual(exchanges.map(e => e.hidden), cuts.map((_, j) => j !== i % cuts.length));
-      assert.equal(count.textContent, (i % cuts.length + 1) + ' / ' + cuts.length);
+      assert.deepEqual(exchanges.map(e => e.hidden), cuts.map((_, j) => j !== i));
+      assert.equal(progress.style.transform, 'scaleX(0)');
+      const middle = Math.floor((start + last) / 2);
+      showFrame(middle);
+      assert.equal(progress.style.transform, `scaleX(${(middle - start) / (last - start)})`);
+      showFrame(last);
+      assert.equal(progress.style.transform, 'scaleX(1)');
+      assert.equal(sport.textContent, name);
       assert.equal(film.paused, false);
     }
+    showFrame(0);
+    assert.equal(progress.style.transform, 'scaleX(0)');
+    assert.equal(sport.textContent, cuts[0][1]);
+    assert.deepEqual(sport.transitions, [...cuts.slice(1), cuts[0]].map(([, name]) => name));
   }
+});
+
+test('fast cuts replace the previous animation and reduced motion cancels all motion effects', () => {
+  const { film, sport, progress, visible, showFrame, media } = mount(false, true);
+  visible(1);
+  showFrame(61);
+  showFrame(113);
+  assert.equal(sport.active, 1);
+  media.matches = true;
+  media.dispatchEvent(Object.assign(new Event('change'), { matches: true }));
+  assert.equal(sport.active, 0);
+  film.dispatchEvent(new Event('click'));
+  showFrame(169);
+  assert.equal(sport.textContent, 'Combat sambo');
+  assert.equal(progress.style.transform, 'scaleX(0)');
+  showFrame(229);
+  assert.equal(progress.style.transform, 'scaleX(1)');
+  assert.deepEqual(sport.transitions, ['Boxing', 'HEMA']);
 });
 
 test('each shot accents only the decisive hit and clears before the next shot', () => {

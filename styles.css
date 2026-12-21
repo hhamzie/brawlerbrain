@@ -259,8 +259,24 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .guard video { cursor: pointer; }
 .guard canvas { pointer-events: none; }
 .guard video:focus-visible { outline: 3px solid var(--paper); outline-offset: -6px; border-radius: inherit; }
-.scene figcaption { text-align: center; padding-top: 12px; color: #694058; font-size: 14px; }
-.chapter-count { font-variant-numeric: tabular-nums; font-weight: 750; }
+.scene figcaption { padding-top: 20px; }
+.chapter-progress {
+  display: block;
+  width: min(68%, 300px);
+  height: 10px;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--blush);
+}
+.chapter-progress > span {
+  display: block;
+  height: 100%;
+  background: #e72d70;
+  transform: scaleX(0);
+  transform-origin: left;
+}
 .reel-side { padding-bottom: 18px; }
 .story { margin-bottom: 14px; text-align: left; }
 .story h2 { font-size: clamp(34px, 3.6vw, 56px); }
@@ -269,7 +285,7 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 /* One stable slot shared by all six chapters. Ink and art scale together. */
 .exchange { width: 100%; height: clamp(168px, 20vw, 294px); margin-top: 20px; }
 .exchange > :is(img, svg) { position: absolute; inset: 0; height: 100%; object-fit: contain; }
-#sport-name { margin-bottom: 16px; text-align: center; font-size: clamp(30px, 3.6vw, 52px); white-space: nowrap; }
+#sport-name { width: fit-content; margin: 0 auto 16px; font-size: clamp(30px, 3.6vw, 52px); white-space: nowrap; }
 #sport-name::after { content: "."; color: var(--pink); }
 @media (max-width: 760px) {
   .reel { display: flex; flex-direction: column; align-items: stretch; gap: 0; max-width: 520px; padding-block: 18px 26px; }
@@ -278,7 +294,7 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
   .story h2 { font-size: 38px; }
   .story p { text-wrap: pretty; }
   #sport-name { margin-bottom: 12px; font-size: clamp(26px, 8vw, 38px); }
-  .scene figcaption { font-size: 13px; }
+  .scene figcaption { padding-top: 17px; }
   .reel-side .exchange { height: min(57vw, 255px); margin-top: 18px; }
 }
 @media (max-width: 1100px) and (min-width: 761px) {
