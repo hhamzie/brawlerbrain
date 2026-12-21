@@ -32,7 +32,7 @@ function mount(reducedMotion, frameCallbacks = false) {
   const elements = { video: film, canvas, '.chapter-count': count, '#sport-name': sport,
     '.impact-poses': { complete: true, naturalWidth: 1728, naturalHeight: 864 },
     '[role="status"]': {} };
-  const exchanges = [0, 1, 2].map(i => ({ dataset: { exchange: String(i) }, hidden: i !== 0 }));
+  const exchanges = cuts.map((_, i) => ({ dataset: { exchange: String(i) }, hidden: i !== 0 }));
   const reel = Object.assign(target(), {
     querySelector: key => elements[key],
     querySelectorAll: key => key === '[data-exchange]' ? exchanges : [],
@@ -140,7 +140,7 @@ test('sport and count follow all six cuts and wrap with the video', () => {
       }
       showFrame(frame);
       assert.equal(sport.textContent, name);
-      assert.deepEqual(exchanges.map(e => e.hidden), [0, 1, 2].map(j => j !== Math.floor((i % cuts.length) / 2)));
+      assert.deepEqual(exchanges.map(e => e.hidden), cuts.map((_, j) => j !== i % cuts.length));
       assert.equal(count.textContent, (i % cuts.length + 1) + ' / ' + cuts.length);
       assert.equal(film.paused, false);
     }

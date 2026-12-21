@@ -94,9 +94,49 @@
       <use xlink:href="#cotton" transform="translate(1598 743) rotate(26) skewX(-12) scale(.62 .53)"/>
       <use xlink:href="#band" transform="translate(1507 128) rotate(-23) skewX(-5) scale(1.35 1.45)"/>
     </g>
-    <g id="kit-cross-counter">
-      <use xlink:href="#leather" transform="translate(199 444) rotate(17) skewX(-9) scale(.68 .63)"/>
-      <use xlink:href="#cotton" transform="translate(939 472) rotate(-14) scale(.61 .57)"/>
+    <g id="kit-boxing-cross">
+      <use xlink:href="#knit" transform="translate(224 343) rotate(-12) skewX(-7) scale(0.36 0.32)"/>
+      <use xlink:href="#knit" transform="translate(567 217) rotate(-2) skewX(-7) scale(0.34 0.3)"/>
+    </g>
+    <g id="kit-hip-throw">
+      <use xlink:href="#cotton" transform="translate(267 331) rotate(-9) skewX(-10) scale(0.34 0.33)"/>
+      <use xlink:href="#band" transform="translate(574 392) rotate(28) skewX(5) scale(0.49 0.6)"/>
+    </g>
+    <g id="kit-mask-kick">
+      <use xlink:href="#knit" transform="translate(242 213) rotate(-23) skewX(7) scale(0.36 0.32)"/>
+      <use xlink:href="#knit" transform="translate(606 302) rotate(4) skewX(-6) scale(0.36 0.32)"/>
+    </g>
+    <g id="kit-rising-knee">
+      <use xlink:href="#knit" transform="translate(269 305) rotate(-27) skewX(8) scale(.4 .36)"/>
+      <use xlink:href="#knit" transform="translate(598 151) rotate(19) skewX(-6) scale(.31 .28)"/>
+    </g>
+    <g id="kit-staredown">
+      <use xlink:href="#knit" transform="translate(206 479) rotate(-8) scale(.47 .44)"/>
+      <use xlink:href="#leather" transform="translate(491 276) rotate(21) skewX(-5) scale(.44 .39)"/>
+    </g>
+    <g id="kit-high-teep">
+      <use xlink:href="#knit" transform="translate(668 293) rotate(-12) skewX(-7) scale(0.4 0.35)"/>
+      <use xlink:href="#band" transform="translate(136 132) rotate(-26) skewX(4) scale(0.53 0.61)"/>
+    </g>
+    <g id="kit-arched-guard">
+      <use xlink:href="#knit" transform="translate(269 268) rotate(-30) skewX(-8) scale(.37 .32)"/>
+      <use xlink:href="#cotton" transform="translate(590 355) rotate(1) skewX(-8) scale(.36 .29)"/>
+    </g>
+    <g id="kit-sambo-cross">
+      <use xlink:href="#band" transform="translate(273 129) rotate(2) skewX(4) scale(.56 .68)"/>
+      <use xlink:href="#leather" transform="translate(573 293) rotate(26) skewX(-6) scale(.43 .38)"/>
+    </g>
+    <g id="kit-low-stance">
+      <use xlink:href="#knit" transform="translate(173 496) rotate(12) skewX(-9) scale(.42 .37)"/>
+      <use xlink:href="#knit" transform="translate(700 262) rotate(-23) skewX(-9) scale(.44 .4)"/>
+    </g>
+    <g id="kit-thai-elbow">
+      <use xlink:href="#cotton" transform="translate(117 345) rotate(-24) skewX(-9) scale(.35 .29)"/>
+      <use xlink:href="#knit" transform="translate(628 322) rotate(-9) skewX(-6) scale(.43 .4)"/>
+    </g>
+    <g id="kit-kick-finish">
+      <use xlink:href="#knit" transform="translate(307 217) rotate(-17) skewX(-4) scale(0.34 0.3)"/>
+      <use xlink:href="#leather" transform="translate(793 355) rotate(158) skewX(-3) scale(0.43 0.39)"/>
     </g>
     <!-- A hand-lettered ゴ, repeated in the space around each standoff. -->
     <g id="rumble">
@@ -128,8 +168,8 @@
       <use xlink:href="#band" transform="translate(1136 194) rotate(4) skewX(3) scale(1.24 1.35)"/>
     </g>
     <g id="kit-single-leg">
-      <use xlink:href="#knit" transform="translate(445 347) rotate(-31) skewX(-7) scale(.53 .46)"/>
-      <use xlink:href="#band" transform="translate(767 424) rotate(-15) skewX(5) scale(.68 .75)"/>
+      <use xlink:href="#knit" transform="translate(344 256) rotate(-32) skewX(-7) scale(0.43 0.38)"/>
+      <use xlink:href="#band" transform="translate(604 251) rotate(-16) skewX(4) scale(0.53 0.62)"/>
     </g>
     <g id="kit-duck">
       <use xlink:href="#knit" transform="translate(395 343) rotate(-7) skewX(10) scale(.44 .45)"/>
@@ -147,6 +187,76 @@
       <use xlink:href="#cotton" transform="translate(894 475) rotate(-22) skewX(-9) scale(.46 .47)"/>
       <use xlink:href="#cotton" transform="translate(75 564) rotate(-17) skewX(-5) scale(.52 .55)"/>
       <use xlink:href="#leather" transform="translate(546 903) rotate(21) skewX(8) scale(.83 .76)"/>
+    </g>
+    <!-- Motion sits behind the silhouettes in each image's own coordinates. -->
+    <g id="contact-ink">
+      <path fill="#38102d" d="M-48 9L74 -19L54 -44L157 -19L123 -10L261 7L114 14L159 40L51 33L71 66Z M133 -44L226 -31L162 -31Z M181 29L246 53L201 44Z"/>
+      <path fill="#f3387d" d="M-8 4L93 -12L75 -32L129 -19L104 -6L223 5L87 9L126 29L35 22L59 48Z M171 -66L201 -55L147 -59Z M235 -36L270 -34L249 -28Z M154 53L182 61L175 66Z"/>
+      <path fill="#fff8e6" d="M-25 6L85 -4L73 2L167 5L68 9L88 18Z"/>
+    </g>
+    <g id="impact-fan">
+      <use xlink:href="#contact-ink"/>
+      <use xlink:href="#contact-ink" transform="rotate(38) scale(.67 .54)"/>
+      <use xlink:href="#contact-ink" transform="rotate(-47) scale(.76 .52)"/>
+      <path fill="#38102d" d="M0 0L19 -112L29 -80Z M8 5L62 122L43 104Z"/>
+    </g>
+    <g id="strike-flying-knee">
+      <use xlink:href="#impact-fan" transform="translate(703 333) rotate(207) scale(1.44 1.15)"/>
+      <path fill="#f3387d" d="M1085 771Q865 664 761 335Q863 612 1085 771M965 723Q843 625 805 507Q872 653 965 723"/>
+      <path fill="#38102d" d="M1025 759Q834 620 785 443Q837 652 1025 759M459 501L107 598L269 535ZM443 525L155 610L244 567Z"/>
+    </g>
+    <g id="strike-left-uppercut">
+      <use xlink:href="#impact-fan" transform="translate(888 142) rotate(194) scale(.82 .8)"/>
+      <path fill="#f3387d" d="M816 115Q841 398 528 479Q794 386 816 115M789 237Q760 355 639 415Q772 368 789 237"/>
+      <path fill="#38102d" d="M805 161Q828 374 559 475Q795 364 805 161M1022 76L1194 56L1061 88ZM1031 100L1139 106L1047 114Z"/>
+    </g>
+    <g id="strike-sword-slip">
+      <path fill="#38102d" d="M612 237Q1132 -10 1517 273Q1153 46 612 237M1151 91Q1329 97 1486 232Q1320 117 1151 91M930 348L1372 304L1251 334Z"/>
+      <path fill="#f3387d" d="M563 224Q1053 6 1517 272Q1127 82 563 224M795 162Q1123 76 1404 226Q1129 108 795 162M904 225L1262 212L1143 205Z"/>
+      <path fill="#f3387d" stroke="#38102d" stroke-width="4" d="M1389 174L1408 246L1480 248L1412 272L1417 346L1391 277L1326 278L1389 254Z"/>
+      <path fill="#fff7d9" d="M1397 212L1406 254L1449 253L1406 266L1410 305L1397 267L1358 270L1396 257Z"/>
+    </g>
+    <g id="strike-mask-kick">
+      <use xlink:href="#impact-fan" transform="translate(209 116) rotate(193) scale(.7 .61)"/>
+      <path fill="#f3387d" d="M247 100Q274 341 490 482Q250 357 247 100M269 172Q279 293 391 394Q282 278 269 172"/>
+    </g>
+    <g id="strike-single-leg">
+      <path fill="#38102d" d="M811 465L1179 375L996 436ZM753 487L1102 461L886 489ZM403 562Q211 508 113 302Q215 550 403 562"/>
+      <path fill="#f3387d" d="M855 469L1185 437L994 466ZM348 557Q177 510 84 336Q154 516 348 557M193 532L92 454L134 506Z"/>
+    </g>
+    <g id="strike-shoulder-throw">
+      <path fill="#38102d" d="M67 472Q174 115 669 56Q161 58 67 472M88 293Q138 118 426 42Q180 89 88 293M1292 425L1721 297L1569 369Z"/>
+      <path fill="#f3387d" d="M34 530Q131 160 487 101Q118 139 34 530M62 363Q81 252 197 153Q102 213 62 363M1192 439L1724 374L1552 370Z"/>
+    </g>
+    <g id="strike-hip-throw">
+      <path fill="#f3387d" d="M358 86Q627 91 685 406Q654 100 358 86M537 105Q624 132 657 229Q623 120 537 105"/>
+      <path fill="#38102d" d="M398 87Q650 131 683 362Q667 128 398 87M419 148L570 115L485 120Z"/>
+    </g>
+    <g id="strike-boxing-cross">
+      <use xlink:href="#impact-fan" transform="translate(609 109) rotate(19) scale(.95 .75)"/>
+      <path fill="#f3387d" d="M104 73L542 99L251 119ZM126 129L527 130L246 158Z"/>
+      <path fill="#38102d" d="M49 104L359 114L185 124ZM85 143L241 164L172 143Z"/>
+    </g>
+    <g id="strike-kick-finish">
+      <use xlink:href="#impact-fan" transform="translate(686 99) rotate(14) scale(.96 .8)"/>
+      <path fill="#f3387d" d="M403 461Q715 382 806 114Q728 410 403 461M617 404Q750 348 801 206Q745 329 617 404"/>
+    </g>
+    <g id="strike-high-teep">
+      <use xlink:href="#impact-fan" transform="translate(132 200) rotate(232) scale(.67 .68)"/>
+      <path fill="#f3387d" d="M192 224Q223 453 403 580Q197 469 192 224M222 274Q255 427 332 474Q265 407 222 274"/>
+    </g>
+    <g id="strike-sambo-cross">
+      <use xlink:href="#impact-fan" transform="translate(670 194) rotate(-23) scale(1 .9)"/>
+      <path fill="#f3387d" d="M74 125L606 187L285 186ZM64 294L569 215L254 285Z"/>
+      <path fill="#38102d" d="M132 109L522 166L289 144ZM237 123L479 135L363 140Z"/>
+    </g>
+    <g id="strike-thai-elbow-fixed">
+      <use xlink:href="#impact-fan" transform="translate(273 219) rotate(212) scale(1 .95)"/>
+      <path fill="#f3387d" d="M743 470Q477 435 334 221Q432 429 743 470M528 433Q380 366 345 292Q390 389 528 433"/>
+    </g>
+    <g id="strike-rising-knee-fixed">
+      <use xlink:href="#impact-fan" transform="translate(416 122) rotate(195) scale(.79 .75)"/>
+      <path fill="#f3387d" d="M604 391Q454 325 441 129Q420 320 604 391M512 366Q427 304 421 199Q419 305 512 366"/>
     </g>
   </defs>
   <g id="mascot" transform="translate(0 -175)">

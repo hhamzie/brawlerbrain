@@ -71,42 +71,7 @@ dl { margin: 0; }
 .plans input { accent-color: var(--berry); margin: 0; width: 16px; height: 16px; }
 .plans span { grid-column: 2; font-size: 14px; font-weight: 500; }
 .purchase { margin-top: 14px; }
-.fight-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  margin-top: clamp(30px, 4vw, 58px);
-  overflow: hidden;
-  background: var(--ink);
-  border: 3px solid var(--ink);
-  border-radius: 16px;
-  box-shadow: 5px 6px var(--ink);
-}
-.fight-strip > div {
-  display: flex;
-  align-self: stretch;
-  align-items: end;
-  justify-content: center;
-  aspect-ratio: 1.85;
-  min-width: 0;
-  width: 100%;
-  transform: skewX(-11deg);
-  background: radial-gradient(#ef367c4d 1px, transparent 1.35px) 0 0 / 5px 5px, var(--blush);
-}
-.fight-strip > div:nth-child(2) {
-  align-items: center;
-  background: repeating-conic-gradient(from 43deg at 47% 53%, #ffb3ce 0deg .65deg, transparent .8deg 5deg), #fff1e1;
-}
-.fight-strip > div:first-child { width: 108%; margin-left: -8%; padding-left: 7%; }
-.fight-strip > div:last-child { width: 108%; padding-right: 7%; align-items: center; }
-.fight-strip .fighter { width: 100%; transform: skewX(11deg); }
-.fight-strip > div:last-child .fighter { width: 79%; }
-.fight-strip > div:nth-child(2) .fighter { width: 96%; }
 @media (max-width: 760px) {
-  .fight-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; border-width: 2px; box-shadow: 3px 4px var(--ink); }
-  .fight-strip > div:first-child { grid-column: 1 / -1; transform: none; width: 100%; padding: 0; aspect-ratio: 2.45; margin: 0; }
-  .fight-strip > div:first-child .fighter { width: 82%; transform: none; }
-  .fight-strip > div:nth-child(2) { width: 108%; margin-left: -8%; padding-left: 7%; }
   .info { width: 100%; }
   .plans label { padding: 11px 8px; font-size: 15px; gap: 0 6px; }
   .plans span { font-size: 13px; }

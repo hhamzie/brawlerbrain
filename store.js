@@ -27,8 +27,9 @@ document.body.insertAdjacentHTML('beforeend', `
       <p id="bag-notice" role="status" hidden></p>
       <div id="empty">
         <span class="fighter bag-art">
-          <img src="assets/fighters/duck.webp" width="1487" height="1058" loading="lazy" alt="A boxer ducks under a kickboxer’s high kick.">
-          <svg viewBox="0 0 1487 1058" aria-hidden="true"><use href="assets/brawler-brain.svg#kit-duck"/></svg>
+          <svg class="motion-ink" viewBox="0 0 960 640" aria-hidden="true"><use href="assets/brawler-brain.svg#strike-kick-finish"/></svg>
+          <img src="assets/fighters/kick-finish.webp" width="960" height="640" loading="lazy" alt="The boxer reels as the Muay Thai fighter lands a high roundhouse kick to his jaw.">
+          <svg viewBox="0 0 960 640" aria-hidden="true"><use href="assets/brawler-brain.svg#kit-kick-finish"/></svg>
         </span>
         <p>Your bag is empty.</p>
         <a class="cta" href="shop.html">Choose a plan</a>

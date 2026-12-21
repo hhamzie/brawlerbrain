@@ -20,9 +20,7 @@ function setChapter(index) {
   if (chapter === index) return;
   chapter = index;
   sportName.textContent = chapters[index][1];
-  // Each illustration pairs the two consecutive combat sports on screen.
-  const pair = Math.floor(index / 2);
-  for (const scene of exchanges) scene.hidden = Number(scene.dataset.exchange) !== pair;
+  for (const scene of exchanges) scene.hidden = Number(scene.dataset.exchange) !== index;
   count.textContent = (index + 1) + ' / ' + chapters.length;
 }
 
