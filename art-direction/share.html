@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <title>Brawler Brain share image</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Export the 1200 × 630 viewport at 1× as assets/brawler-brain-share.jpg after fonts load. */
+    html, body { width: 1200px; height: 630px; overflow: hidden; position: relative; }
+    body { background: radial-gradient(ellipse at 50% 55%, #ffece5, #ffb7cb 45%, #ff639a 75%); }
+    .panel, .dots, .ink { position: absolute; inset: 0; }
+    .dots {
+      background: radial-gradient(circle, #e13d74 1.7px, transparent 2.2px) 0 0 / 10px 10px,
+                  radial-gradient(circle, #e13d74 1.7px, transparent 2.2px) 5px 5px / 10px 10px;
+      mask-image: linear-gradient(165deg, #0008 18%, transparent 42%, transparent 60%, #0008 98%);
+    }
+    .fighter { position: absolute; width: 910px; }
+    .left { clip-path: polygon(0 0, 378px 0, 404px 170px, 207px 630px, 0 630px); }
+    .left .fighter { left: -120px; }
+    .right { clip-path: polygon(780px 0, 1200px 0, 1200px 630px, 834px 630px); }
+    .right .fighter { right: -1px; }
+    .bottle {
+      width: 742px;
+      left: 216.5px;
+      bottom: -237.25px;
+      transform: rotate(-9deg) scale(.5);
+      filter: drop-shadow(12px 28px 16px #54113450);
+    }
+    .softgels { width: 250px; left: 623px; bottom: 22px; transform: rotate(-3deg); }
+  </style>
+</head>
+<body>
+  <div class="dots"></div>
+  <div class="panel left">
+    <span class="fighter">
+      <img src="assets/fighters/huddle-six.webp" alt="">
+    </span>
+  </div>
+  <div class="panel right">
+    <span class="fighter">
+      <img src="assets/fighters/huddle-six.webp" alt="">
+    </span>
+  </div>
+  <svg class="ink" viewBox="0 0 1200 630" aria-hidden="true">
+    <path d="M377 -8 404 170 207 630M780 -7 834 630" fill="none" stroke="#38102d" stroke-width="18"/>
+    <path d="M382 -8 409 170 212 630M775 -7 829 630" fill="none" stroke="#fffaf4" stroke-width="7"/>
+    <path d="M-5 444L458 541L794 512L1210 431V650H-5Z" fill="#38102d"/>
+    <path d="M-5 455L458 553L794 525L1210 442V650H-5Z" fill="#fffaf4"/>
+    <path d="M-5 462L458 560L794 532L1210 449V650H-5Z" fill="#ff85ae"/>
+    <path d="M-5 482L301 562L-5 509ZM-5 553L443 617L-5 588ZM1210 467L899 555L1210 489ZM1210 548L902 598L1210 581Z" fill="#f4518f"/>
+    <g color="#fff9ea">
+      <use href="assets/icons.svg#shine" x="356" y="350" width="50" height="65"/>
+      <use href="assets/icons.svg#shine" x="400" y="414" width="23" height="32"/>
+      <use href="assets/icons.svg#shine" x="706" y="80" width="42" height="60"/>
+    </g>
+    <ellipse cx="599" cy="587" rx="217" ry="18" fill="#9e225e" opacity=".36"/>
+  </svg>
+  <div class="bottle"><img src="assets/bottle.webp" alt="Brawler Brain" width="1024" height="1536"></div>
+  <img class="softgels" src="assets/red-softgels.webp" width="512" height="210" alt="Two red softgels">
+  <script src="store.js"></script>
+</body>
+</html>

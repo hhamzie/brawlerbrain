@@ -11,6 +11,7 @@ test('the storefront contains only static pages, browser code and public media',
   const rootFiles = ['assets', 'film.js', 'impact.js', 'index.html', 'script.js', 'shop.css', 'shop.html', 'store.js', 'styles.css'];
   assert.deepEqual(readdirSync(dist).sort(), rootFiles);
   const media = [
+    /^assets\/brawler-brain-share\.jpg$/,
     /^assets\/[\w-]+\.(webp|png|svg)$/,
     /^assets\/(fighters|ingredients)\/[\w-]+\.webp$/,
     /^assets\/fonts\/[\w-]+(\.woff2|-OFL\.txt)$/i,
@@ -30,6 +31,28 @@ test('the storefront contains only static pages, browser code and public media',
         assert.ok(home.includes(`"${file}"`), `Unreferenced highlight: ${file}`);
       }
     }
+  }
+});
+
+test('both links advertise the product image before scripts run', () => {
+  const image = 'assets/brawler-brain-share.jpg';
+  const jpeg = readFileSync(join(dist, image));
+  assert.equal(jpeg.readUInt16BE(0), 0xffd8);
+  assert.equal(jpeg.readUInt16BE(jpeg.length - 2), 0xffd9);
+  for (const page of ['index.html', 'shop.html']) {
+    const head = readFileSync(join(dist, page), 'utf8').split('</head>')[0];
+    const tags = [...head.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]+)"/g)];
+    const meta = Object.fromEntries(tags.map(([, name, value]) => [name, value]));
+    assert.equal(meta['og:url'], head.match(/<link rel="canonical" href="([^"]+)"/)[1]);
+    assert.equal(meta['og:title'], head.match(/<title>(.+)<\/title>/)[1]);
+    assert.equal(meta['og:image'], 'https://brawlerbrain.com/' + image);
+    assert.equal(meta['og:image:type'], 'image/jpeg');
+    assert.equal(meta['og:image:width'], '1200');
+    assert.equal(meta['og:image:height'], '630');
+    assert.match(meta['og:image:alt'], /bottle.*softgels/i);
+    assert.equal(meta['twitter:card'], 'summary_large_image');
+    assert.equal(meta['twitter:image'], meta['og:image']);
+    assert.equal(meta['twitter:image:alt'], meta['og:image:alt']);
   }
 });
 
