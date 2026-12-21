@@ -144,16 +144,12 @@
       <path fill="#38102d" d="M6 25L92 17 74 93 53 96 54 89 2 98 4 79 59 72 65 41 9 48ZM61 4L72 1 79 14 69 16ZM81 1L92 0 98 12 88 15Z"/>
     </g>
     <g id="kit-challenge">
-      <use xlink:href="#cotton" transform="translate(822 573) rotate(16) skewX(-10) scale(.56 .51)"/>
-      <use xlink:href="#band" transform="translate(960 115) rotate(19) skewX(4) scale(1.05 1.22)"/>
       <use xlink:href="#rumble" transform="translate(23 102) rotate(-19) scale(.98)"/>
       <use xlink:href="#rumble" transform="translate(165 52) rotate(-9) scale(.73)"/>
       <use xlink:href="#rumble" transform="translate(1106 30) rotate(9) scale(.72)"/>
       <use xlink:href="#rumble" transform="translate(1242 74) rotate(16) scale(.98)"/>
     </g>
     <g id="kit-approach">
-      <use xlink:href="#knit" transform="translate(261 277) rotate(-11) skewX(-7) scale(.39 .33)"/>
-      <use xlink:href="#knit" transform="translate(650 190) rotate(11) skewX(-5) scale(.31 .27)"/>
       <use xlink:href="#rumble" transform="translate(4 88) rotate(-21) scale(.71)"/>
       <use xlink:href="#rumble" transform="translate(82 31) rotate(-14) scale(.51)"/>
       <use xlink:href="#rumble" transform="translate(463 46) rotate(7) scale(.53)"/>

@@ -95,41 +95,42 @@ test('the launch alert stays available below the storefront without collecting p
   assert.match(home, /train in combat sambo, BJJ and HEMA/);
 });
 
-test('the hero, six chapter illustrations and both fight strips ship with their artwork', () => {
+test('only the current fighter art ships, with six chapter poses in reel order', () => {
   const home = readFileSync(join(dist, 'index.html'), 'utf8');
   const shop = readFileSync(join(dist, 'shop.html'), 'utf8');
   const hero = home.match(/<figure class="art">[\s\S]*?<\/figure>/)[0];
-  assert.match(hero, /lookdown-six\.webp/);
+  assert.match(hero, /huddle-six\.webp/);
   const exchanges = Array.from(home.matchAll(/data-exchange="(\d+)"([^>]*)>/g));
   assert.deepEqual(exchanges.map(m => [m[1], m[2].includes('hidden')]),
     [['0', false], ['1', true], ['2', true], ['3', true], ['4', true], ['5', true]]);
   const scenes = [...home.matchAll(/data-exchange="\d"[^>]*>([\s\S]*?)<\/span>/g)];
-  const order = ['flying-knee', 'left-uppercut', 'sword-slip', 'single-leg', 'shoulder-throw', 'mask-kick'];
+  const order = ['knee-intercept', 'boxing-uppercut', 'sword-duck', 'sambo-lift', 'judo-throw', 'roundhouse-block'];
   for (const [i, name] of order.entries()) {
     assert.ok(scenes[i][1].includes('assets/fighters/' + name + '.webp'), name);
-    assert.ok(scenes[i][1].includes('svg#strike-' + name + '"'), name);
+    assert.doesNotMatch(scenes[i][1], /#(?:strike|kit)-/, 'Contact marks are drawn into the cutout');
   }
   const scene = home.match(/<figure class="scene">[\s\S]*?<\/figure>/)[0];
   assert.match(scene, /<h2 id="sport-name">[^<]+<\/h2>\s*<div class="guard">\s*<video\b/);
-  const portraits = new Set();
-  for (const page of [home, shop]) {
-    const strip = page.match(/<div class="fight-strip"[^>]*>([\s\S]*?)<\/div>/)[1];
-    const images = Array.from(strip.matchAll(/<img src="([^"]+)" width="(\d+)" height="(\d+)"/g));
-    assert.equal(images.length, 3);
-    for (const [, src, width, height] of images) {
-      assert.equal(Number(width) / Number(height), 1.5, src);
-      portraits.add(src);
-    }
-  }
-  assert.equal(portraits.size, 6);
-  const kit = readFileSync(join(dist, 'assets/brawler-brain.svg'), 'utf8');
   const bag = readFileSync(join(dist, 'store.js'), 'utf8');
+  assert.match(home, /class="fighter challenge">\s*<img src="assets\/fighters\/challenge\.webp"/);
+  assert.match(home, /class="fighter approach">\s*<img src="assets\/fighters\/approach\.webp"/);
+  assert.match(shop, /class="fighter standoff">\s*<img src="assets\/fighters\/standoff\.webp"/);
+  assert.match(bag, /class="fighter bag-art">\s*<img src="assets\/fighters\/elevated-split\.webp"/);
+  const art = ['huddle-six', ...order, 'challenge', 'approach', 'standoff', 'elevated-split'];
+  assert.deepEqual(readdirSync(join(dist, 'assets/fighters')).sort(), art.map(name => name + '.webp').sort());
+  const kit = readFileSync(join(dist, 'assets/brawler-brain.svg'), 'utf8');
+  for (const pose of ['challenge', 'approach']) {
+    const marks = kit.split('id="kit-' + pose + '">')[1].split('</g>')[0];
+    assert.equal(marks.match(/href="#rumble"/g)?.length, 4);
+    assert.doesNotMatch(marks, /#(?:cotton|band|knit|leather)/);
+  }
   for (const html of [home, shop, bag]) {
     assert.doesNotMatch(html, /kickbox/i, 'Use only the six athletes in the reel');
-    for (const m of html.matchAll(/src="(assets\/fighters\/[\w-]+\.webp)"/g)) {
+    for (const m of html.matchAll(/src="(assets\/fighters\/[\w-]+\.webp)" width="(\d+)" height="(\d+)"/g)) {
       const data = readFileSync(join(dist, m[1]));
       assert.ok(data.length > 0, m[1]);
-      if (!m[1].endsWith('/lookdown-six.webp')) {
+      if (!m[1].endsWith('/huddle-six.webp')) {
+        assert.equal(Number(m[2]) / Number(m[3]), 1.5, m[1]);
         // Every fight cutout needs alpha so the section's own color shows through.
         assert.equal(data.toString('ascii', 12, 16), 'VP8X', m[1]);
         assert.ok(data[20] & 0x10, 'Missing WebP alpha in ' + m[1]);

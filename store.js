@@ -27,9 +27,7 @@ document.body.insertAdjacentHTML('beforeend', `
       <p id="bag-notice" role="status" hidden></p>
       <div id="empty">
         <span class="fighter bag-art">
-          <svg class="motion-ink" viewBox="0 0 960 640" aria-hidden="true"><use href="assets/brawler-brain.svg#strike-kick-finish"/></svg>
-          <img src="assets/fighters/kick-finish.webp" width="960" height="640" loading="lazy" alt="The boxer reels as the Muay Thai fighter lands a high roundhouse kick to his jaw.">
-          <svg viewBox="0 0 960 640" aria-hidden="true"><use href="assets/brawler-brain.svg#kit-kick-finish"/></svg>
+          <img src="assets/fighters/elevated-split.webp" width="1536" height="1024" loading="lazy" alt="The Muay Thai fighter holds a split between two stacks of training pads.">
         </span>
         <p>Your bag is empty.</p>
         <a class="cta" href="shop.html">Shop Brawler Brain</a>

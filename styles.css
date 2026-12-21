@@ -38,7 +38,6 @@
   --berry: #af144f;
   --line: 1px solid #38102d38;
   --headline: Barlow, sans-serif;
-  --fighter-height: min(15vw, 208px);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -139,7 +138,7 @@ dialog::backdrop { background: #260d20a6; }
 .cancel-plan:hover { color: var(--berry); }
 .drawer { padding: 32px clamp(20px, 5vw, 34px); }
 .close { width: 44px; height: 44px; font-size: 36px; line-height: 1; }
-#empty p, .product { margin: 34px 0; }
+.product { margin: 34px 0; }
 .product { display: grid; grid-template-columns: 27% 1fr; gap: 5%; align-items: center; }
 .thumbnail { background: var(--blush); aspect-ratio: .78; position: relative; border-radius: 12px; }
 .thumbnail .bottle { width: 73%; left: 14%; bottom: 8%; filter: drop-shadow(1px 3px 2px #38102d33); }
@@ -229,7 +228,9 @@ dialog::backdrop { background: #260d20a6; }
   html { scroll-behavior: auto; }
 }
 
-.bag-art { margin: 24px auto 0; }
+/* The space between the pad stacks frames the empty-bag message. */
+.bag-art { width: 100%; margin: 24px auto 0; pointer-events: none; }
+#empty p { text-align: center; margin: -12% 14% 0; padding-bottom: 12%; }
 .footer-contact { margin-right: auto; }
 .footer-contact > a[href^="mailto:"] { display: inline-block; font-size: 15px; margin-top: 7px; text-decoration: underline; font-weight: 650; }
 .socials { display: flex; width: fit-content; margin-inline: -11px; }
@@ -266,17 +267,6 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .fighter { position: relative; display: block; isolation: isolate; }
 .fighter img { width: 100%; height: auto; }
 .fighter > svg { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: hard-light; pointer-events: none; }
-.fight-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 clamp(8px, 2vw, 28px);
-  margin-top: clamp(30px, 4vw, 58px);
-}
-.fight-strip .fighter { border-bottom: 2px solid var(--ink); }
-.fighter > .motion-ink { mix-blend-mode: normal; z-index: -1; }
-/* Match the boxer's and MMA fighter's head sizes to their shop portraits. */
-.fight-strip .staredown { --portrait-scale: .92; }
-#matchups .fighter > * { transform: scale(var(--portrait-scale, 1)); transform-origin: center bottom; }
 .lookdown { position: absolute; overflow: hidden; width: 89%; top: 7%; right: -2%; border-radius: 16px; border: 3px solid var(--ink); box-shadow: 5px 6px 0 var(--ink); transform: rotate(2deg); }
 .art .bottle { width: 30%; left: -4%; bottom: -1%; }
 .softgels { position: absolute; height: auto; pointer-events: none; }
@@ -306,14 +296,22 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
   transform: scaleX(0);
   transform-origin: left;
 }
-.reel-side { padding-bottom: 18px; }
+.reel-side { padding-bottom: 12px; }
 .story { margin-bottom: 14px; text-align: left; }
 .story h2 { font-size: clamp(34px, 3.6vw, 56px); }
 .story p, .launch-invite p { font-size: clamp(16px, 1.34vw, 20px); margin-top: 10px; line-height: 1.46; }
 .exchange[hidden] { display: none; }
-/* One stable slot shared by all six chapters. Ink and art scale together. */
-.exchange { width: 100%; height: clamp(168px, 20vw, 294px); margin-top: 20px; }
-.exchange > :is(img, svg) { position: absolute; inset: 0; height: 100%; object-fit: contain; }
+/* Each chapter shares the same baseline. Contact ink travels with the drawing. */
+.exchange { width: 100%; aspect-ratio: 3 / 2; margin-top: clamp(18px, 2vw, 32px); pointer-events: none; }
+.exchange::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4% 0;
+  background: radial-gradient(circle, #fc649a80 1px, transparent 1.5px) 0 0 / 6px 6px;
+  mask-image: radial-gradient(ellipse, #000 10%, transparent 70%);
+  transform: skewY(-9deg);
+}
 #sport-name { width: fit-content; margin: 0 auto 16px; font-size: clamp(30px, 3.6vw, 52px); white-space: nowrap; }
 #sport-name::after { content: "."; color: var(--pink); }
 @media (max-width: 760px) {
@@ -324,7 +322,7 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
   .story p { text-wrap: pretty; }
   #sport-name { margin-bottom: 12px; font-size: clamp(26px, 8vw, 38px); }
   .scene figcaption { padding-top: 17px; }
-  .reel-side .exchange { height: min(57vw, 255px); margin-top: 18px; }
+  .reel-side .exchange { width: min(100%, 405px); margin: 22px auto 0; }
 }
 @media (max-width: 1100px) and (min-width: 761px) {
   .stage { grid-template-columns: 42% 58%; }
@@ -337,8 +335,6 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
   .art .bottle { width: 32%; left: -5%; bottom: 0; }
   .guard { border-width: 2px; box-shadow: 3px 4px 0 var(--ink); border-radius: 11px; }
 }
-.ink-filter { position: absolute; }
-.intro .fighter img, .exchange img, .approach img, .back-flex img, .challenge img { filter: url(#clean-ink); }
 .cadence { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; min-width: 0; padding: 0; border: 0; margin: 0 0 14px; font-size: 14px; font-weight: 750; }
 .cadence legend { margin-bottom: 6px; padding: 0; }
 .cadence label { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: 1px solid #38102d66; border-radius: 10px; cursor: pointer; }
@@ -348,19 +344,10 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .plans input:focus-visible, .cadence input:focus-visible { outline: none; }
 
 .formula { border-block: var(--line); padding-block: clamp(36px, 4.5vw, 68px); }
-.intro { display: grid; grid-template-columns: 1fr 48% 1.25fr; align-items: center; gap: 2.5%; text-align: center; }
+.intro { max-width: 620px; margin-inline: auto; text-align: center; }
 .intro h2 { font-size: clamp(43px, 4.9vw, 72px); }
 .intro .targets { font-weight: 750; color: var(--berry); font-size: clamp(14px, 1.1vw, 16px); }
-/* Match full-body art by height, preserving each drawing’s intrinsic proportions. */
-.bag-art, .rising-knee, .approach {
-  height: var(--fighter-height);
-  width: auto;
-  aspect-ratio: 3 / 2;
-  flex: none;
-  justify-self: center;
-}
-.intro .fighter { justify-self: center; width: min(100%, calc(var(--fighter-height) * 1.5)); }
-.intro .fighter:first-child { width: min(100%, var(--fighter-height)); }
+.approach { width: min(24vw, 330px); flex: none; }
 .intro p { font-size: clamp(15px, 1.24vw, 18px); margin: 14px auto 0; text-wrap: balance; }
 .ingredients { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(24px, 3vw, 46px) 0 0; list-style: none; }
 .ingredients li { padding-inline: clamp(12px, 1.3vw, 23px); text-align: center; }
@@ -384,8 +371,8 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 #launch > a:last-child { font-size: 15px; font-weight: 750; }
 
 .challenge { width: 115%; align-self: end; margin-inline: -7.5%; }
-.rising-knee, .back-flex { order: 1; }
-.back-flex { width: min(20%, 208px); align-self: end; margin-bottom: -18px; }
+/* Stand on the pink footer edge, clear of product and navigation controls. */
+.standoff { order: 1; align-self: end; width: min(29vw, 355px); margin: -48px 0 -18px; pointer-events: none; }
 footer .wrap { padding-block: 18px; }
 
 @media (min-width: 761px) and (max-width: 960px) {
@@ -395,7 +382,6 @@ footer .wrap { padding-block: 18px; }
 
 @media (max-width: 1070px) {
   .formula { padding-bottom: 24px; }
-  .intro { gap: 2%; }
   .ingredients { display: block; max-width: 700px; margin: 16px auto 0; }
   .ingredients li { display: grid; grid-template-columns: min(20%, 108px) 1fr; gap: 5%; align-items: center; text-align: left; padding: 19px 0; }
   .ingredients li + li { border-left: none; border-top: var(--line); }
@@ -408,16 +394,10 @@ footer .wrap { padding-block: 18px; }
 
 @media (max-width: 760px) {
   .discipline { font-size: clamp(13px, 3.6vw, 18px); }
-  .fight-strip { grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 400px; margin-inline: auto; }
   .formula { padding-block: 28px; }
-  :root { --fighter-height: min(33vw, 184px); }
-  .intro { grid-template-columns: 2fr 3fr; gap: 20px 4%; }
-  .intro > div { grid-area: 1 / 1 / 2 / 3; }
   .intro h2 { font-size: clamp(37px, 11vw, 54px); }
   .launch-invite { flex-direction: column; text-align: center; }
   .intro p { margin-top: 10px; }
-  .intro .fighter:first-child { justify-self: end; }
-  .intro .fighter:last-child { justify-self: start; }
   .ingredients p { margin-top: 6px; }
   .ingredients li { gap: 4%; grid-template-columns: min(22%, 94px) 1fr; padding: 17px 0; }
   .ingredients p { font-size: 15px; }
@@ -427,8 +407,9 @@ footer .wrap { padding-block: 18px; }
   footer .wrap { display: grid; grid-template-columns: 1fr auto; gap: 7px 18px; padding-block: 20px; }
   footer .brand { margin-bottom: 4px; }
   footer .wrap > a:not(.brand) { min-height: 30px; display: flex; align-items: center; }
-  .rising-knee, .back-flex { grid-area: 1 / 2 / 4 / 3; }
-  .back-flex { grid-row: 1 / 5; justify-self: end; width: min(40vw, 200px); margin-bottom: -20px; }
+  .approach { width: min(80%, 295px); }
+  .standoff { grid-area: 1 / 2 / 4 / 3; width: min(40vw, 230px); margin: 0 0 -20px; }
+  .home-footer .footer-contact { grid-row: 1 / 4; }
 }
 @media (max-width: 365px) {
   .amount h3 { font-size: 17px; }
@@ -439,9 +420,8 @@ footer .wrap { padding-block: 18px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 560px) {
   .shop-page .footer-contact { grid-column: 1 / -1; }
-  .rising-knee { grid-row: 2 / 4; justify-self: end; }
+  .standoff { grid-row: 2 / 4; justify-self: end; width: min(54vw, 225px); }
 }
 @media (max-width: 410px) {
-  .footer-contact { grid-column: 1 / -1; }
-  .back-flex { grid-row: 2 / 5; }
+  .home-footer .footer-contact { grid-row: auto; grid-column: 1 / -1; }
 }
