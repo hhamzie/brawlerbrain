@@ -14,40 +14,33 @@ dl { margin: 0; }
 .panel dl { border-bottom: 1.5cqw solid; }
 .panel dl div { padding: .7cqw 0; border-top: .35cqw solid; }
 .panel small { display: block; font-size: 3.8cqw; margin-top: 2.5cqw; }
-.info { padding-top: 14px; font-size: clamp(16px, 1.28vw, 19px); }
+.info { padding-top: 0; font-size: clamp(16px, 1.28vw, 19px); }
 .availability { display: flex; gap: 7px; align-items: center; font-weight: 800; color: var(--berry); font-size: 16px; }
-.info h1 { font-size: clamp(45px, 5.45vw, 82px); margin: 16px 0 10px; white-space: normal; }
-.purchase { display: flex; gap: 12px; margin: 26px 0 14px; }
+.info h1 { font-size: clamp(45px, 5.25vw, 78px); margin: 10px 0 8px; white-space: normal; }
+.purchase { container-type: inline-size; display: flex; gap: 12px; margin: 14px 0 10px; }
 .purchase .stepper { border: 1.5px solid var(--ink); border-radius: 14px; font-size: 19px; }
 .purchase .stepper button { height: 100%; width: 44px; }
-.add { flex: 1; gap: 11px; padding: 17px 13px; font-size: clamp(16px, 1.43vw, 21px); }
-.add svg { margin-left: 0; }
-.add-total { font-weight: 650; padding-left: 11px; border-left: 1px solid #fff8; }
+.add { flex: 1; white-space: nowrap; padding: 17px 13px; font-size: clamp(16px, 1.43vw, 21px); }
 .info summary { padding: 20px 0; font-size: 19px; }
 .info details p, .facts { font-size: 16px; }
 .facts { margin-bottom: 16px; }
 .facts div { padding: 6px 0; }
 @media (max-width: 990px) {
   .product-page { grid-template-columns: 48% 48%; gap: 4%; }
-  .info { padding-top: 0; }
   .purchase .stepper button { width: 36px; }
-  .add { gap: 8px; }
-  .add-total { padding-left: 8px; }
 }
 @media (max-width: 760px) {
   .shop-main { padding-top: 14px; max-width: 530px; }
-  .product-page { display: flex; flex-direction: column; gap: 22px; }
+  .product-page { display: flex; flex-direction: column; gap: 16px; }
   .gallery { width: 100%; }
   .zoom { height: 40px; width: 40px; right: 12px; top: 12px; }
   .info h1 { margin: 10px 0 6px; font-size: clamp(40px, 11vw, 58px); }
-  .purchase { margin-top: 18px; }
+  .info { width: 100%; }
   .availability { font-size: 14px; }
 }
 @media (max-width: 395px) {
   .purchase { gap: 8px; }
   .purchase .stepper button { width: 32px; }
-  .add { font-size: 15px; padding: 15px 6px; gap: 7px; }
-  .add svg { display: none; }
 }
 .packshot, .enlarged { display: flex; align-items: center; justify-content: center; }
 .packshot { position: relative; aspect-ratio: 1.16; background: var(--blush); border-radius: 24px; }
@@ -59,24 +52,31 @@ dl { margin: 0; }
 .lightbox .close { position: fixed; }
 .enlarged { margin: auto; width: min(100%, 126dvh); min-height: 100%; }
 @media (max-width: 760px) {
-  .packshot { aspect-ratio: 1.1; }
+  .packshot { aspect-ratio: 1.26; }
+  .packshot .front-view, .packshot .back-view { width: 47%; }
   .enlarged { flex-direction: column; width: min(100%,480px); padding: 40px 0; }
   .enlarged > div { width: 96%; }
   .packshot .zoom { right: 7px; top: 7px; width: 36px; height: 36px; }
 }
-.plans { margin: 24px 0 0; border: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; min-width: 0; }
-.plans legend { font-size: 15px; font-weight: 750; margin-bottom: 8px; }
-.plans label { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 8px; font-size: 16px; font-weight: 800; cursor: pointer; border: 1px solid #38102d66; border-radius: 12px; padding: 12px; }
-.plans label:has(:checked) { background: #ffebf1; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.plans input { accent-color: var(--berry); margin: 0; width: 16px; height: 16px; }
-.plans span { grid-column: 2; font-size: 14px; font-weight: 500; }
-.purchase { margin-top: 14px; }
+.serving, .availability-note { color: #694058; font-size: 16px; }
+.unit-price { display: flex; gap: 8px; align-items: baseline; margin-top: 12px; font-size: 15px; }
+.unit-price strong { font-size: clamp(30px, 2.6vw, 38px); font-weight: 850; letter-spacing: -.045em; line-height: 1.12; }
+.info .plans { margin-top: 19px; }
+.plans legend { font-size: 15px; font-weight: 800; margin-bottom: 12px; padding: 0; }
+.plans small { grid-column: 2 / -1; font-size: 14px; font-weight: 500; }
+.availability-note { font-size: 14px; text-align: center; margin-bottom: 18px; }
 @media (max-width: 760px) {
-  .info { width: 100%; }
-  .plans label { padding: 11px 8px; font-size: 15px; gap: 0 6px; }
-  .plans span { font-size: 13px; }
+  .serving { font-size: 15px; }
+  .unit-price { margin-top: 8px; }
+  .info .plans { margin-top: 12px; }
+  .plans small { font-size: 13px; }
 }
-@media (max-width: 480px) {
-  .add { white-space: nowrap; flex-wrap: wrap; }
+@container (max-width: 388px) {
+  .cta.add { font-size: 15px; padding: 15px 6px; gap: 7px; }
+  .add-total { padding-left: 7px; }
+  .add svg { display: none; }
 }
-.serving { text-wrap: balance; color: #694058; font-size: 16px; margin-top: 5px; }
+@container (max-width: 310px) {
+  .cta.add { font-size: 14px; gap: 5px; }
+  .add-total { padding-left: 5px; }
+}

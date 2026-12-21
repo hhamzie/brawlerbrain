@@ -23,6 +23,8 @@ function isSaved() {
   return validId(savedId) && quantity === saved && plan === savedPlan;
 }
 const add = document.querySelector('.add');
+const picker = document.querySelector('#pick-quantity');
+const productLink = document.querySelector('.buy-meta a');
 let pick = 1;
 let saved = 0;
 let quantity = 0;
@@ -41,11 +43,17 @@ for (const item of document.querySelectorAll('summary')) {
 
 function selectCount(count) {
   pick = quantity === limit ? 0 : Math.max(1, Math.min(count, limit - quantity));
-  document.querySelector('#pick-quantity').textContent = pick;
-  document.querySelector('#pick-less').disabled = pick <= 1;
-  document.querySelector('#pick-more').disabled = pick + quantity >= limit;
+  if (productLink) productLink.href = 'shop.html?plan=' + previewPlan;
+  if (picker) {
+    picker.textContent = pick;
+    document.querySelector('#pick-less').disabled = pick <= 1;
+    document.querySelector('#pick-more').disabled = pick + quantity >= limit;
+    document.querySelector('#unit-price').textContent = '$' + prices[previewPlan];
+  }
   add.disabled = quantity === limit;
-  add.querySelector('.add-total').textContent = '$' + prices[previewPlan] * pick + (previewPlan === 'monthly' ? '/mo' : '');
+  add.querySelector('.add-total').textContent = pick
+    ? '$' + prices[previewPlan] * pick + (previewPlan === 'monthly' ? '/mo' : '')
+    : 'Bag full';
 }
 
 function render(count) {
@@ -67,10 +75,14 @@ function render(count) {
   bag.querySelector('#more').disabled = count >= limit;
   bag.querySelector('#bottle-price').textContent = '$' + price + ' per bottle';
   bag.querySelector('#total').textContent = '$' + count * price + (monthly ? ' / month' : '');
-  bag.querySelector('.subtotal span').textContent = monthly ? 'Total' : 'Subtotal';
+  const savings = bag.querySelector('#savings');
+  savings.hidden = !monthly;
+  savings.textContent = monthly ? 'You save $' + count * (prices.once - price) + ' per month' : '';
+  bag.querySelector('#review-plan').textContent = count + (count === 1 ? ' bottle' : ' bottles') +
+    (monthly ? ' every month' : ' · One-time purchase');
   saveButton.textContent = isSaved() ? 'Copy bag link' : 'Save bag';
   bagStatus.textContent = count && isSaved() ? 'Bag saved. No order has been placed.' : '';
-  if (add) selectCount(pick);
+  selectCount(pick);
 }
 
 function restore() {
@@ -187,7 +199,7 @@ async function openBagLink(id) {
     const take = () => {
       setPlan(selected);
       remember(count, id);
-      if (add) selectCount(1);
+      selectCount(1);
     };
     if (quantity && (quantity !== count || plan !== selected)) {
       confirmPlan.querySelector('#change-detail').textContent =
@@ -253,9 +265,19 @@ for (const option of cadence) {
     changePlan(option.value);
   });
 }
-restore();
+function restorePage() {
+  restore();
+  // Following a plan from the homepage changes the comparison, never the bag.
+  const selected = new URLSearchParams(location.search).get('plan');
+  if (picker && ['monthly', 'once'].includes(selected) && !location.hash.startsWith('#bag=')) {
+    previewPlan = selected;
+    for (const option of plans) option.checked = option.value === selected;
+    selectCount(1);
+  }
+}
+restorePage();
 if (location.hash.startsWith('#bag=')) openBagLink(location.hash.slice(5));
-window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+window.addEventListener('pageshow', event => { if (event.persisted) restorePage(); });
 trigger.addEventListener('click', () => bag.showModal());
 bag.querySelector('.close').addEventListener('click', () => bag.close());
 bag.querySelector('#empty a').addEventListener('click', () => bag.close());
@@ -271,10 +293,32 @@ bag.querySelector('#remove').addEventListener('click', () => {
 });
 saveButton.addEventListener('click', saveBag);
 
-if (add) {
+// Review the same bag without placing an order or collecting payment details.
+const review = bag.querySelector('#review');
+const editBag = bag.querySelector('#edit-bag');
+function showReview(open) {
+  bag.querySelector('#bag-title').textContent = open ? 'Checkout preview' : 'Your bag';
+  bag.querySelector('.cadence').hidden = open;
+  bag.querySelector('.controls').hidden = open;
+  bag.querySelector('.bag-next').hidden = open;
+  bag.querySelector('#review-plan').hidden = !open;
+  bag.querySelector('#review-details').hidden = !open;
+  bag.scrollTop = 0;
+}
+review.addEventListener('click', () => {
+  showReview(true);
+  editBag.focus({ preventScroll: true });
+});
+editBag.addEventListener('click', () => {
+  showReview(false);
+  review.focus();
+});
+bag.addEventListener('close', () => showReview(false));
+
+add.addEventListener('click', () => changePlan(previewPlan, pick));
+if (picker) {
   document.querySelector('#pick-less').addEventListener('click', () => selectCount(pick - 1));
   document.querySelector('#pick-more').addEventListener('click', () => selectCount(pick + 1));
-  add.addEventListener('click', () => changePlan(previewPlan, pick));
 
   const stage = document.querySelector('.packshot');
   const lightbox = document.querySelector('.lightbox');

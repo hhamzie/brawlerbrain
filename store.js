@@ -32,7 +32,7 @@ document.body.insertAdjacentHTML('beforeend', `
           <svg viewBox="0 0 960 640" aria-hidden="true"><use href="assets/brawler-brain.svg#kit-kick-finish"/></svg>
         </span>
         <p>Your bag is empty.</p>
-        <a class="cta" href="shop.html">Choose a plan</a>
+        <a class="cta" href="shop.html">Shop Brawler Brain</a>
       </div>
       <div id="order" hidden>
         <div class="product">
@@ -40,6 +40,7 @@ document.body.insertAdjacentHTML('beforeend', `
           <div>
             <h3>Brawler Brain</h3>
             <p>60 softgels · <span id="bottle-price"></span></p>
+            <p id="review-plan" hidden></p>
             <fieldset class="cadence">
               <legend>Delivery for all bottles</legend>
               <label><input type="radio" name="cadence" value="once">Buy once</label>
@@ -56,8 +57,19 @@ document.body.insertAdjacentHTML('beforeend', `
           </div>
         </div>
         <div class="line subtotal"><span>Subtotal</span><output id="total" aria-live="polite"></output></div>
-        <p class="note">Checkout opens at launch. Save your bag and use the link to reopen it on any device.</p>
-        <button id="save" class="cta">Save bag</button>
+        <p id="savings" hidden></p>
+        <div class="bag-next">
+          <button id="review" class="cta">Preview checkout <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button>
+          <p class="note">Orders open at launch.</p>
+        </div>
+        <div id="review-details" hidden>
+          <button id="edit-bag">Edit bag</button>
+          <h3>Checkout opens at launch.</h3>
+          <p>No order has been placed. Save your bag or ask us to email you when it’s time to order.</p>
+          <a class="cta" href="mailto:contact@brawlerbrain.com?subject=Brawler%20Brain%20launch%20alert&amp;body=Please%20email%20me%20when%20Brawler%20Brain%20launches.">Request launch email <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
+          <small>Opens your email app</small>
+        </div>
+        <button id="save" class="save-link">Save bag</button>
         <input id="bag-link" aria-label="Saved bag link" readonly hidden>
         <p id="status" role="status"></p>
       </div>

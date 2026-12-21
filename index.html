@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf4">
   <title>Brawler Brain</title>
-  <meta name="description" content="Daily brain nutrition for fighters. Explore our five proposed ingredients, compare plans and request a Brawler Brain launch alert.">
+  <meta name="description" content="Shop Brawler Brain. Compare $50 once with $45 monthly for a 30-day bottle, explore the five proposed ingredients and save your bag for launch.">
   <link rel="canonical" href="https://brawlerbrain.com/">
   <link rel="icon" href="assets/brain-icon.png" sizes="64x64" type="image/png">
   <link rel="icon" href="assets/brain-icon.svg" sizes="any" type="image/svg+xml">
@@ -66,8 +66,13 @@
           <img class="softgels" src="assets/red-softgels.webp" width="512" height="210" alt="Two dark red softgels, shown for illustration.">
         </figure>
         <div class="buy">
-          <button type="button" class="cta" aria-haspopup="dialog" aria-controls="launch">Launch alert <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button>
-          <span class="price"><b>$1.50 a day</b><br><a href="shop.html" aria-label="Compare monthly and one-time prices">on the monthly plan</a></span>
+          <fieldset class="plans">
+            <legend class="visually-hidden">Delivery plan for one bottle</legend>
+            <label><input type="radio" name="plan" value="once" checked> Buy once <b>$50</b></label>
+            <label><input type="radio" name="plan" value="monthly"> Monthly <b>$45</b><span class="saving">Save 10%</span></label>
+          </fieldset>
+          <button class="cta add" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bag"/></svg> Add to bag <span class="add-total">$50</span></button>
+          <div class="buy-meta"><span>60 softgels · 30 days</span><a href="shop.html">View product</a></div>
         </div>
       </div>
     </section>
@@ -258,10 +263,10 @@
         <svg viewBox="0 0 864 576" aria-hidden="true"><use href="assets/brawler-brain.svg#kit-approach"/></svg>
       </span>
       <div>
-        <h2 id="invite-title">Get the launch email<span class="dot">.</span></h2>
-        <p>Get the final label, pricing and release date when they’re ready.</p>
+        <h2 id="invite-title">Shop Brawler Brain<span class="dot">.</span></h2>
+        <p>$50 once or $45 a month. <button type="button" aria-haspopup="dialog" aria-controls="launch">Get a launch alert</button></p>
       </div>
-      <button type="button" class="cta" aria-haspopup="dialog" aria-controls="launch">Notify me <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></button>
+      <a class="cta" href="shop.html">Shop now <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
     </section>
   </main>
   <dialog id="launch" aria-labelledby="launch-title" aria-describedby="launch-how">
@@ -271,7 +276,7 @@
     <p id="launch-how">Send us the prefilled email and we’ll reply when Brawler Brain launches.</p>
     <a class="cta" href="mailto:contact@brawlerbrain.com?subject=Brawler%20Brain%20launch%20alert&amp;body=Please%20email%20me%20when%20Brawler%20Brain%20launches%20with%20the%20final%20label%2C%20price%20and%20release%20date.">Open email app <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
     <p class="launch-help">No email app? Send “Launch alert” to<br><b>contact@brawlerbrain.com</b></p>
-    <a href="shop.html">See planned prices</a>
+    <a href="shop.html">View product</a>
   </dialog>
   <footer class="home-footer">
     <div class="wrap">

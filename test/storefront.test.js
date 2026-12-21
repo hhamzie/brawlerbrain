@@ -82,9 +82,9 @@ test('each highlight starts with a local poster and a nonempty inline video sour
   }
 });
 
-test('both launch buttons offer the same email request without collecting payment', () => {
+test('the launch alert stays available below the storefront without collecting payment', () => {
   const home = readFileSync(join(dist, 'index.html'), 'utf8');
-  assert.equal(home.match(/aria-controls="launch"/g)?.length, 2);
+  assert.equal(home.match(/aria-controls="launch"/g)?.length, 1);
   const dialog = home.match(/<dialog id="launch"[\s\S]*?<\/dialog>/)?.[0];
   assert.ok(dialog);
   const request = new URL(dialog.match(/href="(mailto:[^"]+)"/)[1].replaceAll('&amp;', '&'));
@@ -167,4 +167,23 @@ test('the bag exposes both delivery choices as a separate keyboard-accessible gr
   const choices = [...group.matchAll(/<label><input type="radio" name="cadence" value="(\w+)">([^<]+)<\/label>/g)];
   assert.deepEqual(choices.map(([, value, label]) => [value, label]), [['once', 'Buy once'], ['monthly', 'Monthly']]);
   assert.doesNotMatch(store, /<select/);
+});
+
+test('the hero and shop offer the same two plans and a bag before launch', () => {
+  for (const page of ['index.html', 'shop.html']) {
+    const html = readFileSync(join(dist, page), 'utf8');
+    const options = html.match(/<fieldset class="plans">([\s\S]*?)<\/fieldset>/)?.[1];
+    assert.match(options, /name="plan" value="once" checked> Buy once <b>\$50<\/b>/);
+    assert.match(options, /name="plan" value="monthly"> Monthly <b>\$45<\/b>.*Save 10%/);
+    assert.match(html, /class="cta add" aria-haspopup="dialog".*Add to bag.*\$50/);
+    assert.doesNotMatch(html, /data-checkout|checkout\.stripe/);
+  }
+  const store = readFileSync(join(dist, 'store.js'), 'utf8');
+  assert.match(store, /id="review".*Preview checkout/);
+  assert.match(store, /Checkout opens at launch/);
+  assert.match(store, /id="edit-bag"/);
+  assert.match(store, /id="save"/);
+  const request = new URL(store.match(/href="(mailto:[^"]+)"/)[1].replaceAll('&amp;', '&'));
+  assert.equal(request.pathname, 'contact@brawlerbrain.com');
+  assert.equal(request.searchParams.get('subject'), 'Brawler Brain launch alert');
 });

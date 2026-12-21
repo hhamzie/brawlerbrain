@@ -66,15 +66,33 @@ a:hover, .bag:hover, .close:hover, summary:hover, #remove:hover { color: var(--b
 .hero, .faq { background: var(--blush); overflow: hidden; }
 .stage { display: grid; grid-template-columns: 39% 61%; grid-template-rows: auto auto; position: relative; }
 .pitch, .buy { position: relative; z-index: 1; }
-.pitch { align-self: end; padding-top: 50px; }
+.pitch { align-self: end; padding-top: clamp(30px, 3vw, 44px); }
 h1, h2 { font: 400 clamp(48px, 5.3vw, 82px)/.98 Lilita, sans-serif; letter-spacing: -.015em; }
 h1 { font-size: clamp(44px, 5.8vw, 85px); line-height: .94; margin-left: -.03em; white-space: nowrap; }
-h1 span:first-child { display: block; font-size: 1.91em; line-height: .9; }
+h1 span:first-child { display: block; font-size: 1.65em; line-height: .9; }
 .dot { color: #ef367c; }
-.pitch p { text-wrap: balance; font-size: clamp(17px, 1.43vw, 21px); margin-top: clamp(16px, 1.6vw, 24px); }
-.buy { display: grid; grid-template-columns: max-content max-content; align-items: center; gap: clamp(18px, 2vw, 32px); padding: 28px 0 54px; align-self: start; }
+.pitch p { text-wrap: balance; font-size: clamp(17px, 1.43vw, 21px); margin-top: clamp(12px, 1.1vw, 17px); }
+.buy { width: min(88%, 430px); padding: 28px 0 36px; align-self: start; }
+.buy-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; font-size: 14px; font-weight: 650; }
+.buy-meta a, .launch-invite button, .save-link, #edit-bag { font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
+.buy .add { width: 100%; margin-top: 12px; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; border: 0; padding: 0; min-width: 0; }
+.plans label {
+  position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  gap: 2px 8px; min-height: 54px; font-size: 16px; font-weight: 750; padding: 12px 14px;
+  border: 1px solid #38102d66; border-radius: 13px; cursor: pointer;
+}
+.plans label:has(:checked) { background: var(--blush); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.buy .plans label:has(:checked) { background: var(--paper); }
+.plans label:hover { border-color: var(--ink); }
+.plans input { margin: 0; width: 16px; height: 16px; cursor: pointer; accent-color: var(--berry); }
+.plans b { font-size: 1.13em; font-weight: 850; }
+.saving { position: absolute; right: 10px; top: -11px; background: var(--berry); color: white; font-size: 12px; font-weight: 800; line-height: 20px; padding: 0 9px; border-radius: 6px; }
+.add-total { font-weight: 700; padding-left: .65em; border-left: 1px solid #fff8; }
 .cta { display: inline-flex; align-items: center; justify-content: center; background: var(--ink); color: var(--paper); border-radius: 14px; font-weight: 800; font-size: clamp(17px, 1.4vw, 21px); padding: 17px 25px; gap: .38em; text-decoration: none; }
 .cta svg { margin-left: 1em; color: #ff9abf; }
+.cta.add { gap: .6em; }
+.cta.add svg { margin: 0; }
 .cta:hover { background: #631744; color: white; }
 .bottle { position: absolute; width: 47%; left: 1%; bottom: 7%; transform: rotate(-10deg); filter: drop-shadow(7px 14px 9px #38102d40); }
 .bottle img { width: 100%; height: auto; }
@@ -120,7 +138,6 @@ dialog::backdrop { background: #260d20a6; }
 .cancel-plan { font-weight: 750; margin-top: 8px; min-height: 44px; }
 .cancel-plan:hover { color: var(--berry); }
 .drawer { padding: 32px clamp(20px, 5vw, 34px); }
-.drawer h2 { font-size: 45px; }
 .close { width: 44px; height: 44px; font-size: 36px; line-height: 1; }
 #empty p, .product { margin: 34px 0; }
 .product { display: grid; grid-template-columns: 27% 1fr; gap: 5%; align-items: center; }
@@ -134,14 +151,41 @@ dialog::backdrop { background: #260d20a6; }
 .stepper button { height: 40px; width: 40px; font-size: 22px; }
 #remove { text-decoration: underline; font-size: 14px; }
 .subtotal { border-top: var(--line); padding-top: 24px; }
-.note, #status { font-size: 16px; margin-block: 20px; }
-#status { text-align: center; font-weight: 700; }
+#status { text-align: center; font-size: 15px; margin-top: 12px; font-weight: 700; }
+#savings { margin-top: 6px; color: var(--berry); font-size: 15px; font-weight: 750; text-align: right; }
+.drawer [hidden] { display: none; }
+.bag-next { margin-top: 24px; }
+.note, #review-details small { display: block; text-align: center; font-size: 14px; margin: 10px 0 0; }
+#review-plan { font-weight: 800; margin-bottom: 0; }
+#review-details { font-size: 16px; }
+#review-details h3 { border-top: var(--line); padding-top: 24px; margin-top: 12px; }
+#review-details p { margin: 9px 0 20px; }
+#edit-bag, .save-link { min-height: 44px; font-size: 16px; }
+#edit-bag:hover, .save-link:hover, .launch-invite button:hover { color: var(--berry); }
+.save-link { width: 100%; margin-top: 4px; }
+.drawer h2 { font-size: clamp(31px, 9.3vw, 42px); }
+.drawer .close { flex: none; }
+.bag #count { display: grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 4px; border-radius: 1em; background: var(--blush); font-size: 14px; }
 .drawer .cta { width: 100%; }
 #bag-link { width: 100%; margin-top: 12px; border: 1px solid var(--ink); border-radius: 8px; padding: 10px; font: inherit; font-size: 16px; }
 #bag-notice { margin: 16px 0; font-size: 16px; font-weight: 700; }
+@media (max-width: 1100px) {
+  .plans label { font-size: 14px; padding: 12px 9px; gap: 2px 6px; }
+  .plans { gap: 8px; }
+  .plans input { width: 14px; height: 14px; }
+  .buy-meta { font-size: 13px; }
+}
+@media (min-width: 761px) and (max-width: 990px) {
+  .buy { width: 92%; padding: 24px 0 28px; }
+}
+@media (min-width: 761px) and (max-width: 860px), (max-width: 365px) {
+  .plans label { font-size: 13px; padding-inline: 6px; gap: 2px 4px; }
+  .plans { gap: 6px; }
+  .plans input { width: 13px; height: 13px; }
+  .buy-meta { font-size: 12px; }
+}
 @media (max-width: 990px) {
   .wrap { width: 91%; }
-  .buy { gap: 14px; padding-block: 22px 40px; }
   .cta { padding: 15px 17px; }
   .cta svg { margin-left: .3em; }
 }
@@ -155,13 +199,13 @@ dialog::backdrop { background: #260d20a6; }
   nav a, footer a { font-size: 14px; }
   .bag { gap: 3px; font-size: 15px; }
   .bag svg { width: 21px; }
+  .bag #count { font-size: 12px; }
   .stage { display: flex; flex-direction: column; align-items: center; }
   .pitch { text-align: center; padding-top: 32px; align-self: center; }
   h1 { font-size: clamp(38px, 12.4vw, 70px); }
-  h1 span:first-child { font-size: 1.65em; }
   .pitch p { font-size: 16px; margin-top: 14px; }
   .pitch p { max-width: 22em; margin-inline: auto; }
-  .buy { order: 1; align-self: center; padding: 20px 0 10px; }
+  .buy { order: 3; align-self: center; width: min(100%, 420px); padding: 8px 0 28px; }
   .faq .wrap { display: block; }
   .questions { padding: 44px 0 16px; }
   .questions h2 { margin-bottom: 18px; }
@@ -175,7 +219,6 @@ dialog::backdrop { background: #260d20a6; }
   .nav .brand svg:first-child { width: 24%; }
   .nav .brand svg:last-child { width: calc(76% - 5px); }
   nav { gap: clamp(9px, 3.4vw, 16px); }
-  .buy .cta { min-width: 174px; }
   strong { font-size: 16px; }
   .product h3 { font-size: 19px; }
   .product p { font-size: 14px; }
@@ -186,13 +229,6 @@ dialog::backdrop { background: #260d20a6; }
   html { scroll-behavior: auto; }
 }
 
-.price { font-size: 14px; font-weight: 600; }
-.buy .cta svg { margin-left: .4em; }
-.price b { font-size: 1.3em; font-weight: 850; }
-@media (max-width: 380px), (min-width: 761px) and (max-width: 850px) {
-  .buy .price { font-size: 12px; }
-  .buy .cta { min-width: 0; }
-}
 .bag-art { margin: 24px auto 0; }
 .footer-contact { margin-right: auto; }
 .footer-contact > a[href^="mailto:"] { display: inline-block; font-size: 15px; margin-top: 7px; text-decoration: underline; font-weight: 650; }
@@ -216,22 +252,15 @@ details[open] summary .icon { transform: rotate(45deg); }
 .stepper .icon { width: 18px; height: 18px; }
 nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-underline-offset: 6px; }
 @media (max-width: 760px) {
-  .pitch { padding-top: 27px; }
-  .buy { padding-block: 18px 14px; justify-content: center; }
-  .price { font-size: 15px; }
+  .pitch { padding-top: 24px; }
 }
 @media (max-width: 480px) {
-  .buy { padding-bottom: 18px; }
   .pitch p { font-size: 15px; }
   .brand svg:last-child { width: clamp(92px, 28vw, 136px); }
 }
 @media (max-width: 365px) {
   nav { gap: 9px; }
   nav a { font-size: 13px; }
-  .buy .cta { min-width: 0; font-size: 15px; padding: 14px; }
-  .buy .price { font-size: 13px; }
-  .buy { gap: 9px; }
-  .buy .cta svg { width: 18px; margin-left: 0; }
 }
 .art { position: relative; grid-area: 1 / 2 / 3 / 3; align-self: center; width: 100%; aspect-ratio: 1.61; margin-block: 28px; }
 .fighter { position: relative; display: block; isolation: isolate; }
@@ -301,18 +330,9 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
   .stage { grid-template-columns: 42% 58%; }
   .art .bottle { left: -2%; }
   .pitch p { font-size: 16px; }
-  .buy { gap: 12px; }
-  .buy .cta { font-size: 16px; padding: 15px; }
-  .price { font-size: 14px; }
-}
-@media (min-width: 761px) and (max-width: 850px) {
-  .buy { gap: 10px; }
-  .buy .cta { font-size: 15px; padding-inline: 13px; }
-  .buy .cta svg { width: 18px; margin-left: 0; }
-  .buy .price { font-size: 13px; }
 }
 @media (max-width: 760px) {
-  .art { order: 2; width: min(100%, 490px); align-self: center; margin: 0 auto 24px; aspect-ratio: 1.53; }
+  .art { order: 2; width: min(100%, 490px); align-self: center; margin: 14px auto 16px; aspect-ratio: 1.53; }
   .lookdown { top: 4%; width: 91%; right: -1%; border-width: 2px; box-shadow: 3px 4px 0 var(--ink); }
   .art .bottle { width: 32%; left: -5%; bottom: 0; }
   .guard { border-width: 2px; box-shadow: 3px 4px 0 var(--ink); border-radius: 11px; }
@@ -324,8 +344,8 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .cadence label { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: 1px solid #38102d66; border-radius: 10px; cursor: pointer; }
 .cadence input { margin: 0; width: 15px; height: 15px; accent-color: var(--berry); cursor: pointer; }
 .cadence label:has(:checked) { background: var(--blush); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.cadence label:has(:focus-visible) { outline: 3px solid var(--berry); outline-offset: 2px; }
-.cadence input:focus-visible { outline: none; }
+.plans label:has(:focus-visible), .cadence label:has(:focus-visible) { outline: 3px solid var(--berry); outline-offset: 2px; }
+.plans input:focus-visible, .cadence input:focus-visible { outline: none; }
 
 .formula { border-block: var(--line); padding-block: clamp(36px, 4.5vw, 68px); }
 .intro { display: grid; grid-template-columns: 1fr 48% 1.25fr; align-items: center; gap: 2.5%; text-align: center; }
