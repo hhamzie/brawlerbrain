@@ -1,4 +1,4 @@
-// Keep a draft while moving between pages. Only Save writes a lasting bag.
+// Keep unsaved changes in this tab. A saved link restores a bag across devices.
 const bag = document.querySelector('dialog[aria-labelledby="bag-title"]');
 const trigger = document.querySelector('.bag');
 const key = 'brawler-brain:bag:v1';
@@ -8,6 +8,7 @@ const cadence = bag.querySelectorAll('input[name="cadence"]');
 const plans = document.querySelectorAll('input[name="plan"]');
 const confirmPlan = document.querySelector('.plan-change');
 let previewPlan = 'once';
+let savedId = '';
 let savedPlan = 'once';
 let plan = 'once';
 
@@ -19,7 +20,7 @@ function setPlan(value) {
 }
 
 function isSaved() {
-  return quantity === saved && plan === savedPlan;
+  return validId(savedId) && quantity === saved && plan === savedPlan;
 }
 const add = document.querySelector('.add');
 let pick = 1;
@@ -48,6 +49,12 @@ function selectCount(count) {
 }
 
 function render(count) {
+  revision++;
+  pendingSave?.abort();
+  pendingSave = null;
+  saveButton.disabled = false;
+  linkField.hidden = true;
+  bag.querySelector('#bag-notice').hidden = true;
   quantity = count;
   const price = prices[plan];
   const monthly = plan === 'monthly';
@@ -61,20 +68,21 @@ function render(count) {
   bag.querySelector('#bottle-price').textContent = '$' + price + ' per bottle';
   bag.querySelector('#total').textContent = '$' + count * price + (monthly ? ' / month' : '');
   bag.querySelector('.subtotal span').textContent = monthly ? 'Total' : 'Subtotal';
-  bag.querySelector('#save').textContent = isSaved() ? 'Continue shopping' : 'Save plan on this device';
-  bag.querySelector('#status').textContent = count && isSaved() ? 'Plan saved on this device.' : '';
+  saveButton.textContent = isSaved() ? 'Copy bag link' : 'Save bag';
+  bagStatus.textContent = count && isSaved() ? 'Bag saved. No order has been placed.' : '';
   if (add) selectCount(pick);
 }
 
 function restore() {
   try {
+    savedId = localStorage.getItem(key + ':id') || '';
     const stored = Number(localStorage.getItem(key));
     saved = Number.isInteger(stored) && stored > 0 && stored <= limit ? stored : 0;
     savedPlan = localStorage.getItem(key + ':plan') === 'monthly' ? 'monthly' : 'once';
     const draft = Number(sessionStorage.getItem(key));
     setPlan(sessionStorage.getItem(key + ':plan') || savedPlan);
     render(Number.isInteger(draft) && draft > 0 && draft <= limit ? draft : saved);
-  } catch { render(quantity); }
+  } catch { setPlan(savedPlan); render(saved); }
 }
 
 function update(count) {
@@ -90,18 +98,111 @@ function update(count) {
   } catch { /* The bag still works on this page. */ }
 }
 
-function save(count) {
+// Keep only a browser cache of the last saved plan. The link can open it anywhere.
+const bagService = 'https://brawlerbrain-orders.onrender.com/api/bags';
+const saveButton = bag.querySelector('#save');
+const linkField = bag.querySelector('#bag-link');
+const bagStatus = bag.querySelector('#status');
+let pendingSave;
+let revision = 0;
+const validId = id => typeof id === 'string' && /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id);
+
+function remember(count, id = '') {
+  savedPlan = plan;
+  saved = count;
+  savedId = id;
   try {
-    if (count) localStorage.setItem(key, String(count));
-    else localStorage.removeItem(key);
-    if (count) localStorage.setItem(key + ':plan', plan);
-    else localStorage.removeItem(key + ':plan');
-    savedPlan = plan;
-    saved = count;
-    update(count);
+    for (const [suffix, value] of [['', String(count)], [':plan', plan], [':id', id]]) {
+      if (count) localStorage.setItem(key + suffix, value);
+      else localStorage.removeItem(key + suffix);
+    }
+  } catch { /* The link also works with browser storage disabled. */ }
+  update(count);
+}
+
+async function bagRequest(path, data, signal) {
+  const response = await fetch(bagService + path, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data), credentials: 'omit', referrerPolicy: 'no-referrer', signal
+  });
+  if (!response.ok) throw Error('Bag unavailable');
+  return response.json();
+}
+
+async function saveBag() {
+  if (pendingSave || !quantity) return;
+  if (isSaved()) {
+    const url = 'https://brawlerbrain.com/shop.html#bag=' + savedId;
+    try {
+      await navigator.clipboard.writeText(url);
+      bagStatus.textContent = 'Bag link copied.';
+    } catch {
+      linkField.value = url;
+      linkField.hidden = false;
+      linkField.select();
+      bagStatus.textContent = 'Copy this link to reopen your bag.';
+    }
+    return;
+  }
+  const controller = new AbortController();
+  pendingSave = controller;
+  saveButton.disabled = true;
+  saveButton.textContent = 'Saving bag…';
+  bagStatus.textContent = '';
+  const delay = setTimeout(() => {
+    if (pendingSave === controller) bagStatus.textContent = 'Connecting to the store. Your bag is safe.';
+  }, 3500);
+  const timeout = setTimeout(() => controller.abort(), 90000);
+  try {
+    const { id } = await bagRequest('', { plan, quantity }, controller.signal);
+    if (!validId(id)) throw Error('Invalid bag');
+    if (pendingSave !== controller) return;
+    pendingSave = null;
+    remember(quantity, id);
   } catch {
-    if (!count) update(0);
-    bag.querySelector('#status').textContent = 'Storage is blocked. Your changes only last on this page.';
+    if (pendingSave !== controller) return;
+    saveButton.textContent = 'Try saving again';
+    bagStatus.textContent = 'Couldn’t save your bag. Your selections are unchanged.';
+  } finally {
+    clearTimeout(delay);
+    clearTimeout(timeout);
+    if (pendingSave === controller) pendingSave = null;
+    saveButton.disabled = Boolean(pendingSave);
+  }
+}
+
+async function openBagLink(id) {
+  if (!validId(id)) return;
+  const before = revision;
+  const notice = bag.querySelector('#bag-notice');
+  notice.hidden = false;
+  notice.textContent = 'Opening saved bag…';
+  bag.showModal();
+  try {
+    const savedBag = await bagRequest('/open', { id }, AbortSignal.timeout(90000));
+    const { plan: selected, quantity: count } = savedBag;
+    if (before !== revision || !bag.open) return;
+    if (!['once','monthly'].includes(selected) || !Number.isInteger(count) || count < 1 || count > limit) throw Error();
+    notice.hidden = true;
+    const take = () => {
+      setPlan(selected);
+      remember(count, id);
+      if (add) selectCount(1);
+    };
+    if (quantity && (quantity !== count || plan !== selected)) {
+      confirmPlan.querySelector('#change-detail').textContent =
+        'Replace your current bag with ' + count + (count === 1 ? ' bottle' : ' bottles') +
+        ' for $' + prices[selected] * count + (selected === 'monthly' ? ' per month?' : ' once?');
+      confirmPlan.querySelector('#apply-plan').textContent = 'Open saved bag';
+      confirmPlan.returnValue = '';
+      confirmPlan.addEventListener('close', () => {
+        if (confirmPlan.returnValue === 'apply') take();
+      }, { once: true });
+      confirmPlan.showModal();
+    } else take();
+    history.replaceState(null, '', location.pathname + location.search);
+  } catch {
+    if (before === revision) notice.textContent = 'Couldn’t open the saved bag. Reload to try again.';
   }
 }
 
@@ -153,6 +254,7 @@ for (const option of cadence) {
   });
 }
 restore();
+if (location.hash.startsWith('#bag=')) openBagLink(location.hash.slice(5));
 window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
 trigger.addEventListener('click', () => bag.showModal());
 bag.querySelector('.close').addEventListener('click', () => bag.close());
@@ -164,13 +266,10 @@ bag.querySelector('#less').addEventListener('click', () => update(quantity - 1))
 bag.querySelector('#more').addEventListener('click', () => update(quantity + 1));
 bag.querySelector('#remove').addEventListener('click', () => {
   setPlan("once");
-  save(0);
+  remember(0);
   bag.querySelector('#empty a').focus();
 });
-bag.querySelector('#save').addEventListener('click', () => {
-  if (isSaved()) bag.close();
-  else save(quantity);
-});
+saveButton.addEventListener('click', saveBag);
 
 if (add) {
   document.querySelector('#pick-less').addEventListener('click', () => selectCount(pick - 1));

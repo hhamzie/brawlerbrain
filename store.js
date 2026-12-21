@@ -24,6 +24,7 @@ document.body.insertAdjacentHTML('beforeend', `
         <h2 id="bag-title">Your bag</h2>
         <button class="close" aria-label="Close bag" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
       </div>
+      <p id="bag-notice" role="status" hidden></p>
       <div id="empty">
         <span class="fighter bag-art">
           <img src="assets/fighters/duck.webp" width="1487" height="1058" loading="lazy" alt="A boxer ducks under a kickboxer’s high kick.">
@@ -54,8 +55,9 @@ document.body.insertAdjacentHTML('beforeend', `
           </div>
         </div>
         <div class="line subtotal"><span>Subtotal</span><output id="total" aria-live="polite"></output></div>
-        <p class="note">Your plan saves the quantity and delivery option you choose.</p>
-        <button id="save" class="cta">Save plan on this device</button>
+        <p class="note">Checkout opens at launch. Save your bag and use the link to reopen it on any device.</p>
+        <button id="save" class="cta">Save bag</button>
+        <input id="bag-link" aria-label="Saved bag link" readonly hidden>
         <p id="status" role="status"></p>
       </div>
     </div>
