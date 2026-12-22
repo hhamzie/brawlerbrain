@@ -161,19 +161,31 @@ function createImpactLayer(canvas, video, poses) {
   const ctx = canvas?.getContext('2d');
   if (!ctx) return;
   let drawn = false;
-  return function paint(frame) {
+  function drawPose(panel, x, y, width = 960, height = 720) {
+    const w = poses.naturalWidth / 3, h = poses.naturalHeight / 2;
+    ctx.drawImage(poses, (panel % 3) * w, Math.floor(panel / 3) * h, w, h, x, y, width, height);
+  }
+  return function paint(frame, reduced = false, panel = -1) {
     if (drawn) ctx.clearRect(0, 0, canvas.width, canvas.height);
     drawn = false;
-    const cue = contacts.findLast(([start]) => frame >= start);
-    if (!cue || frame >= cue[0] + cue[5]) return;
+    const ready = poses?.complete && poses.naturalWidth;
+    const cue = contacts.find(hit => frame >= hit[0] && frame < hit[0] + hit[5]);
+    if (panel >= 0 && !ready) return;
+    if (!cue) {
+      if (panel >= 0) {
+        drawPose(panel, 0, 0, canvas.width, canvas.height);
+        drawn = true;
+      }
+      return;
+    }
     const [start, x, y, angle, color, duration, peak, endX, endY] = cue;
     const age = frame - start;
     const t = age - peak;
-    const mix = Math.min(1, age / peak);
+    const mix = reduced ? 1 : Math.min(1, age / peak);
     const cx = (x + (endX - x) * mix) * 960;
     const cy = (y + (endY - y) * mix) * 720;
     const fade = Math.min(1, (duration - age) / 7);
-    const kick = t < 0 ? .06 + mix * .07 : .21 * (1 - t / (duration - peak)) ** 2;
+    const kick = reduced ? 0 : t < 0 ? .06 + mix * .07 : .21 * (1 - t / (duration - peak)) ** 2;
     const recoil = t < 0 ? 0 : Math.cos(t * 2.21) * kick * 65;
     const dx = Math.cos(angle) * recoil, dy = Math.sin(angle) * recoil;
     ctx.save();
@@ -184,14 +196,21 @@ function createImpactLayer(canvas, video, poses) {
     const size = 1 + kick;
     ctx.save();
     ctx.scale(size, size);
-    if (t >= 0 && t < 3 && poses?.complete && poses.naturalWidth) {
-      const panel = contacts.indexOf(cue);
-      const w = poses.naturalWidth / 3, h = poses.naturalHeight / 2;
-      ctx.drawImage(poses, (panel % 3) * w, Math.floor(panel / 3) * h, w, h, -cx, -cy, 960, 720);
+    if (ready && (panel >= 0 || (t >= 0 && t < 3))) {
+      drawPose(contacts.indexOf(cue), -cx, -cy);
     } else {
       ctx.drawImage(video, -cx, -cy, 960, 720);
     }
     ctx.restore();
+    // Keep the ink and a stationary burst without shake, zoom or flying debris.
+    if (reduced) {
+      ctx.globalAlpha = Math.min(fade, (age + 1) / 4) * .8;
+      ctx.rotate(angle);
+      energy(ctx, color, peak, peak);
+      ctx.restore();
+      drawn = true;
+      return;
+    }
     ctx.globalAlpha = fade;
     speedLines(ctx, cx + dx, cy + dy, color, Math.max(0, 1 - Math.max(0, t) / 12));
     ctx.rotate(angle);
