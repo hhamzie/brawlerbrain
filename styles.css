@@ -488,3 +488,23 @@ footer .wrap { padding-block: 18px; }
   .drawer .product p { font-size: 13px; }
 }
 #pack-discount:not([hidden]) { display: block; margin-top: 8px; font-size: 14px; text-align: center; color: var(--berry); font-weight: 700; }
+
+nav .mission-link { font-size: 18px; white-space: nowrap; }
+.mission-more { display: inline-block; padding-block: 12px; font-weight: 800; text-underline-offset: 4px; }
+.mission { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4vw; padding-block: 8vw; }
+.mission strong { color: var(--berry); font-size: 20px; }
+.mission h1 { white-space: normal; font-size: clamp(40px, 5vw, 78px); margin-block: 18px; text-wrap: balance; }
+.mission p { font-size: 18px; line-height: 1.55; }
+.mission img { width: 100%; height: auto; }
+@media (max-width: 760px) {
+  nav .mission-link { font-size: 14px; margin-right: 4px; }
+  .mission { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  .nav .brand svg:first-child { display: none; }
+  .nav .brand svg:last-child { width: 100%; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  nav { gap: 14px; }
+  nav .mission-link { font-size: 16px; }
+}
