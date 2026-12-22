@@ -14,9 +14,9 @@ const chapters = [
 let chapter = 0;
 let nameTransition;
 let inView = false;
-let mostlyVisible = false;
-let manuallyStarted = false;
-let enabled = !reduced.matches && !window.navigator?.connection?.saveData;
+let manuallyPaused = false;
+let blocked = false;
+let resumeDownload;
 
 // Warm just the next exchange while the current one plays.
 function prepareNext() {
@@ -42,7 +42,42 @@ function setChapter(index) {
 }
 
 function shouldPlay() {
-  return enabled && (mostlyVisible || manuallyStarted);
+  return inView && !manuallyPaused && !document.hidden && !document.querySelector('dialog[open]');
+}
+
+// Stream the opening immediately. A quick pass through the viewport needs
+// only the first ~1.6 seconds. Continue from the next byte if still watching.
+async function fetchReel(src, versioned, stream) {
+  const options = { cache: versioned ? 'force-cache' : 'default' };
+  const initialBytes = 384 * 1024;
+  const start = stream && performance.now();
+  const first = await fetch(src, stream
+    ? { ...options, headers: { Range: `bytes=0-${initialBytes - 1}` } }
+    : options);
+  const contentType = first.headers.get('Content-Type');
+  if (!contentType?.startsWith('video/mp4')) throw new Error('Invalid reel');
+  if (first.status === 200) return first; // Some hosts ignore Range.
+  const range = first.headers.get('Content-Range')?.match(/^bytes 0-(\d+)\/(\d+)$/);
+  if (!stream || first.status !== 206 || !range || !first.body) throw new Error('Incomplete reel');
+  const offset = Number(range[1]) + 1, size = Number(range[2]);
+  const { readable, writable } = new TransformStream();
+  async function join() {
+    await first.body.pipeTo(writable, { preventClose: true });
+    if (offset < size) {
+      const delay = 250 - (performance.now() - start);
+      if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay));
+      if (!shouldPlay() || blocked) await new Promise(resolve => { resumeDownload = resolve; });
+      const rest = await fetch(src, { ...options, headers: { Range: `bytes=${offset}-` } });
+      if (rest.status !== 206 || rest.headers.get('Content-Range') !== `bytes ${offset}-${size - 1}/${size}`) {
+        throw new Error('Incomplete reel');
+      }
+      await rest.body.pipeTo(writable);
+    } else {
+      await writable.close();
+    }
+  }
+  join().catch(error => writable.abort(error));
+  return new Response(readable, { headers: { 'Content-Type': contentType } });
 }
 
 // Play the first fragment while the same download fills the local cache.
@@ -79,15 +114,11 @@ async function loadReel(src) {
     }
   } catch { /* Storage is optional. */ }
 
-  // Versioned requests can share an in-flight transfer across tabs. Raw previews
-  // lack a build hash, so keep normal HTTP revalidation for them.
-  const response = await fetch(src, { cache: versioned ? 'force-cache' : 'default' });
-  if (response.status !== 200 || !response.headers.get('Content-Type')?.startsWith('video/mp4')) {
-    throw new Error('Incomplete reel');
-  }
   const type = 'video/mp4; codecs="avc1.64001f"';
-  const stream = film.dataset.stream !== undefined && window.MediaSource?.isTypeSupported(type)
-    && response.body?.pipeTo && window.WritableStream;
+  const canStream = film.dataset.stream !== undefined && window.MediaSource?.isTypeSupported(type)
+    && typeof TransformStream === 'function' && typeof WritableStream === 'function';
+  const response = await fetchReel(src, versioned, canStream);
+  const stream = canStream && response.body?.pipeTo;
   const [blob, playing] = await Promise.all([
     stream ? response.clone().blob() : response.blob(),
     stream && streamReel(response.body, type).then(() => true, () => false),
@@ -106,12 +137,19 @@ async function loadReel(src) {
 
 let loading = false;
 function syncFilm() {
-  if (!shouldPlay() || document.hidden || document.querySelector('dialog[open]')) {
+  if (!shouldPlay()) {
+    stopPreview();
     film.pause();
     return;
   }
+  if (blocked) {
+    startPreview();
+    return;
+  }
+  resumeDownload?.();
+  resumeDownload = undefined;
   if (!film.paused) return;
-  if (!reduced.matches && !poses.src && poses.dataset?.src) poses.src = poses.dataset.src;
+  if (!poses.src && poses.dataset?.src) poses.src = poses.dataset.src;
   prepareNext();
   if (!film.src && film.dataset?.src) {
     if (loading) return;
@@ -123,26 +161,34 @@ function syncFilm() {
     });
     return;
   }
+  film.muted = true;
+  film.playsInline = true;
   film.play().catch(error => {
-    if (error.name === 'AbortError') return;
-    enabled = false;
-    if (film.error) announcement.textContent = 'Footage unavailable';
+    if (error.name === 'AbortError' || !film.paused) return;
+    if (error.name === 'NotAllowedError') {
+      blocked = true;
+      if (shouldPlay()) startPreview();
+    } else if (film.error) {
+      announcement.textContent = 'Footage unavailable';
+    }
   });
 }
 
-function showFrame(frame) {
-  setChapter(chapters.findLastIndex(([start]) => frame >= start));
+function showFrame(frame, illustrated = false) {
+  let index = chapters.length - 1;
+  while (index && frame < chapters[index][0]) index--;
+  setChapter(index);
   // Fill on the last displayed frame, then reset on the first frame of the next sport.
   const start = chapters[chapter][0];
   const end = chapters[chapter + 1]?.[0] ?? 355;
   const fraction = Math.min(1, (frame - start) / (end - 1 - start));
   progress.style.transform = `scaleX(${fraction})`;
-  if (!reduced.matches) paintImpact?.(frame);
+  paintImpact?.(frame, reduced.matches, illustrated ? chapter : -1);
 }
 
 if (film.requestVideoFrameCallback) {
   function onFrame(now, metadata) {
-    showFrame(Math.round(metadata.mediaTime * 30));
+    if (!previewTimer) showFrame(Math.round(metadata.mediaTime * 30));
     film.requestVideoFrameCallback(onFrame);
   }
   film.requestVideoFrameCallback(onFrame);
@@ -163,33 +209,44 @@ if (film.requestVideoFrameCallback) {
   film.addEventListener('pause', () => cancelAnimationFrame(timer));
 }
 
-// A fast swipe can cross the 50% threshold for only a few frames. Confirm
-// visibility at the next paint before committing to a cold automatic download.
-let pendingStart = 0;
-function syncVisibility() {
-  if (pendingStart) cancelAnimationFrame(pendingStart);
-  pendingStart = 0;
-  if (!film.src && !loading && !manuallyStarted && shouldPlay() && window.scrollY) {
-    const y = window.scrollY;
-    const start = performance.now();
-    pendingStart = requestAnimationFrame(() => {
-      pendingStart = 0;
-      // Measure viewport heights per second so 60 and 120 Hz screens agree.
-      const elapsed = Math.max(1, performance.now() - start);
-      const speed = Math.abs(window.scrollY - y) * 1000 / (window.innerHeight * elapsed);
-      if (speed > 1.5) syncVisibility();
-      else syncFilm();
-    });
-    return;
+// When the browser requires a gesture, animate the six existing ink panels
+// on the same timeline. A normal page interaction can start the muted footage.
+let previewTimer = 0, previewFrame = 0;
+function startPreview() {
+  if (previewTimer) return;
+  const start = performance.now() - previewFrame * 1000 / 30;
+  let last = -1;
+  function tick(now) {
+    previewFrame = Math.max(0, Math.floor((now - start) * 30 / 1000)) % 355;
+    if (last !== previewFrame) showFrame(previewFrame, true);
+    last = previewFrame;
+    previewTimer = requestAnimationFrame(tick);
   }
+  previewTimer = requestAnimationFrame(tick);
+}
+
+function stopPreview() {
+  if (previewTimer) cancelAnimationFrame(previewTimer);
+  previewTimer = 0;
+}
+
+film.addEventListener('playing', () => {
+  stopPreview();
+  blocked = false;
+  announcement.textContent = '';
+});
+function retryPlayback(event) {
+  if (!blocked || event.target === film || !shouldPlay()) return;
+  blocked = false;
   syncFilm();
+}
+for (const event of ['touchend', 'click', 'keydown']) {
+  document.addEventListener(event, retryPlayback, { passive: true });
 }
 
 function togglePlayback() {
-  enabled = !!pendingStart || !shouldPlay();
-  if (pendingStart) cancelAnimationFrame(pendingStart);
-  pendingStart = 0;
-  manuallyStarted = enabled && inView;
+  manuallyPaused = !manuallyPaused;
+  if (!manuallyPaused) blocked = false;
   syncFilm();
 }
 
@@ -201,10 +258,8 @@ film.addEventListener('keydown', event => {
 });
 reduced.addEventListener('change', event => {
   if (event.matches) {
-    enabled = false;
     nameTransition?.cancel();
     paintImpact?.(-1);
-    syncFilm();
   }
 });
 document.addEventListener('visibilitychange', syncFilm);
@@ -212,9 +267,7 @@ const dialogs = new MutationObserver(syncFilm);
 document.querySelectorAll('dialog').forEach(dialog =>
   dialogs.observe(dialog, { attributes: true, attributeFilter: ['open'] }));
 new IntersectionObserver(entries => {
-  const entry = entries.at(-1);
-  inView = entry.isIntersecting;
-  mostlyVisible = entry.intersectionRatio >= 0.5;
-  if (!inView) manuallyStarted = false;
-  syncVisibility();
-}, { threshold: [0, 0.5] }).observe(film);
+  const entry = entries[entries.length - 1];
+  inView = entry.isIntersecting && entry.intersectionRatio > 0;
+  syncFilm();
+}, { threshold: [0, 0.000001] }).observe(film);
