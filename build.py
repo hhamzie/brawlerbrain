@@ -26,6 +26,7 @@ for path in (
     *(f"assets/fighters/{name}.webp" for name in (
         "huddle-six", "knee-intercept", "boxing-uppercut", "sword-duck", "sambo-lift",
         "judo-throw", "roundhouse-block", "challenge", "approach", "standoff", "elevated-split")),
+    "assets/fonts/caveat.woff2", "assets/fonts/caveat-OFL.txt",
     "assets/fonts/lilita-one.woff2", "assets/fonts/lilitaone-OFL.txt",
     "assets/brawler-brain.svg", "assets/fonts/barlow-semi-800.woff2",
     "assets/fonts/barlow-OFL.txt", "assets/fonts/dm-sans.woff2", "assets/fonts/dmsans-OFL.txt",
