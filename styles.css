@@ -40,7 +40,7 @@
   --headline: Barlow, sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body, figure, ol, p, h1, h2, h3, button { margin: 0; padding: 0; }
 body { background: var(--paper); color: var(--ink); font: 500 18px/1.45 'DM Sans', 'DM Sans fallback', sans-serif; letter-spacing: -.024em; }
 button { background: none; color: inherit; font: inherit; letter-spacing: inherit; border: 0; cursor: pointer; }
@@ -317,7 +317,6 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .intro { max-width: 620px; margin-inline: auto; text-align: center; }
 .intro h2 { font-size: clamp(43px, 4.9vw, 72px); }
 .intro .targets { font-weight: 750; color: var(--berry); font-size: clamp(14px, 1.1vw, 16px); }
-.approach { width: min(24vw, 330px); flex: none; }
 .intro p { font-size: clamp(15px, 1.24vw, 18px); margin: 14px auto 0; text-wrap: balance; }
 .ingredients { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(24px, 3vw, 46px) 0 0; list-style: none; }
 .ingredients li { padding-inline: clamp(12px, 1.3vw, 23px); text-align: center; }
@@ -336,6 +335,8 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 /* Stand on the pink footer edge, clear of product and navigation controls. */
 .standoff { order: 1; align-self: end; width: min(29vw, 355px); margin: -48px 0 -18px; pointer-events: none; }
 footer .wrap { padding-block: 18px; }
+.home-footer .wrap { border-top: var(--line); flex-wrap: wrap; row-gap: 12px; }
+.home-footer .copyright { flex-basis: 100%; font-size: 13px; }
 
 @media (min-width: 761px) and (max-width: 960px) {
   .home-footer .wrap { gap: 2vw; }
@@ -452,7 +453,6 @@ footer .wrap { padding-block: 18px; }
   .challenge { width: min(85%, 340px); margin: 24px auto 0; }
   .shop-invite { flex-direction: column; text-align: center; gap: 18px; padding-block: 36px 20px; }
   .shop-invite .cta { width: min(100%, 360px); }
-  .approach { order: 1; width: min(76%, 275px); margin-top: 6px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; border-top: var(--line); padding-block: 20px; }
   footer .footer-contact { width: 100%; margin: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; }
   footer .brand { margin: 0; min-height: 44px; }
@@ -484,3 +484,113 @@ footer .wrap { padding-block: 18px; }
   .drawer .product p { font-size: 13px; }
 }
 #pack-discount:not([hidden]) { display: block; margin-top: 8px; font-size: 14px; text-align: center; color: var(--berry); font-weight: 700; }
+
+nav .mission-link { font-size: 18px; white-space: nowrap; }
+.mission-more { display: inline-block; padding-block: 12px; font-weight: 800; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  nav .mission-link { font-size: 14px; margin-right: 4px; }
+}
+@media (max-width: 380px) {
+  .nav .brand svg:first-child { display: none; }
+  .nav .brand svg:last-child { width: 100%; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  nav { gap: 14px; }
+  nav .mission-link { font-size: 16px; }
+}
+
+.mission-link { font-weight: 800; min-height: 44px; }
+.mission-more { text-decoration: underline; }
+.mission-link:hover, .mission-more:hover { color: var(--berry); }
+#mission {
+  --pad: clamp(18px, 4vw, 38px);
+  inset: 0;
+  margin: auto;
+  width: min(1000px, 97%);
+  height: fit-content;
+  max-height: calc(100dvh - 16px);
+  overscroll-behavior: contain;
+  border-radius: 20px;
+}
+.mission-heading {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 18px 18px 20px var(--pad);
+  background: var(--blush);
+}
+.mission-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 14px var(--headline);
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  color: var(--berry);
+}
+.mission-label::before {
+  content: "";
+  width: 24px;
+  height: 13px;
+  background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px);
+  transform: skew(-18deg);
+}
+.mission-heading h2 { font: 800 clamp(30px, 7vw, 64px)/1 var(--headline); }
+.mission-heading .close { border-radius: 50%; background: var(--paper); flex: none; }
+.mission-copy { padding: 24px var(--pad); text-wrap: pretty; }
+.mission-lead { text-wrap: balance; font-size: clamp(19px, 2.5vw, 23px); font-weight: 800; line-height: 1.28; }
+.mission-story {
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.5;
+  margin-block: 18px;
+}
+.mission-story p + p { margin-top: .85em; }
+.mission-goal {
+  border-top: var(--line);
+  padding-top: 18px;
+  color: var(--berry);
+  font: 800 clamp(24px, 3vw, 32px)/1.08 var(--headline);
+  text-wrap: balance;
+}
+.mission-names { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-top: 18px; font-size: 17px; }
+.mission-role { display: block; font-size: 15px; }
+@media (max-width: 680px) {
+  .mission-heading { padding: 12px var(--pad); }
+  .mission-names { font-size: 15px; column-gap: 12px; }
+}
+@media (min-width: 880px) {
+  .mission-lead span { display: block; }
+}
+@media (max-height: 700px), (max-width: 680px) {
+  .mission-heading { padding-block: 10px; }
+  .mission-heading h2 { font-size: clamp(30px, 6vw, 48px); }
+  .mission-copy { padding-block: 14px; }
+  .mission-story { font-size: 16px; line-height: 1.4; margin-block: 12px; }
+  .mission-story p + p { margin-top: 9px; }
+  .mission-goal { padding-top: 10px; font-size: clamp(21px, 3vw, 27px); }
+  .mission-names { margin-top: 10px; }
+}
+@media (max-width: 480px) {
+  #mission { --pad: 14px; }
+  .mission-story { font-size: 15px; line-height: 1.32; }
+  .mission-lead { font-size: 17px; }
+}
+@media (max-height: 700px) and (max-width: 480px), (max-height: 540px) {
+  #mission { --pad: 12px; }
+  .mission-heading, .mission-copy { padding-block: 6px; }
+  .mission-heading h2 { font-size: 28px; }
+  .mission-story { font-size: 14px; line-height: 1.25; margin-block: 7px; }
+  .mission-story p + p, .mission-names { margin-top: 5px; }
+  .mission-lead { font-size: 16px; }
+  .mission-goal { font-size: 19px; padding-top: 6px; }
+  .mission-role, .mission-names { font-size: 14px; }
+}
+@media (max-height: 610px) and (max-width: 360px) {
+  #mission { width: 100%; max-height: 100dvh; border-radius: 0; }
+  .mission-label { display: none; }
+  .mission-story { margin-block: 3px; }
+  .mission-heading { align-items: center; padding-block: 0; }
+  .mission-lead { font-size: 15px; }
+}

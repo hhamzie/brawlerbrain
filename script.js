@@ -1,5 +1,39 @@
 import { bottlePrice, packPrice, packSize, priceFor } from './pricing.js';
 
+const mission = document.createElement('dialog');
+mission.id = 'mission';
+mission.setAttribute('aria-labelledby', 'mission-title');
+mission.innerHTML = `
+  <div class="mission-heading">
+    <div><span class="mission-label">Our Mission</span>
+      <h2 id="mission-title">Beyond the Mat<span class="dot">.</span></h2>
+    </div>
+    <button class="close" aria-label="Close mission" autofocus>×</button>
+  </div>
+  <div class="mission-copy">
+    <p class="mission-lead">As fighters, we train to protect our heads on the mat. <span>But taking care of our brains shouldn’t stop when we leave the gym.</span></p>
+    <div class="mission-story">
+      <p>The cumulative effects of repeated head impacts are a reality of combat sports. Like many of you, we love what we do, but we also want to enjoy the sport responsibly and prioritize our long-term brain health.</p>
+      <p>That’s why we founded <b>Brawler Brain.</b></p>
+      <p>We set out to create a no-nonsense daily brain health supplement designed specifically for fighters. Our mission is simple. We want to make effective, affordable brain health supplementation accessible to everyone who steps onto the mat, into the ring, or inside the cage.</p>
+      <p>Between us, we’ve trained in Combat Sambo, Muay Thai, BJJ, and HEMA. While our backgrounds are diverse, our goal is the same.</p>
+    </div>
+    <p class="mission-goal">To support fighters of every discipline, at every level, for the long run.</p>
+    <p class="mission-names"><em>Michael Benfield &amp; Hamzeh Hammad</em></p>
+    <small class="mission-role">Co-Founders, Brawler Brain</small>
+  </div>`;
+document.body.append(mission);
+for (const opener of document.querySelectorAll('[aria-controls="mission"]')) {
+  opener.addEventListener('click', () => {
+    mission.showModal();
+    mission.scrollTop = 0;
+  });
+}
+mission.querySelector('.close').addEventListener('click', () => mission.close());
+mission.addEventListener('click', event => {
+  if (event.target === mission) mission.close();
+});
+
 // Native lazy loading can fetch the whole ingredient list at the top of the page.
 const nearby = document.querySelectorAll('img[data-near]');
 if (nearby.length) {
