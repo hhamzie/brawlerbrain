@@ -521,13 +521,50 @@ nav .mission-link { font-size: 18px; white-space: nowrap; }
   top: 0;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 16px 10px 12px var(--pad);
-  background: var(--paper);
+  align-items: flex-start;
+  padding: 18px 18px 20px var(--pad);
+  background: var(--blush);
 }
-.mission-heading h2 { font-size: clamp(28px, 6vw, 48px); }
-.mission-copy { padding: 0 var(--pad) var(--pad); }
-.mission-copy p { font-size: clamp(16px, 2vw, 18px); line-height: 1.48; }
-.mission-copy p + p { margin-top: .85em; }
-.mission-names { display: flex; flex-wrap: wrap; gap: 4px 28px; color: var(--berry); }
-.mission-role { display: block; margin-top: 4px; font-size: 15px; }
+.mission-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 14px var(--headline);
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  color: var(--berry);
+}
+.mission-label::before {
+  content: "";
+  width: 24px;
+  height: 13px;
+  background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px);
+  transform: skew(-18deg);
+}
+.mission-heading h2 { font: 800 clamp(30px, 7vw, 64px)/1 var(--headline); }
+.mission-heading .close { border-radius: 50%; background: var(--paper); flex: none; }
+.mission-copy { padding: 24px var(--pad); text-wrap: pretty; }
+.mission-lead { font-size: clamp(19px, 2.5vw, 23px); font-weight: 800; line-height: 1.28; }
+.mission-columns {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 32px;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-block: 20px;
+}
+.mission-columns p + p { margin-top: 12px; }
+.mission-goal {
+  border-top: var(--line);
+  padding-top: 18px;
+  color: var(--berry);
+  font: 800 clamp(24px, 3vw, 32px)/1.08 var(--headline);
+  text-wrap: balance;
+}
+.mission-names { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-top: 18px; font-size: 17px; }
+.mission-role { display: block; font-size: 15px; }
+@media (max-width: 680px) {
+  .mission-columns { grid-template-columns: 1fr; gap: 12px; }
+  .mission-heading { padding: 12px var(--pad); }
+  .mission-names { font-size: 15px; column-gap: 12px; }
+}
