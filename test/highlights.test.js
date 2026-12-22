@@ -90,11 +90,13 @@ test('reduced motion waits for play, pauses while hidden and respects manual pau
 test('the reel offers only playback, with no sport selection', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const section = html.match(/<section\b[^>]*id="highlights"[^>]*>[\s\S]*?<\/section>/)[0];
-  assert.doesNotMatch(section, /<button\b/);
+  const buttons = section.match(/<button\b[^>]*>/g) || [];
+  assert.equal(buttons.length, 1);
+  assert.match(buttons[0], /aria-controls="mission"/);
   assert.doesNotMatch(section, /chapter-count|1\s*\/\s*6/);
   assert.match(section, /class="chapter-progress" aria-hidden="true"><span><\/span>/);
   assert.match(section, /<video\b[^>]*\bloop\b[^>]*aria-keyshortcuts="Space Enter"/);
-  assert.doesNotMatch(section, /\bcontrols\b|arrow|sport-picker/i);
+  assert.doesNotMatch(section, /\scontrols\b|arrow|sport-picker/i);
 
   const { film, reel, sport, visible } = mount(false);
   visible(0.5);

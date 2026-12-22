@@ -20,7 +20,7 @@ function built(file) {
 }
 
 test('the storefront contains only static pages, browser code and public media', () => {
-  const rootFiles = ['assets', 'film.js', 'impact.js', 'index.html', 'mission.html', 'pricing.js', 'script.js', 'shop.css', 'shop.html', 'store.js', 'styles.css'];
+  const rootFiles = ['assets', 'film.js', 'impact.js', 'index.html', 'pricing.js', 'script.js', 'shop.css', 'shop.html', 'store.js', 'styles.css'];
   assert.deepEqual(readdirSync(dist).sort(), rootFiles);
   const media = [
     /^assets\/brawler-brain-share\.jpg$/,

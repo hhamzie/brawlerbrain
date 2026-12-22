@@ -6,7 +6,7 @@ import shutil
 
 root = Path(__file__).resolve().parent
 out = root / "dist"
-pages = ("index.html", "shop.html", "mission.html")
+pages = ("index.html", "shop.html")
 # Process pricing.js before its importer, then stamp all pages.
 code = ("pricing.js", "store.js", "script.js", "impact.js", "film.js", "styles.css", "shop.css")
 for page in pages:
@@ -26,7 +26,6 @@ for path in (
     *(f"assets/fighters/{name}.webp" for name in (
         "huddle-six", "knee-intercept", "boxing-uppercut", "sword-duck", "sambo-lift",
         "judo-throw", "roundhouse-block", "challenge", "approach", "standoff", "elevated-split")),
-    "assets/fonts/caveat.woff2", "assets/fonts/caveat-OFL.txt",
     "assets/fonts/lilita-one.woff2", "assets/fonts/lilitaone-OFL.txt",
     "assets/brawler-brain.svg", "assets/fonts/barlow-semi-800.woff2",
     "assets/fonts/barlow-OFL.txt", "assets/fonts/dm-sans.woff2", "assets/fonts/dmsans-OFL.txt",
