@@ -40,7 +40,7 @@
   --headline: Barlow, sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body, figure, ol, p, h1, h2, h3, button { margin: 0; padding: 0; }
 body { background: var(--paper); color: var(--ink); font: 500 18px/1.45 'DM Sans', 'DM Sans fallback', sans-serif; letter-spacing: -.024em; }
 button { background: none; color: inherit; font: inherit; letter-spacing: inherit; border: 0; cursor: pointer; }
@@ -510,9 +510,9 @@ nav .mission-link { font-size: 18px; white-space: nowrap; }
   --pad: clamp(18px, 4vw, 38px);
   inset: 0;
   margin: auto;
-  width: min(680px, 93vw);
+  width: min(860px, 96%);
   height: fit-content;
-  max-height: 90dvh;
+  max-height: 94dvh;
   overscroll-behavior: contain;
   border-radius: 20px;
 }
@@ -530,3 +530,4 @@ nav .mission-link { font-size: 18px; white-space: nowrap; }
 .mission-copy p { font-size: clamp(16px, 2vw, 18px); line-height: 1.48; }
 .mission-copy p + p { margin-top: .85em; }
 .mission-names { display: flex; flex-wrap: wrap; gap: 4px 28px; color: var(--berry); }
+.mission-role { display: block; margin-top: 4px; font-size: 15px; }

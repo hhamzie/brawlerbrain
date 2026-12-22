@@ -15,6 +15,7 @@ mission.innerHTML = `
       <p>We set out to create a no-nonsense daily brain health supplement designed specifically for fighters. Our mission is simple. We want to make effective, affordable brain health supplementation accessible to everyone who steps onto the mat, into the ring, or inside the cage.</p>
       <p>Between us, we’ve trained in Combat Sambo, Muay Thai, BJJ, and HEMA. While our backgrounds are diverse, our goal is the same.</p>
       <p><b>To support fighters of every discipline, at every level, for the long run.</b></p>      <p class="mission-names"><b>Michael Benfield</b> <b>Hamzeh Hammad</b></p>
+      <small class="mission-role">Co-founders of Brawler Brain</small>
   </div>`;
 document.body.append(mission);
 for (const opener of document.querySelectorAll('[aria-controls="mission"]')) {
