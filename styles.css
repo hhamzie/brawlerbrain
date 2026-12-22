@@ -510,9 +510,9 @@ nav .mission-link { font-size: 18px; white-space: nowrap; }
   --pad: clamp(18px, 4vw, 38px);
   inset: 0;
   margin: auto;
-  width: min(860px, 96%);
+  width: min(1000px, 97%);
   height: fit-content;
-  max-height: 94dvh;
+  max-height: calc(100dvh - 16px);
   overscroll-behavior: contain;
   border-radius: 20px;
 }
@@ -566,4 +566,35 @@ nav .mission-link { font-size: 18px; white-space: nowrap; }
 }
 @media (min-width: 880px) {
   .mission-lead span { display: block; }
+}
+@media (max-height: 700px), (max-width: 680px) {
+  .mission-heading { padding-block: 10px; }
+  .mission-heading h2 { font-size: clamp(30px, 6vw, 48px); }
+  .mission-copy { padding-block: 14px; }
+  .mission-story { font-size: 16px; line-height: 1.4; margin-block: 12px; }
+  .mission-story p + p { margin-top: 9px; }
+  .mission-goal { padding-top: 10px; font-size: clamp(21px, 3vw, 27px); }
+  .mission-names { margin-top: 10px; }
+}
+@media (max-width: 480px) {
+  #mission { --pad: 14px; }
+  .mission-story { font-size: 15px; line-height: 1.32; }
+  .mission-lead { font-size: 17px; }
+}
+@media (max-height: 700px) and (max-width: 480px), (max-height: 540px) {
+  #mission { --pad: 12px; }
+  .mission-heading, .mission-copy { padding-block: 6px; }
+  .mission-heading h2 { font-size: 28px; }
+  .mission-story { font-size: 14px; line-height: 1.25; margin-block: 7px; }
+  .mission-story p + p, .mission-names { margin-top: 5px; }
+  .mission-lead { font-size: 16px; }
+  .mission-goal { font-size: 19px; padding-top: 6px; }
+  .mission-role, .mission-names { font-size: 14px; }
+}
+@media (max-height: 610px) and (max-width: 360px) {
+  #mission { width: 100%; max-height: 100dvh; border-radius: 0; }
+  .mission-label { display: none; }
+  .mission-story { margin-block: 3px; }
+  .mission-heading { align-items: center; padding-block: 0; }
+  .mission-lead { font-size: 15px; }
 }
