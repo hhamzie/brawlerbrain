@@ -335,6 +335,8 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 /* Stand on the pink footer edge, clear of product and navigation controls. */
 .standoff { order: 1; align-self: end; width: min(29vw, 355px); margin: -48px 0 -18px; pointer-events: none; }
 footer .wrap { padding-block: 18px; }
+.home-footer .wrap { border-top: var(--line); flex-wrap: wrap; row-gap: 12px; }
+.home-footer .copyright { flex-basis: 100%; font-size: 13px; }
 
 @media (min-width: 761px) and (max-width: 960px) {
   .home-footer .wrap { gap: 2vw; }
