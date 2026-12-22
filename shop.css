@@ -42,13 +42,22 @@ dl { margin: 0; }
 .packshot { position: relative; aspect-ratio: 1.16; background: var(--blush); border-radius: 24px; }
 .front-view, .back-view { width: 51%; flex-shrink: 0; }
 .packshot .bottle, .enlarged .bottle { position: relative; left: auto; bottom: auto; width: 100%; transform: none; filter: drop-shadow(5px 9px 7px #52122e38); }
+.packshot .three-pack { width: 91%; }
+.packshot.is-pack .zoom { top: 8px; right: 8px; }
 .packshot .softgels { width: 24%; left: 37%; bottom: 2%; }
 .zoom:hover { color: var(--berry); }
 .lightbox { width: 100%; height: 100%; inset: 0; max-width: none; background: var(--blush); overflow-y: auto; }
 .lightbox .close { position: fixed; }
 .enlarged { margin: auto; width: min(100%, 126dvh); min-height: 100%; }
+.enlarged > .three-pack { display: block; width: 92%; margin: 4% auto; }
+@media (min-width: 761px) {
+  .enlarged:has(.three-pack) { flex-wrap: wrap; padding-block: 3vh; }
+  .enlarged:has(.three-pack) > div { width: 50%; }
+}
 @media (max-width: 760px) {
   .packshot { aspect-ratio: 1.32; border-radius: 20px; }
+  .packshot.is-pack .zoom { top: 2px; right: 2px; }
+  .packshot .three-pack { width: 89%; transform: translateY(5%); }
   .packshot .front-view, .packshot .back-view { width: 43%; }
   .enlarged { flex-direction: column; width: min(100%,480px); padding: 40px 0; }
   .enlarged > div { width: 96%; }
@@ -91,6 +100,8 @@ dl { margin: 0; }
   .shop-main { padding-top: 10px; }
   .product-page { gap: 12px; }
   .packshot { aspect-ratio: 1.5; }
+  .packshot .three-pack { width: 83%; transform: translateY(10%); }
+  .packshot.is-pack .zoom { background: radial-gradient(closest-side, var(--paper) 75%, transparent 78%); top: 0; right: 0; }
   .packshot .front-view, .packshot .back-view { width: 39%; }
   .info .plans { margin-top: 12px; }
   .plans legend { margin-bottom: 10px; }

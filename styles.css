@@ -96,6 +96,9 @@ h1 span:first-child { display: block; font-size: 1.65em; line-height: .9; }
 .cta:hover { background: #631744; color: white; }
 .bottle { position: absolute; width: 47%; left: 1%; bottom: 7%; transform: rotate(-10deg); filter: drop-shadow(7px 14px 9px #38102d40); }
 .bottle img { width: 100%; height: auto; }
+.three-pack { display: none; height: auto; filter: drop-shadow(4px 9px 7px #38102d38); }
+.is-pack > .three-pack { display: block; }
+.is-pack > :is(.bottle, .front-view, .back-view, .softgels) { display: none; }
 .label {
   position: absolute;
   inset: 33.8% 9.7% 11.5% 9.7%;
@@ -142,6 +145,8 @@ dialog::backdrop { background: #260d20a6; }
 .product { margin: 34px 0; }
 .product { display: grid; grid-template-columns: 27% 1fr; gap: 5%; align-items: center; }
 .thumbnail { background: var(--blush); aspect-ratio: .78; position: relative; border-radius: 12px; }
+.thumbnail.is-pack { display: grid; place-items: center; aspect-ratio: 1; }
+.thumbnail .three-pack { width: 94%; filter: drop-shadow(1px 3px 2px #38102d33); }
 .thumbnail .bottle { width: 73%; left: 14%; bottom: 8%; filter: drop-shadow(1px 3px 2px #38102d33); }
 .product h3, .subtotal { font-size: 22px; }
 #bottle-price { white-space: pre-line; }
@@ -240,6 +245,8 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .fighter img { width: 100%; height: auto; }
 .fighter > svg { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: hard-light; pointer-events: none; }
 .lookdown { position: absolute; overflow: hidden; width: 89%; top: 7%; right: -2%; border-radius: 16px; border: 3px solid var(--ink); box-shadow: 5px 6px 0 var(--ink); transform: rotate(2deg); }
+.art.is-pack .lookdown { width: 76%; top: 2%; }
+.art .three-pack { position: absolute; width: 47%; left: -4%; bottom: 0; transform: rotate(-4deg); }
 .art .bottle { width: 30%; left: -4%; bottom: -1%; }
 .softgels { position: absolute; height: auto; pointer-events: none; }
 .art .softgels { width: 17%; left: 21%; bottom: -3%; }
@@ -396,6 +403,8 @@ footer .wrap { padding-block: 18px; }
   .pitch p { font-size: 16px; margin-top: 10px; }
   .art { width: min(100%, 450px); margin: 24px auto 26px; aspect-ratio: 1.54; }
   .lookdown { top: 2%; width: 80%; right: 0; }
+  .art.is-pack .lookdown { width: 73%; }
+  .art .three-pack { width: 49%; left: -3%; }
   .art .bottle { left: -4%; bottom: 0; width: 36%; transform: rotate(-8deg); }
   .art .softgels { left: 26%; width: 20%; bottom: -1%; }
   .buy { padding: 0 0 14px; }

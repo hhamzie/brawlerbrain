@@ -74,9 +74,12 @@ let pick = 1;
 let saved = 0;
 let quantity = 0;
 
-const thumbnail = document.querySelector('.bottle').cloneNode(true);
-thumbnail.querySelector('img').removeAttribute('fetchpriority');
-bag.querySelector('.thumbnail').append(thumbnail);
+const productPhoto = document.querySelector('.art, .packshot');
+const packPhoto = productPhoto.querySelector('.three-pack');
+const thumbnail = bag.querySelector('.thumbnail');
+const bottlePhoto = productPhoto.querySelector('.bottle').cloneNode(true);
+bottlePhoto.querySelector('img').removeAttribute('fetchpriority');
+thumbnail.append(bottlePhoto, packPhoto.cloneNode());
 for (const item of document.querySelectorAll('summary')) {
   item.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg>');
 }
@@ -92,8 +95,11 @@ function selectCount(count) {
   pick = Math.min(remaining, Math.max(1, count));
   const bottles = pick * size;
   const bundle = size === packSize;
+  productPhoto.classList.toggle('is-pack', bundle);
   if (productLink) productLink.href = 'shop.html?pack=' + size;
   if (picker) {
+    productPhoto.querySelector('.zoom').setAttribute('aria-label',
+      bundle ? 'Enlarge the 3-pack and bottle labels' : 'Enlarge both bottle labels');
     const unit = bundle ? '3-pack' : 'bottle';
     picker.textContent = pick;
     picker.setAttribute('aria-label', unit + 's');
@@ -134,6 +140,7 @@ function render(count) {
   bag.querySelector('#bag-notice').hidden = true;
   quantity = count;
   const { packs, singles, total, savings } = priceFor(count);
+  thumbnail.classList.toggle('is-pack', packs > 0);
   const badge = trigger.querySelector('#count');
   badge.textContent = count;
   badge.classList.toggle('is-empty', count === 0);
@@ -174,8 +181,8 @@ function restorePage() {
     savedId = saved ? localStorage.getItem(key + ':id') : '';
   } catch { /* Session storage can still be available. */ }
   try { draft = storedCount(sessionStorage); } catch { /* The bag still works on this page. */ }
-  const pack = new URLSearchParams(location.search).get('pack');
-  size = picker && pack === String(packSize) ? packSize : 1;
+  const pack = history.state?.pack ?? new URLSearchParams(location.search).get('pack');
+  size = pack === String(packSize) ? packSize : 1;
   for (const option of choices) option.checked = Number(option.value) === size;
   pick = 1;
   render(draft || saved);
@@ -306,6 +313,8 @@ async function openBagLink(id) {
 
 for (const option of choices) {
   option.addEventListener('change', () => {
+    // Back navigation must restore the same photo, price and quantity as the radio.
+    history.replaceState({ ...history.state, pack: option.value }, '');
     size = Number(option.value);
     selectCount(1);
   });
@@ -358,10 +367,12 @@ if (picker) {
   document.querySelector('#pick-less').addEventListener('click', () => selectCount(pick - 1));
   document.querySelector('#pick-more').addEventListener('click', () => selectCount(pick + 1));
 
-  const stage = document.querySelector('.packshot');
   const lightbox = document.querySelector('.lightbox');
-  stage.querySelector('.zoom').addEventListener('click', () => {
-    const views = [...stage.querySelectorAll('.front-view, .back-view')];
+  productPhoto.querySelector('.zoom').addEventListener('click', () => {
+    const views = [...productPhoto.querySelectorAll('.front-view, .back-view')];
+    const bundle = size === packSize;
+    if (bundle) views.unshift(packPhoto);
+    lightbox.setAttribute('aria-label', bundle ? 'Enlarged 3-pack and bottle labels' : 'Enlarged bottle labels');
     lightbox.querySelector('.enlarged').replaceChildren(...views.map(view => view.cloneNode(true)));
     lightbox.showModal();
     lightbox.scrollTop = 0;

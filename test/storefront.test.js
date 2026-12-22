@@ -186,6 +186,17 @@ test('each ingredient links to research and matches both shop amount lists', () 
   assert.match(shop, /<dl class="facts">[\s\S]*?<a href="\.\/#formula">/);
 });
 
+test('the homepage and shop ship a dedicated three-bottle photo alongside the single bottle', () => {
+  const photo = readFileSync(join(dist, 'assets/three-pack.webp'));
+  assert.equal(photo.toString('ascii', 8, 12), 'WEBP');
+  assert.notDeepEqual(photo, readFileSync(join(dist, 'assets/bottle.webp')));
+  for (const page of ['index.html', 'shop.html']) {
+    const html = readFileSync(join(dist, page), 'utf8');
+    assert.match(html, /<img class="three-pack" src="assets\/three-pack\.webp"[^>]+alt="Three Brawler Brain bottles/);
+    assert.match(html, /<img src="assets\/bottle\.webp"/);
+  }
+});
+
 test('completed three-packs save $30 each and loose bottles stay $50', async () => {
   const { priceFor } = await import('../dist/pricing.js');
   for (const [count, packs, singles, total] of [

@@ -15,7 +15,7 @@ for path in (
     "index.html", "shop.html", "store.js", "pricing.js", "shop.css", "styles.css", "script.js",
     "film.js", "impact.js",
     "assets/highlights/fights.jpg", "assets/highlights/fights.mp4", "assets/highlights/impact-poses.webp",
-    "assets/bottle.webp", "assets/red-softgels.webp", "assets/brain-icon.svg", "assets/brain-icon.png",
+    "assets/bottle.webp", "assets/three-pack.webp", "assets/red-softgels.webp", "assets/brain-icon.svg", "assets/brain-icon.png",
     "assets/icons.svg", "assets/brawler-brain-share.jpg",
     *(f"assets/ingredients/{name}.webp" for name in ("salmon-judo", "fish", "turmeric-muay-thai", "algae-longsword", "sunflower-combat-sambo")),
     *(f"assets/fighters/{name}.webp" for name in (
