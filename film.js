@@ -5,7 +5,8 @@ const progress = reel.querySelector('.chapter-progress > span');
 const sportName = reel.querySelector('#sport-name');
 const announcement = reel.querySelector('[role="status"]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const paintImpact = window.createImpactLayer?.(reel.querySelector('canvas'), film, reel.querySelector('.impact-poses'));
+const poses = reel.querySelector('.impact-poses');
+const paintImpact = window.createImpactLayer?.(reel.querySelector('canvas'), film, poses);
 const exchanges = reel.querySelectorAll('[data-exchange]');
 const chapters = [
   [0, 'Muay Thai'], [61, 'Boxing'], [113, 'HEMA'], [169, 'Combat sambo'], [230, 'Judo'], [286, 'MMA']
@@ -15,11 +16,19 @@ let nameTransition;
 let inView = false;
 let mostlyVisible = false;
 let manuallyStarted = false;
-let enabled = !reduced.matches;
+let enabled = !reduced.matches && !window.navigator?.connection?.saveData;
+
+// Warm just the next exchange while the current one plays.
+function prepareNext() {
+  const next = exchanges[(chapter + 1) % exchanges.length];
+  const image = next?.querySelector?.('img');
+  if (image) image.loading = 'eager';
+}
 
 function setChapter(index) {
   if (chapter === index) return;
   chapter = index;
+  prepareNext();
   sportName.textContent = chapters[index][1];
   for (const scene of exchanges) scene.hidden = Number(scene.dataset.exchange) !== index;
   if (!reduced.matches) {
@@ -36,12 +45,81 @@ function shouldPlay() {
   return enabled && (mostlyVisible || manuallyStarted);
 }
 
+// Play the first fragment while the same download fills the local cache.
+async function streamReel(body, type) {
+  const media = new MediaSource();
+  const ready = new Promise(resolve => media.addEventListener('sourceopen', resolve, { once: true }));
+  film.src = URL.createObjectURL(media);
+  await ready;
+  const buffer = media.addSourceBuffer(type);
+  syncFilm();
+  await body.pipeTo(new WritableStream({
+    write(chunk) {
+      return new Promise((resolve, reject) => {
+        buffer.onupdateend = resolve;
+        buffer.onerror = buffer.onabort = reject;
+        buffer.appendBuffer(chunk);
+      });
+    },
+  }));
+  media.endOfStream();
+}
+
+// Keep only the latest complete reel. Cached playback, looping and seeking all
+// use local bytes. If browser storage is blocked, playback still works in memory.
+async function loadReel(src) {
+  let cache;
+  try {
+    cache = await caches.open('brawler-reel-v1');
+    const saved = await cache.match(src);
+    if (saved) {
+      film.src = URL.createObjectURL(await saved.blob());
+      return;
+    }
+  } catch { /* Storage is optional. */ }
+
+  const response = await fetch(src, { cache: cache ? 'no-store' : 'force-cache' });
+  if (response.status !== 200 || !response.headers.get('Content-Type')?.startsWith('video/mp4')) {
+    throw new Error('Incomplete reel');
+  }
+  const type = 'video/mp4; codecs="avc1.64001f"';
+  const stream = film.dataset.stream !== undefined && window.MediaSource?.isTypeSupported(type)
+    && response.body?.pipeTo && window.WritableStream;
+  const [blob, playing] = await Promise.all([
+    stream ? response.clone().blob() : response.blob(),
+    stream && streamReel(response.body, type).then(() => true, () => false),
+  ]);
+  if (!blob.size) throw new Error('Empty reel');
+  if (!playing) film.src = URL.createObjectURL(blob);
+  if (cache) {
+    cache.put(src, new Response(blob)).then(async () => {
+      const current = new URL(src, document.baseURI).href;
+      for (const key of await cache.keys()) {
+        if (key.url !== current) await cache.delete(key);
+      }
+    }).catch(() => {});
+  }
+}
+
+let loading = false;
 function syncFilm() {
   if (!shouldPlay() || document.hidden || document.querySelector('dialog[open]')) {
     film.pause();
     return;
   }
   if (!film.paused) return;
+  if (!reduced.matches && !poses.src && poses.dataset?.src) poses.src = poses.dataset.src;
+  prepareNext();
+  if (!film.src && film.dataset?.src) {
+    if (loading) return;
+    loading = true;
+    const src = film.dataset.src;
+    loadReel(src).catch(() => { film.src = src; }).then(() => {
+      loading = false;
+      syncFilm(); // Respect a pause, scroll or dialog during the download.
+    });
+    return;
+  }
   film.play().catch(error => {
     if (error.name === 'AbortError') return;
     enabled = false;
@@ -53,7 +131,7 @@ function showFrame(frame) {
   setChapter(chapters.findLastIndex(([start]) => frame >= start));
   // Fill on the last displayed frame, then reset on the first frame of the next sport.
   const start = chapters[chapter][0];
-  const end = chapters[chapter + 1]?.[0] ?? Math.round(film.duration * 30);
+  const end = chapters[chapter + 1]?.[0] ?? 355;
   const fraction = Math.min(1, (frame - start) / (end - 1 - start));
   progress.style.transform = `scaleX(${fraction})`;
   if (!reduced.matches) paintImpact?.(frame);

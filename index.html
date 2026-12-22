@@ -26,6 +26,7 @@
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-semi-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="modulepreload" href="pricing.js">
   <script defer src="store.js"></script>
   <script type="module" src="script.js"></script>
   <script defer src="impact.js"></script>
@@ -73,12 +74,12 @@
         </div>
         <figure class="art">
           <span class="fighter lookdown">
-            <img src="assets/fighters/huddle-six.webp" width="1536" height="851" alt="A masked HEMA fencer, Muay Thai fighter, boxer, MMA fighter, judoka and combat sambo fighter look down at the viewer." fetchpriority="high">
+            <img src="assets/fighters/huddle-six.webp" srcset="assets/huddle-small.webp 720w, assets/fighters/huddle-six.webp 1152w" sizes="(max-width: 760px) 80vw, 47vw" width="1152" height="638" alt="A masked HEMA fencer, Muay Thai fighter, boxer, MMA fighter, judoka and combat sambo fighter look down at the viewer." fetchpriority="high">
           </span>
           <div class="bottle">
-            <img src="assets/bottle.webp" alt="" width="1024" height="1536" fetchpriority="high">
+            <img src="assets/bottle-small.webp" alt="" width="504" height="756" fetchpriority="high">
           </div>
-          <img class="three-pack" src="assets/three-pack.webp" width="1609" height="977" loading="lazy" alt="Three Brawler Brain bottles side by side in a plain pink tray.">
+          <img class="three-pack" data-src="assets/three-pack.webp" width="1609" height="977" loading="lazy" alt="Three Brawler Brain bottles side by side in a plain pink tray.">
           <img class="softgels" src="assets/red-softgels.webp" width="512" height="210" alt="Two dark red softgels, shown for illustration.">
         </figure>
         <div class="buy">
@@ -97,9 +98,9 @@
       <figure class="scene">
         <h2 id="sport-name">Muay Thai</h2>
         <div class="guard">
-          <video width="960" height="720" muted playsinline loop preload="none" tabindex="0" aria-describedby="sport-name fight-description" aria-keyshortcuts="Space Enter" poster="assets/highlights/fights.jpg" src="assets/highlights/fights.mp4" aria-label="Silent fight highlights across six combat sports"></video>
+          <video width="960" height="720" muted playsinline loop preload="none" tabindex="0" aria-describedby="sport-name fight-description" aria-keyshortcuts="Space Enter" poster="assets/highlights/fights.jpg" data-src="assets/highlights/fights.mp4" aria-label="Silent fight highlights across six combat sports"></video>
           <canvas width="960" height="720" aria-hidden="true"></canvas>
-          <img hidden class="impact-poses" src="assets/highlights/impact-poses.webp" alt="">
+          <img hidden class="impact-poses" data-src="assets/highlights/impact-poses.webp" alt="">
         </div>
         <figcaption>
           <span class="visually-hidden" id="fight-description">A Muay Thai high kick, a boxing knockdown, a HEMA longsword strike, a combat sambo counter, a judo throw and an MMA head kick. Tap the video or press Space or Enter to pause or resume.</span>
@@ -113,22 +114,22 @@
           <p>We’re two new graduate students. Between us, we train in combat sambo, BJJ and HEMA. We need our brains outside the gym, too.</p>
         </div>
         <span class="fighter exchange" data-exchange="0">
-          <img src="assets/fighters/knee-intercept.webp" width="1080" height="720" loading="lazy" alt="The Muay Thai fighter meets a low MMA takedown attempt with a flying knee to the cheek.">
+          <img data-near="assets/fighters/knee-intercept.webp" width="1080" height="720" loading="lazy" alt="The Muay Thai fighter meets a low MMA takedown attempt with a flying knee to the cheek.">
         </span>
         <span class="fighter exchange" data-exchange="1" hidden>
-          <img src="assets/fighters/boxing-uppercut.webp" width="1080" height="720" alt="The boxer lands a left uppercut under the combat sambo fighter’s chin.">
+          <img loading="lazy" src="assets/fighters/boxing-uppercut.webp" width="1080" height="720" alt="The boxer lands a left uppercut under the combat sambo fighter’s chin.">
         </span>
         <span class="fighter exchange" data-exchange="2" hidden>
-          <img src="assets/fighters/sword-duck.webp" width="1080" height="720" alt="The judoka ducks just under the HEMA fencer’s sweeping longsword.">
+          <img loading="lazy" src="assets/fighters/sword-duck.webp" width="1080" height="720" alt="The judoka ducks just under the HEMA fencer’s sweeping longsword.">
         </span>
         <span class="fighter exchange" data-exchange="3" hidden>
-          <img src="assets/fighters/sambo-lift.webp" width="1080" height="720" alt="The combat sambo fighter catches the fencer’s lead leg and drives forward to lift her off balance.">
+          <img loading="lazy" src="assets/fighters/sambo-lift.webp" width="1080" height="720" alt="The combat sambo fighter catches the fencer’s lead leg and drives forward to lift her off balance.">
         </span>
         <span class="fighter exchange" data-exchange="4" hidden>
-          <img src="assets/fighters/judo-throw.webp" width="1080" height="720" alt="The judoka pulls the MMA fighter across her shoulders and turns into a throw.">
+          <img loading="lazy" src="assets/fighters/judo-throw.webp" width="1080" height="720" alt="The judoka pulls the MMA fighter across her shoulders and turns into a throw.">
         </span>
         <span class="fighter exchange" data-exchange="5" hidden>
-          <img src="assets/fighters/roundhouse-block.webp" width="1080" height="720" alt="The MMA fighter pivots through a roundhouse kick as the boxer braces behind his forearm.">
+          <img loading="lazy" src="assets/fighters/roundhouse-block.webp" width="1080" height="720" alt="The MMA fighter pivots through a roundhouse kick as the boxer braces behind his forearm.">
         </span>
       </div>
     </section>
@@ -143,7 +144,7 @@
       <ol class="ingredients">
         <li>
           <span class="fighter food">
-            <img width="626" height="626" loading="lazy" src="assets/ingredients/salmon-judo.webp" alt="Salmon sushi in a judo gi, ready to grapple.">
+            <img width="626" height="626" loading="lazy" decoding="async" data-near="assets/ingredients/salmon-judo.webp" alt="Salmon sushi in a judo gi, ready to grapple.">
             <svg viewBox="0 0 626 626" aria-hidden="true"><use href="assets/brawler-brain.svg#cotton" transform="translate(182 504) rotate(16) skewX(-7) scale(.42 .38)"/></svg>
           </span>
           <div>
@@ -157,7 +158,7 @@
         </li>
         <li>
           <span class="fighter food">
-            <img width="768" height="768" loading="lazy" src="assets/ingredients/fish.webp" alt="A blue fish boxing in pink gloves.">
+            <img width="768" height="768" loading="lazy" decoding="async" data-near="assets/ingredients/fish.webp" alt="A blue fish boxing in pink gloves.">
             <svg viewBox="0 0 768 768" aria-hidden="true"><use href="assets/brawler-brain.svg#leather" transform="translate(426 447) rotate(15) scale(.68 .64)"/></svg>
           </span>
           <div>
@@ -171,7 +172,7 @@
         </li>
         <li>
           <span class="fighter food">
-            <img width="626" height="626" loading="lazy" src="assets/ingredients/turmeric-muay-thai.webp" alt="Turmeric root throwing a Muay Thai knee.">
+            <img width="626" height="626" loading="lazy" decoding="async" data-near="assets/ingredients/turmeric-muay-thai.webp" alt="Turmeric root throwing a Muay Thai knee.">
             <svg viewBox="0 0 626 626" aria-hidden="true"><use href="assets/brawler-brain.svg#cotton" transform="translate(380 405) rotate(12) skewX(-6) scale(.25 .17)"/></svg>
           </span>
           <div>
@@ -185,7 +186,7 @@
         </li>
         <li>
           <span class="fighter food">
-            <img width="626" height="626" loading="lazy" class="face-left" src="assets/ingredients/algae-longsword.webp" alt="A red microalga in a mesh HEMA mask and padded fencing jacket guards with a two-handed longsword.">
+            <img width="626" height="626" loading="lazy" decoding="async" class="face-left" data-near="assets/ingredients/algae-longsword.webp" alt="A red microalga in a mesh HEMA mask and padded fencing jacket guards with a two-handed longsword.">
             <svg viewBox="0 0 626 626" aria-hidden="true"><use href="assets/brawler-brain.svg#knit" transform="translate(432 337) rotate(38) skewX(-8) scale(.39 .31)"/></svg>
           </span>
           <div>
@@ -199,7 +200,7 @@
         </li>
         <li>
           <span class="fighter food">
-            <img width="626" height="626" loading="lazy" src="assets/ingredients/sunflower-combat-sambo.webp" alt="A sunflower throws a straight punch in red combat sambo headgear, gloves, jacket and shin guards.">
+            <img width="626" height="626" loading="lazy" decoding="async" data-near="assets/ingredients/sunflower-combat-sambo.webp" alt="A sunflower throws a straight punch in red combat sambo headgear, gloves, jacket and shin guards.">
             <svg viewBox="0 0 626 626" aria-hidden="true"><use href="assets/brawler-brain.svg#leather" transform="translate(212 243) rotate(42) skewX(-4) scale(.31 .3)"/></svg>
           </span>
           <div>

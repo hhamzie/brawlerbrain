@@ -1,5 +1,21 @@
 import { bottlePrice, packPrice, packSize, priceFor } from './pricing.js';
 
+// Native lazy loading can fetch the whole ingredient list at the top of the page.
+const nearby = document.querySelectorAll('img[data-near]');
+if (nearby.length) {
+  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.src = entry.target.dataset.near;
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: '200px 0px' });
+  for (const image of nearby) {
+    if (observer) observer.observe(image);
+    else image.src = image.dataset.near;
+  }
+}
+
 // On phones, keep Shop and the bag within reach while the other links fold away.
 const phone = matchMedia('(max-width: 760px)');
 const menu = document.querySelector('.menu-toggle');
@@ -79,7 +95,14 @@ const packPhoto = productPhoto.querySelector('.three-pack');
 const thumbnail = bag.querySelector('.thumbnail');
 const bottlePhoto = productPhoto.querySelector('.bottle').cloneNode(true);
 bottlePhoto.querySelector('img').removeAttribute('fetchpriority');
-thumbnail.append(bottlePhoto, packPhoto.cloneNode());
+const packThumbnail = packPhoto.cloneNode();
+thumbnail.append(bottlePhoto, packThumbnail);
+
+// A hidden clone can still fetch a lazy image. Assign the URL only when needed.
+function showPack(container, image, selected) {
+  if (selected && !image.src) image.src = image.dataset.src;
+  container.classList.toggle('is-pack', selected);
+}
 for (const item of document.querySelectorAll('summary')) {
   item.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg>');
 }
@@ -95,7 +118,7 @@ function selectCount(count) {
   pick = Math.min(remaining, Math.max(1, count));
   const bottles = pick * size;
   const bundle = size === packSize;
-  productPhoto.classList.toggle('is-pack', bundle);
+  showPack(productPhoto, packPhoto, bundle);
   if (productLink) productLink.href = 'shop.html?pack=' + size;
   if (picker) {
     productPhoto.querySelector('.zoom').setAttribute('aria-label',
@@ -140,7 +163,7 @@ function render(count) {
   bag.querySelector('#bag-notice').hidden = true;
   quantity = count;
   const { packs, singles, total, savings } = priceFor(count);
-  thumbnail.classList.toggle('is-pack', packs > 0);
+  showPack(thumbnail, packThumbnail, packs > 0);
   const badge = trigger.querySelector('#count');
   badge.textContent = count;
   badge.classList.toggle('is-empty', count === 0);

@@ -26,6 +26,7 @@
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-semi-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="modulepreload" href="pricing.js">
   <link rel="stylesheet" href="shop.css">
   <script defer src="store.js"></script>
   <script type="module" src="script.js"></script>
@@ -87,7 +88,7 @@
               </div>
             </div>
           </div>
-          <img class="three-pack" src="assets/three-pack.webp" width="1609" height="977" loading="lazy" alt="Three Brawler Brain bottles side by side in a plain pink tray.">
+          <img class="three-pack" data-src="assets/three-pack.webp" width="1609" height="977" loading="lazy" alt="Three Brawler Brain bottles side by side in a plain pink tray.">
           <img class="softgels" src="assets/red-softgels.webp" width="512" height="210" alt="Two dark red softgels, shown for illustration.">
           <button class="zoom" aria-label="Enlarge both bottle labels" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#zoom"/></svg></button>
         </div>
@@ -127,7 +128,7 @@
   <footer>
     <div class="wrap">
       <span class="fighter standoff">
-        <img src="assets/fighters/standoff.webp" width="1536" height="1024" loading="lazy" alt="The MMA fighter crouches low opposite the judoka, who watches him through her fingers.">
+        <img data-near="assets/fighters/standoff.webp" width="1536" height="1024" loading="lazy" alt="The MMA fighter crouches low opposite the judoka, who watches him through her fingers.">
       </span>
       <div class="footer-contact">
         <a class="brand" href="./" aria-label="Brawler Brain home">

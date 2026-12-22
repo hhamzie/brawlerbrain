@@ -9,7 +9,7 @@ const source = readFileSync(new URL('../film.js', import.meta.url), 'utf8');
 const cuts = [[0, 'Muay Thai'], [61, 'Boxing'], [113, 'HEMA'], [169, 'Combat sambo'], [230, 'Judo'], [286, 'MMA']];
 const frameCount = 355;
 
-function mount(reducedMotion, frameCallbacks = false) {
+function mount(reducedMotion, frameCallbacks = false, browser = {}) {
   const target = () => new EventTarget();
   const film = Object.assign(target(), {
     paused: true, currentTime: 0, duration: frameCount / 30, playbackRate: 1, defaultPlaybackRate: 1,
@@ -52,6 +52,7 @@ function mount(reducedMotion, frameCallbacks = false) {
   const media = Object.assign(target(), { matches: reducedMotion });
   let observe;
   const context = {
+    ...browser,
     Path2D: class {},
     requestAnimationFrame(fn) { onFrame = fn; return 1; },
     cancelAnimationFrame() { onFrame = undefined; },
@@ -240,4 +241,71 @@ test('a delayed pose sheet leaves the fight and strike animation playing', () =>
   assert.equal(ink.panels.length, 0);
   assert.equal(ink.visible, true);
   assert.equal(film.paused, false);
+});
+
+// Response.clone() can finish on a later event loop turn depending on Node.
+async function waitForSource(film) {
+  const deadline = Date.now() + 2000;
+  while (!film.src && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 5));
+  }
+  assert.match(film.src, /^blob:/);
+}
+
+test('one download survives pause, scroll and revisits until the edit changes', async () => {
+  const saves = new Map();
+  const cache = {
+    match: async path => saves.get(path)?.clone(),
+    put: async (path, response) => saves.set(path, response),
+    keys: async () => [...saves.keys()].map(path => new Request(path)),
+    delete: async key => saves.delete(key.url),
+  };
+  let downloads = 0;
+  const browser = {
+    URL, Response, caches: { open: async () => cache },
+    fetch: async () => {
+      downloads++;
+      return new Response('reel', { headers: { 'Content-Type': 'video/mp4' } });
+    },
+  };
+  for (const version of [1, 1, 2]) {
+    const { film, visible } = mount(false, true, browser);
+    const src = 'https://example.org/fights.mp4?v=' + version;
+    film.dataset = { src };
+    visible(0.49);
+    assert.equal(film.src, undefined);
+    visible(0.5);
+    visible(1);
+    film.dispatchEvent(new Event('click'));
+    await waitForSource(film);
+    assert.equal(film.paused, true, 'the download must not undo a pause');
+    assert.equal(downloads, version);
+    assert.deepEqual([...saves.keys()], [src]);
+    film.dispatchEvent(new Event('click'));
+    visible(0);
+    visible(1);
+    assert.equal(film.paused, false);
+    URL.revokeObjectURL(film.src);
+  }
+});
+
+test('Data Saver waits for input and storage denial still permits local playback', async () => {
+  let downloads = 0;
+  const { film, visible } = mount(false, true, {
+    navigator: { connection: { saveData: true } }, URL, Response,
+    caches: { open: async () => { throw Error('blocked'); } },
+    fetch: async () => {
+      downloads++;
+      return new Response('reel', { headers: { 'Content-Type': 'video/mp4' } });
+    },
+  });
+  film.dataset = { src: 'https://example.org/fights.mp4?v=1' };
+  visible(1);
+  assert.equal(downloads, 0);
+  assert.equal(film.paused, true);
+  film.dispatchEvent(new Event('click'));
+  await waitForSource(film);
+  assert.equal(downloads, 1);
+  assert.equal(film.paused, false);
+  URL.revokeObjectURL(film.src);
 });

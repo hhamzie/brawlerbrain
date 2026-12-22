@@ -2,7 +2,7 @@
   font-family: 'DM Sans';
   src: url('assets/fonts/dm-sans.woff2') format('woff2');
   font-weight: 100 1000;
-  font-display: block;
+  font-display: swap;
 }
 /* Match the width of the navigation and hero copy while DM Sans loads. */
 @font-face {
@@ -21,14 +21,14 @@
   font-family: Barlow;
   src: url('assets/fonts/barlow-semi-800.woff2') format('woff2');
   font-weight: 800;
-  font-display: block;
+  font-display: swap;
 }
 
 @font-face {
   font-family: Lilita;
   src: url('assets/fonts/lilita-one.woff2') format('woff2');
   font-weight: 400;
-  font-display: block;
+  font-display: swap;
 }
 :root {
   --ink: #38102d;
