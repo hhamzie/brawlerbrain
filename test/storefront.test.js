@@ -130,7 +130,8 @@ test('the storefront keeps direct contact links without launch alerts', () => {
 
 test('the homepage introduces the founders’ combat sports', () => {
   const home = built('index.html');
-  assert.match(home, /train in combat sambo, BJJ and HEMA/);
+  assert.match(home, /Founded by Fighters/);
+  assert.match(home, /trained in Combat Sambo, Muay Thai, BJJ, and HEMA/);
 });
 
 test('only the current fighter art ships, with six chapter poses in reel order', () => {
