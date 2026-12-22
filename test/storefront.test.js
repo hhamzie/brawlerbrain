@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
 test('the storefront contains only static pages, browser code and public media', () => {
-  const rootFiles = ['assets', 'film.js', 'impact.js', 'index.html', 'script.js', 'shop.css', 'shop.html', 'store.js', 'styles.css'];
+  const rootFiles = ['assets', 'film.js', 'impact.js', 'index.html', 'pricing.js', 'script.js', 'shop.css', 'shop.html', 'store.js', 'styles.css'];
   assert.deepEqual(readdirSync(dist).sort(), rootFiles);
   const media = [
     /^assets\/brawler-brain-share\.jpg$/,
@@ -186,21 +186,24 @@ test('each ingredient links to research and matches both shop amount lists', () 
   assert.match(shop, /<dl class="facts">[\s\S]*?<a href="\.\/#formula">/);
 });
 
-test('the bag exposes both delivery choices as a separate keyboard-accessible group', () => {
-  const store = readFileSync(join(dist, 'store.js'), 'utf8');
-  const group = store.match(/<fieldset class="cadence">([\s\S]+?)<\/fieldset>/)?.[1];
-  assert.ok(group?.includes('<legend>Delivery for all bottles</legend>'));
-  const choices = [...group.matchAll(/<label><input type="radio" name="cadence" value="(\w+)">([^<]+)<\/label>/g)];
-  assert.deepEqual(choices.map(([, value, label]) => [value, label]), [['once', 'Buy once'], ['monthly', 'Monthly']]);
-  assert.doesNotMatch(store, /<select/);
+test('completed three-packs save $30 each and loose bottles stay $50', async () => {
+  const { priceFor } = await import('../dist/pricing.js');
+  for (const [count, packs, singles, total] of [
+    [0, 0, 0, 0], [1, 0, 1, 50], [2, 0, 2, 100], [3, 1, 0, 120], [4, 1, 1, 170],
+    [5, 1, 2, 220], [6, 2, 0, 240], [200, 66, 2, 8020]
+  ]) assert.deepEqual(priceFor(count), { packs, singles, total, savings: packs * 30 });
 });
 
-test('the hero and shop offer the same two plans and a bag before launch', () => {
+test('only one-time purchases are offered on the storefront and in the bag', () => {
+  for (const file of ['index.html', 'shop.html', 'store.js', 'script.js']) {
+    const source = readFileSync(join(dist, file), 'utf8');
+    assert.doesNotMatch(source, /monthly|subscribe|subscription|cadence|\$45|\$1\.50|\/mo\b/i, file);
+  }
   for (const page of ['index.html', 'shop.html']) {
     const html = readFileSync(join(dist, page), 'utf8');
     const options = html.match(/<fieldset class="plans">([\s\S]*?)<\/fieldset>/)?.[1];
-    assert.match(options, /name="plan" value="once" checked> Buy once <b>\$50<\/b>/);
-    assert.match(options, /name="plan" value="monthly"> Monthly <b>\$45<\/b>.*Save 10%/);
+    assert.match(options, /name="pack" value="1" checked> 1 bottle <b>\$50<\/b>/);
+    assert.match(options, /name="pack" value="3"> 3-pack <b>\$120<\/b>.*Save \$30.*\$40 per bottle/);
     assert.match(html, /class="cta add" aria-haspopup="dialog".*Add to bag.*\$50/);
     assert.doesNotMatch(html, /data-checkout|checkout\.stripe/);
   }

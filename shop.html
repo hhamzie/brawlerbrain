@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf4">
   <title>Shop Brawler Brain | 60 softgels</title>
-  <meta name="description" content="Explore Brawler Brain’s 5 in 1 formula for fighters. Choose 60 softgels for $50 once or $45 a month.">
+  <meta name="description" content="Explore Brawler Brain’s 5 in 1 formula for fighters. Choose one bottle for $50 or a 3-pack for $120 ($40 per bottle).">
   <link rel="canonical" href="https://brawlerbrain.com/shop.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Brawler Brain">
   <meta property="og:title" content="Shop Brawler Brain | 60 softgels">
-  <meta property="og:description" content="Explore Brawler Brain’s 5 in 1 formula for fighters. Choose 60 softgels for $50 once or $45 a month.">
+  <meta property="og:description" content="Explore Brawler Brain’s 5 in 1 formula for fighters. Choose one bottle for $50 or a 3-pack for $120 ($40 per bottle).">
   <meta property="og:url" content="https://brawlerbrain.com/shop.html">
   <meta property="og:image" content="https://brawlerbrain.com/assets/brawler-brain-share.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="shop.css">
   <script defer src="store.js"></script>
-  <script defer src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </head>
 <body id="top" class="shop-page">
   <header>
@@ -94,20 +94,21 @@
       <div class="info">
         <div class="availability">5 in 1 for fighters</div>
         <h1 id="product-title">Brawler Brain</h1>
-        <p class="serving">60 softgels · 30 days · 2 softgels a day</p>
+        <p class="serving"><span id="supply">60 softgels · 30 days</span> · 2 softgels a day</p>
         <p class="unit-price"><strong id="unit-price">$50</strong> <span>per bottle</span></p>
         <fieldset class="plans">
-          <legend>Delivery plan</legend>
-          <label><input type="radio" name="plan" value="once" checked> Buy once <b>$50</b><small>One delivery</small></label>
-          <label><input type="radio" name="plan" value="monthly"> Monthly <b>$45</b><span class="saving">Save 10%</span><small>$1.50 a day</small></label>
+          <legend>Choose a pack size</legend>
+          <label><input type="radio" name="pack" value="1" checked> 1 bottle <b>$50</b><small>30-day supply</small></label>
+          <label><input type="radio" name="pack" value="3"> 3-pack <b>$120</b><span class="saving">Save $30</span><small>$40 per bottle</small></label>
         </fieldset>
+        <small id="pack-discount" hidden></small>
         <div class="purchase">
           <div class="stepper" role="group" aria-label="Number of bottles">
                 <button id="pick-less" aria-label="One fewer bottle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#minus"/></svg></button>
                 <output id="pick-quantity" aria-label="Bottles">1</output>
                 <button id="pick-more" aria-label="One more bottle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></button>
               </div>
-          <button class="cta add" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bag"/></svg> Add to bag <span class="add-total">$50</span></button>
+          <button class="cta add" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bag"/></svg> Add to bag <span class="add-total" aria-live="polite">$50</span></button>
         </div>
         <p class="availability-note">Checkout opens at launch.</p>
         <details>

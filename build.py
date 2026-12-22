@@ -12,7 +12,7 @@ if out.exists():
     shutil.rmtree(out)
 out.mkdir()
 for path in (
-    "index.html", "shop.html", "store.js", "shop.css", "styles.css", "script.js",
+    "index.html", "shop.html", "store.js", "pricing.js", "shop.css", "styles.css", "script.js",
     "film.js", "impact.js",
     "assets/highlights/fights.jpg", "assets/highlights/fights.mp4", "assets/highlights/impact-poses.webp",
     "assets/bottle.webp", "assets/red-softgels.webp", "assets/brain-icon.svg", "assets/brain-icon.png",

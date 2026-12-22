@@ -1,3 +1,5 @@
+import { bottlePrice, packPrice, packSize, priceFor } from './pricing.js';
+
 // On phones, keep Shop and the bag within reach while the other links fold away.
 const phone = matchMedia('(max-width: 760px)');
 const menu = document.querySelector('.menu-toggle');
@@ -59,29 +61,15 @@ for (const [index, row] of document.querySelectorAll('.ingredients li').entries(
 // Keep unsaved changes in this tab. A saved link restores a bag across devices.
 const bag = document.querySelector('dialog[aria-labelledby="bag-title"]');
 const key = 'brawler-brain:bag:v1';
-const prices = { once: 50, monthly: 45 };
+const plan = 'once';
 const limit = 200;
-const cadence = bag.querySelectorAll('input[name="cadence"]');
-const plans = document.querySelectorAll('input[name="plan"]');
-const confirmPlan = document.querySelector('.plan-change');
-let previewPlan = 'once';
-let savedId = '';
-let savedPlan = 'once';
-let plan = 'once';
-
-function setPlan(value) {
-  plan = value === 'monthly' ? 'monthly' : 'once';
-  for (const option of cadence) option.checked = option.value === plan;
-  previewPlan = plan;
-  for (const option of plans) option.checked = option.value === plan;
-}
-
-function isSaved() {
-  return validId(savedId) && quantity === saved && plan === savedPlan;
-}
+const choices = document.querySelectorAll('input[name="pack"]');
+const confirmBag = document.querySelector('.plan-change');
 const add = document.querySelector('.add');
 const picker = document.querySelector('#pick-quantity');
 const productLink = document.querySelector('.buy-meta a');
+let savedId = '';
+let size = 1;
 let pick = 1;
 let saved = 0;
 let quantity = 0;
@@ -93,19 +81,48 @@ for (const item of document.querySelectorAll('summary')) {
   item.insertAdjacentHTML('beforeend', '<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg>');
 }
 
+function isSaved() {
+  return validId(savedId) && quantity === saved;
+}
+
+// The product picker counts packs. The bag counts bottles, even for mixed orders.
 function selectCount(count) {
-  pick = quantity === limit ? 0 : Math.max(1, Math.min(count, limit - quantity));
-  if (productLink) productLink.href = 'shop.html?plan=' + previewPlan;
+  if (!add) return;
+  const remaining = Math.floor((limit - quantity) / size);
+  pick = Math.min(remaining, Math.max(1, count));
+  const bottles = pick * size;
+  const bundle = size === packSize;
+  if (productLink) productLink.href = 'shop.html?pack=' + size;
   if (picker) {
+    const unit = bundle ? '3-pack' : 'bottle';
     picker.textContent = pick;
-    document.querySelector('#pick-less').disabled = pick <= 1;
-    document.querySelector('#pick-more').disabled = pick + quantity >= limit;
-    document.querySelector('#unit-price').textContent = '$' + prices[previewPlan];
+    picker.setAttribute('aria-label', unit + 's');
+    picker.parentElement.setAttribute('aria-label', 'Number of ' + unit + 's');
+    const less = document.querySelector('#pick-less');
+    const more = document.querySelector('#pick-more');
+    less.setAttribute('aria-label', 'One fewer ' + unit);
+    more.setAttribute('aria-label', 'One more ' + unit);
+    less.disabled = pick <= 1;
+    more.disabled = pick >= remaining;
   }
-  add.disabled = quantity === limit;
+  const supply = bottles || size;
+  document.querySelector('#supply').textContent = supply * 60 + ' softgels · ' + supply * 30 + ' days';
+  const before = priceFor(quantity);
+  const after = priceFor(quantity + bottles);
+  const discount = document.querySelector('#pack-discount');
+  discount.hidden = bundle || after.savings === before.savings;
+  discount.textContent = discount.hidden ? '' : '3-pack savings applied · $' + (after.savings - before.savings) + ' off';
+  const unitPrice = document.querySelector('#unit-price');
+  if (unitPrice) {
+    const mixed = !discount.hidden && bottles % packSize !== 0;
+    const perBottle = supply % packSize === 0 ? packPrice / packSize : bottlePrice;
+    unitPrice.textContent = '$' + (mixed ? after.total : perBottle);
+    unitPrice.nextElementSibling.textContent = mixed ? 'for ' + (quantity + bottles) + ' bottles in total' : 'per bottle';
+  }
+  add.disabled = !pick;
   add.querySelector('.add-total').textContent = pick
-    ? '$' + prices[previewPlan] * pick + (previewPlan === 'monthly' ? '/mo' : '')
-    : 'Bag full';
+    ? '$' + (after.total - before.total)
+    : quantity === limit ? 'Bag full' : '3-pack won’t fit';
 }
 
 function render(count) {
@@ -116,8 +133,7 @@ function render(count) {
   linkField.hidden = true;
   bag.querySelector('#bag-notice').hidden = true;
   quantity = count;
-  const price = prices[plan];
-  const monthly = plan === 'monthly';
+  const { packs, singles, total, savings } = priceFor(count);
   const badge = trigger.querySelector('#count');
   badge.textContent = count;
   badge.classList.toggle('is-empty', count === 0);
@@ -127,28 +143,42 @@ function render(count) {
   bag.querySelector('#quantity').textContent = count;
   bag.querySelector('#less').disabled = count <= 1;
   bag.querySelector('#more').disabled = count >= limit;
-  bag.querySelector('#bottle-price').textContent = '$' + price + ' per bottle';
-  bag.querySelector('#total').textContent = '$' + count * price + (monthly ? ' / month' : '');
-  const savings = bag.querySelector('#savings');
-  savings.hidden = !monthly;
-  savings.textContent = monthly ? 'You save $' + count * (prices.once - price) + ' per month' : '';
-  bag.querySelector('#review-plan').textContent = count + (count === 1 ? ' bottle' : ' bottles') +
-    (monthly ? ' every month' : ' · One-time purchase');
+  const lines = [];
+  if (packs) lines.push((packs === 1 ? '3-pack' : packs + ' × 3-pack') + ' · $' + packPrice / packSize + ' per bottle');
+  if (singles) lines.push(singles === 1 ? '1 bottle · $' + bottlePrice : singles + ' bottles · $' + bottlePrice + ' each');
+  bag.querySelector('#bottle-price').textContent = lines.join('\n');
+  bag.querySelector('#total').textContent = '$' + total;
+  const savedAmount = bag.querySelector('#savings');
+  savedAmount.hidden = !savings;
+  savedAmount.textContent = savings ? 'You save $' + savings : '';
+  bag.querySelector('#review-plan').textContent = count + (count === 1 ? ' bottle' : ' bottles') + ' · One-time purchase';
   saveButton.textContent = isSaved() ? 'Copy bag link' : 'Save bag';
   bagStatus.textContent = count && isSaved() ? 'Bag saved. No order has been placed.' : '';
   selectCount(pick);
 }
 
-function restore() {
+function storedCount(storage) {
+  const type = storage.getItem(key + ':plan');
+  if (type && type !== plan) {
+    for (const suffix of ['', ':plan', ':id']) storage.removeItem(key + suffix);
+    return 0;
+  }
+  const count = Number(storage.getItem(key));
+  return Number.isInteger(count) && count > 0 && count <= limit ? count : 0;
+}
+
+function restorePage() {
+  let draft = 0;
   try {
-    savedId = localStorage.getItem(key + ':id') || '';
-    const stored = Number(localStorage.getItem(key));
-    saved = Number.isInteger(stored) && stored > 0 && stored <= limit ? stored : 0;
-    savedPlan = localStorage.getItem(key + ':plan') === 'monthly' ? 'monthly' : 'once';
-    const draft = Number(sessionStorage.getItem(key));
-    setPlan(sessionStorage.getItem(key + ':plan') || savedPlan);
-    render(Number.isInteger(draft) && draft > 0 && draft <= limit ? draft : saved);
-  } catch { setPlan(savedPlan); render(saved); }
+    saved = storedCount(localStorage);
+    savedId = saved ? localStorage.getItem(key + ':id') : '';
+  } catch { /* Session storage can still be available. */ }
+  try { draft = storedCount(sessionStorage); } catch { /* The bag still works on this page. */ }
+  const pack = new URLSearchParams(location.search).get('pack');
+  size = picker && pack === String(packSize) ? packSize : 1;
+  for (const option of choices) option.checked = Number(option.value) === size;
+  pick = 1;
+  render(draft || saved);
 }
 
 function update(count) {
@@ -164,7 +194,7 @@ function update(count) {
   } catch { /* The bag still works on this page. */ }
 }
 
-// Keep only a browser cache of the last saved plan. The link can open it anywhere.
+// Keep only a browser cache of the last saved bottle count. The link can open it anywhere.
 const bagService = 'https://brawlerbrain-orders.onrender.com/api/bags';
 const saveButton = bag.querySelector('#save');
 const linkField = bag.querySelector('#bag-link');
@@ -174,7 +204,6 @@ let revision = 0;
 const validId = id => typeof id === 'string' && /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id);
 
 function remember(count, id = '') {
-  savedPlan = plan;
   saved = count;
   savedId = id;
   try {
@@ -191,6 +220,7 @@ async function bagRequest(path, data, signal) {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data), credentials: 'omit', referrerPolicy: 'no-referrer', signal
   });
+  if (response.status === 410 && path === '/open') return null;
   if (!response.ok) throw Error('Bag unavailable');
   return response.json();
 }
@@ -246,25 +276,27 @@ async function openBagLink(id) {
   bag.showModal();
   try {
     const savedBag = await bagRequest('/open', { id }, AbortSignal.timeout(90000));
-    const { plan: selected, quantity: count } = savedBag;
     if (before !== revision || !bag.open) return;
-    if (!['once','monthly'].includes(selected) || !Number.isInteger(count) || count < 1 || count > limit) throw Error();
+    if (!savedBag || savedBag.plan !== plan) {
+      notice.textContent = 'This offer has ended. Choose a single bottle or a 3-pack.';
+      return;
+    }
+    const count = savedBag.quantity;
+    if (!Number.isInteger(count) || count < 1 || count > limit) throw Error();
     notice.hidden = true;
     const take = () => {
-      setPlan(selected);
       remember(count, id);
       selectCount(1);
     };
-    if (quantity && (quantity !== count || plan !== selected)) {
-      confirmPlan.querySelector('#change-detail').textContent =
+    if (quantity && quantity !== count) {
+      confirmBag.querySelector('#change-detail').textContent =
         'Replace your current bag with ' + count + (count === 1 ? ' bottle' : ' bottles') +
-        ' for $' + prices[selected] * count + (selected === 'monthly' ? ' per month?' : ' once?');
-      confirmPlan.querySelector('#apply-plan').textContent = 'Open saved bag';
-      confirmPlan.returnValue = '';
-      confirmPlan.addEventListener('close', () => {
-        if (confirmPlan.returnValue === 'apply') take();
+        ' for $' + priceFor(count).total + '?';
+      confirmBag.returnValue = '';
+      confirmBag.addEventListener('close', () => {
+        if (confirmBag.returnValue === 'apply') take();
       }, { once: true });
-      confirmPlan.showModal();
+      confirmBag.showModal();
     } else take();
     history.replaceState(null, '', location.pathname + location.search);
   } catch {
@@ -272,62 +304,11 @@ async function openBagLink(id) {
   }
 }
 
-// Product-page comparisons never edit the bag. Confirm a switch for the entire
-// bag, including any new bottles, before touching the draft or saved plan.
-function changePlan(nextPlan, extra = 0) {
-  const count = quantity + extra;
-  function apply() {
-    setPlan(nextPlan);
-    update(count);
-    if (extra) {
-      selectCount(1);
-      bag.showModal();
-    }
-  }
-  if (!quantity || plan === nextPlan) {
-    apply();
-    return;
-  }
-
-  const describe = (value, n) => {
-    const bottles = n === 1 ? '1 bottle' : n + ' bottles';
-    const price = '$' + prices[value] * n;
-    return bottles + ' for ' + price + (value === 'monthly' ? ' per month' : ' once');
-  };
-  const action = extra ? 'Adding ' + extra + (extra === 1 ? ' bottle' : ' bottles') + ' will change' : 'This will change';
-  confirmPlan.querySelector('#change-detail').textContent =
-    action + ' your whole bag from ' + describe(plan, quantity) + ' to ' + describe(nextPlan, count) + '.';
-  confirmPlan.querySelector('#apply-plan').textContent = extra ? 'Switch plan and add' : 'Switch plan';
-  confirmPlan.returnValue = '';
-  confirmPlan.addEventListener('close', () => {
-    if (confirmPlan.returnValue === 'apply') apply();
-    if (!extra) bag.querySelector('.cadence :checked').focus();
-  }, { once: true });
-  confirmPlan.showModal();
-}
-
-for (const option of plans) {
+for (const option of choices) {
   option.addEventListener('change', () => {
-    previewPlan = option.value;
-    selectCount(pick);
-  });
-}
-for (const option of cadence) {
-  option.addEventListener('change', () => {
-    // Keep the current selection until the whole-bag switch is confirmed.
-    for (const choice of cadence) choice.checked = choice.value === plan;
-    changePlan(option.value);
-  });
-}
-function restorePage() {
-  restore();
-  // Following a plan from the homepage changes the comparison, never the bag.
-  const selected = new URLSearchParams(location.search).get('plan');
-  if (picker && ['monthly', 'once'].includes(selected) && !location.hash.startsWith('#bag=')) {
-    previewPlan = selected;
-    for (const option of plans) option.checked = option.value === selected;
+    size = Number(option.value);
     selectCount(1);
-  }
+  });
 }
 restorePage();
 if (location.hash.startsWith('#bag=')) openBagLink(location.hash.slice(5));
@@ -341,7 +322,6 @@ bag.addEventListener('click', event => {
 bag.querySelector('#less').addEventListener('click', () => update(quantity - 1));
 bag.querySelector('#more').addEventListener('click', () => update(quantity + 1));
 bag.querySelector('#remove').addEventListener('click', () => {
-  setPlan("once");
   remember(0);
   bag.querySelector('#empty a').focus();
 });
@@ -352,7 +332,6 @@ const review = bag.querySelector('#review');
 const editBag = bag.querySelector('#edit-bag');
 function showReview(open) {
   bag.querySelector('#bag-title').textContent = open ? 'Checkout preview' : 'Your bag';
-  bag.querySelector('.cadence').hidden = open;
   bag.querySelector('.controls').hidden = open;
   bag.querySelector('.bag-next').hidden = open;
   bag.querySelector('#review-plan').hidden = !open;
@@ -369,7 +348,12 @@ editBag.addEventListener('click', () => {
 });
 bag.addEventListener('close', () => showReview(false));
 
-add.addEventListener('click', () => changePlan(previewPlan, pick));
+add.addEventListener('click', () => {
+  if (!pick) return;
+  update(quantity + size * pick);
+  selectCount(1);
+  bag.showModal();
+});
 if (picker) {
   document.querySelector('#pick-less').addEventListener('click', () => selectCount(pick - 1));
   document.querySelector('#pick-more').addEventListener('click', () => selectCount(pick + 1));

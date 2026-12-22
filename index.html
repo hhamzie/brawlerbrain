@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf4">
   <title>Brawler Brain</title>
-  <meta name="description" content="Shop Brawler Brain. Compare $50 once with $45 monthly for a 30-day bottle, explore the five proposed ingredients and save your bag for launch.">
+  <meta name="description" content="Shop Brawler Brain. One bottle costs $50 or get a 3-pack for $120 ($40 per bottle). Explore the five proposed ingredients and save your bag for launch.">
   <link rel="canonical" href="https://brawlerbrain.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Brawler Brain">
   <meta property="og:title" content="Brawler Brain">
-  <meta property="og:description" content="Shop Brawler Brain. Compare $50 once with $45 monthly for a 30-day bottle, explore the five proposed ingredients and save your bag for launch.">
+  <meta property="og:description" content="Shop Brawler Brain. One bottle costs $50 or get a 3-pack for $120 ($40 per bottle). Explore the five proposed ingredients and save your bag for launch.">
   <meta property="og:url" content="https://brawlerbrain.com/">
   <meta property="og:image" content="https://brawlerbrain.com/assets/brawler-brain-share.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -27,7 +27,7 @@
   <link rel="preload" href="assets/fonts/barlow-semi-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script defer src="store.js"></script>
-  <script defer src="script.js"></script>
+  <script type="module" src="script.js"></script>
   <script defer src="impact.js"></script>
   <script defer src="film.js"></script>
 </head>
@@ -82,12 +82,13 @@
         </figure>
         <div class="buy">
           <fieldset class="plans">
-            <legend class="visually-hidden">Delivery plan for one bottle</legend>
-            <label><input type="radio" name="plan" value="once" checked> Buy once <b>$50</b></label>
-            <label><input type="radio" name="plan" value="monthly"> Monthly <b>$45</b><span class="saving">Save 10%</span></label>
+            <legend class="visually-hidden">Choose a pack size</legend>
+            <label><input type="radio" name="pack" value="1" checked> 1 bottle <b>$50</b><small>30-day supply</small></label>
+            <label><input type="radio" name="pack" value="3"> 3-pack <b>$120</b><span class="saving">Save $30</span><small>$40 per bottle</small></label>
           </fieldset>
-          <button class="cta add" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bag"/></svg> Add to bag <span class="add-total">$50</span></button>
-          <div class="buy-meta"><span>60 softgels · 30 days</span><a href="shop.html">View product</a></div>
+          <button class="cta add" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bag"/></svg> Add to bag <span class="add-total" aria-live="polite">$50</span></button>
+          <small id="pack-discount" hidden></small>
+          <div class="buy-meta"><span id="supply">60 softgels · 30 days</span><a href="shop.html">View product</a></div>
         </div>
       </div>
     </section>
@@ -245,7 +246,7 @@
       </span>
       <div>
         <h2 id="invite-title">Shop Brawler Brain<span class="dot">.</span></h2>
-        <p>$50 once or $45 a month.</p>
+        <p>One bottle for $50 or a 3-pack for $120 ($40 per bottle).</p>
       </div>
       <a class="cta" href="shop.html">Shop now <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#next"/></svg></a>
     </section>

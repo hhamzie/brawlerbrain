@@ -59,11 +59,11 @@ dl { margin: 0; }
 .unit-price strong { font-size: clamp(30px, 2.6vw, 38px); font-weight: 850; letter-spacing: -.045em; line-height: 1.12; }
 .info .plans { margin-top: 19px; }
 .plans legend { font-size: 15px; font-weight: 800; margin-bottom: 12px; padding: 0; }
-.plans small { grid-column: 2 / -1; font-size: 14px; font-weight: 500; }
+.plans small { font-size: 14px; }
 .availability-note { font-size: 14px; text-align: center; margin-bottom: 18px; }
 @media (max-width: 760px) {
   .serving { font-size: 15px; }
-  /* The two plan prices and the running total are already visible here. */
+  /* The two pack prices and the running total are already visible here. */
   .unit-price { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
   .info .plans { margin-top: 18px; }
   .purchase { gap: 10px; margin-top: 12px; }

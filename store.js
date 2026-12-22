@@ -37,13 +37,8 @@ document.body.insertAdjacentHTML('beforeend', `
           <div class="thumbnail" aria-hidden="true"></div>
           <div>
             <h3>Brawler Brain</h3>
-            <p>60 softgels · <span id="bottle-price"></span></p>
+            <p id="bottle-price"></p>
             <p id="review-plan" hidden></p>
-            <fieldset class="cadence">
-              <legend>Delivery for all bottles</legend>
-              <label><input type="radio" name="cadence" value="once">Buy once</label>
-              <label><input type="radio" name="cadence" value="monthly">Monthly</label>
-            </fieldset>
             <div class="controls">
               <div class="stepper" role="group" aria-label="Number of bottles">
                 <button id="less" aria-label="One fewer bottle"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#minus"/></svg></button>
@@ -73,9 +68,9 @@ document.body.insertAdjacentHTML('beforeend', `
   </dialog>
   <dialog class="plan-change" aria-labelledby="change-title" aria-describedby="change-detail">
     <form method="dialog">
-      <h2 id="change-title">Change delivery plan?</h2>
+      <h2 id="change-title">Replace your bag?</h2>
       <p id="change-detail"></p>
-      <button class="cta" id="apply-plan" value="apply"></button>
+      <button class="cta" id="apply-plan" value="apply">Open saved bag</button>
       <button class="cancel-plan" value="cancel" autofocus>Cancel</button>
     </form>
   </dialog>
