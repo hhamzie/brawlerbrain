@@ -544,16 +544,13 @@ nav .mission-link { font-size: 18px; white-space: nowrap; }
 .mission-heading h2 { font: 800 clamp(30px, 7vw, 64px)/1 var(--headline); }
 .mission-heading .close { border-radius: 50%; background: var(--paper); flex: none; }
 .mission-copy { padding: 24px var(--pad); text-wrap: pretty; }
-.mission-lead { font-size: clamp(19px, 2.5vw, 23px); font-weight: 800; line-height: 1.28; }
-.mission-columns {
-  display: grid;
-  grid-template-columns: 0.82fr 1.18fr;
-  gap: 32px;
-  font-size: 16px;
+.mission-lead { text-wrap: balance; font-size: clamp(19px, 2.5vw, 23px); font-weight: 800; line-height: 1.28; }
+.mission-story {
+  font-size: clamp(16px, 1.6vw, 18px);
   line-height: 1.5;
-  margin-block: 20px;
+  margin-block: 18px;
 }
-.mission-columns p + p { margin-top: 12px; }
+.mission-story p + p { margin-top: .85em; }
 .mission-goal {
   border-top: var(--line);
   padding-top: 18px;
@@ -564,7 +561,9 @@ nav .mission-link { font-size: 18px; white-space: nowrap; }
 .mission-names { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-top: 18px; font-size: 17px; }
 .mission-role { display: block; font-size: 15px; }
 @media (max-width: 680px) {
-  .mission-columns { grid-template-columns: 1fr; gap: 12px; }
   .mission-heading { padding: 12px var(--pad); }
   .mission-names { font-size: 15px; column-gap: 12px; }
+}
+@media (min-width: 880px) {
+  .mission-lead span { display: block; }
 }
