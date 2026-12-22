@@ -68,17 +68,20 @@ async function streamReel(body, type) {
 // Keep only the latest complete reel. Cached playback, looping and seeking all
 // use local bytes. If browser storage is blocked, playback still works in memory.
 async function loadReel(src) {
+  const versioned = src.includes('?v=');
   let cache;
   try {
-    cache = await caches.open('brawler-reel-v1');
-    const saved = await cache.match(src);
+    if (versioned) cache = await caches.open('brawler-reel-v1');
+    const saved = await cache?.match(src);
     if (saved) {
       film.src = URL.createObjectURL(await saved.blob());
       return;
     }
   } catch { /* Storage is optional. */ }
 
-  const response = await fetch(src, { cache: cache ? 'no-store' : 'force-cache' });
+  // Versioned requests can share an in-flight transfer across tabs. Raw previews
+  // lack a build hash, so keep normal HTTP revalidation for them.
+  const response = await fetch(src, { cache: versioned ? 'force-cache' : 'default' });
   if (response.status !== 200 || !response.headers.get('Content-Type')?.startsWith('video/mp4')) {
     throw new Error('Incomplete reel');
   }
@@ -160,8 +163,32 @@ if (film.requestVideoFrameCallback) {
   film.addEventListener('pause', () => cancelAnimationFrame(timer));
 }
 
+// A fast swipe can cross the 50% threshold for only a few frames. Confirm
+// visibility at the next paint before committing to a cold automatic download.
+let pendingStart = 0;
+function syncVisibility() {
+  if (pendingStart) cancelAnimationFrame(pendingStart);
+  pendingStart = 0;
+  if (!film.src && !loading && !manuallyStarted && shouldPlay() && window.scrollY) {
+    const y = window.scrollY;
+    const start = performance.now();
+    pendingStart = requestAnimationFrame(() => {
+      pendingStart = 0;
+      // Measure viewport heights per second so 60 and 120 Hz screens agree.
+      const elapsed = Math.max(1, performance.now() - start);
+      const speed = Math.abs(window.scrollY - y) * 1000 / (window.innerHeight * elapsed);
+      if (speed > 1.5) syncVisibility();
+      else syncFilm();
+    });
+    return;
+  }
+  syncFilm();
+}
+
 function togglePlayback() {
-  enabled = !shouldPlay();
+  enabled = !!pendingStart || !shouldPlay();
+  if (pendingStart) cancelAnimationFrame(pendingStart);
+  pendingStart = 0;
   manuallyStarted = enabled && inView;
   syncFilm();
 }
@@ -189,5 +216,5 @@ new IntersectionObserver(entries => {
   inView = entry.isIntersecting;
   mostlyVisible = entry.intersectionRatio >= 0.5;
   if (!inView) manuallyStarted = false;
-  syncFilm();
+  syncVisibility();
 }, { threshold: [0, 0.5] }).observe(film);

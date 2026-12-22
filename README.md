@@ -8,7 +8,7 @@ Run `python3 build.py` and serve `dist` locally. Render publishes this directory
 
 ### Bandwidth and caching
 
-The build adds a content hash to each media and font URL. Render serves `/assets/*` with `Cache-Control: public, max-age=31536000, immutable`. Keep HTML revalidating so the next visit picks up a new version. When the hero or bottle changes, refresh its small WebP too. The shop uses the full-size bottle for label zoom.
+The build adds a content hash to each media, font, script and stylesheet URL, including the pricing module imported by the shop. Render serves `/assets/*`, `/*.js` and `/*.css` with `Cache-Control: public, max-age=31536000, immutable`. Keep HTML revalidating so the next visit picks up a new version. When the hero or bottle changes, refresh its small WebP too. The shop uses the full-size bottle for label zoom.
 
 Run the playback and layout matrix against the local build. After deployment, verify the live commit, check changed files and use one browser session for the public playback check. Reuse that session instead of repeatedly streaming the public reel from clean profiles.
 

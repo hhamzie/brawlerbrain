@@ -6,7 +6,10 @@ import shutil
 
 root = Path(__file__).resolve().parent
 out = root / "dist"
-for page in ("index.html", "shop.html"):
+pages = ("index.html", "shop.html")
+# Process pricing.js before its importer, then stamp both pages.
+code = ("pricing.js", "store.js", "script.js", "impact.js", "film.js", "styles.css", "shop.css")
+for page in pages:
     text = (root / page).read_text()
     if any(fragment in text for fragment in ("assets/clips", "dist-local", "reel.js", "data-shots=")):
         raise ValueError(f"Private review footage in {page}")
@@ -14,8 +17,7 @@ if out.exists():
     shutil.rmtree(out)
 out.mkdir()
 for path in (
-    "index.html", "shop.html", "store.js", "pricing.js", "shop.css", "styles.css", "script.js",
-    "film.js", "impact.js",
+    *pages, *code,
     "assets/highlights/fights.jpg", "assets/highlights/fights.mp4", "assets/highlights/impact-poses.webp",
     "assets/bottle-small.webp", "assets/huddle-small.webp",
     "assets/bottle.webp", "assets/three-pack.webp", "assets/red-softgels.webp", "assets/brain-icon.svg", "assets/brain-icon.png",
@@ -32,16 +34,23 @@ for path in (
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / path, dest)
 
-# Render caches /assets/* for a year. Only a changed file should get a new URL.
-assets = {
-    path.relative_to(out).as_posix(): sha256(path.read_bytes()).hexdigest()[:16]
+
+# Hash the final bytes, including URLs inside CSS and module imports. A price
+# change must invalidate both pricing.js and the script that imports it.
+def versioned(path):
+    digest = sha256(path.read_bytes()).hexdigest()[:16]
+    return f"{path.relative_to(out).as_posix()}?v={digest}"
+
+
+urls = {
+    path.relative_to(out).as_posix(): versioned(path)
     for path in (out / "assets").rglob("*") if path.is_file()
 }
+references = re.compile(r"assets/[\w/-]+\.(?:webp|jpg|png|svg|woff2|mp4)\b|(?<=[\"'/])[\w-]+\.(?:js|css)(?=[\"'])")
 
 
 def version(match):
-    path = match.group()
-    return f"{path}?v={assets[path]}"
+    return urls[match.group()]
 
 
 # Only opt a fragmented H.264 export into streaming. Other preview cuts still
@@ -50,9 +59,11 @@ with (out / "assets/highlights/fights.mp4").open("rb") as video:
     header = video.read(4096)
 streamable = b"moof" in header and b"avcC\x01\x64\x00\x1f" in header
 
-for path in out.iterdir():
-    if path.suffix in {".html", ".css", ".js"}:
-        text = re.sub(r"assets/[\w/-]+\.(?:webp|jpg|png|svg|woff2|mp4)\b", version, path.read_text())
-        if path.name == "index.html" and streamable:
-            text = text.replace("<video ", "<video data-stream ", 1)
-        path.write_text(text)
+for name in (*code, *pages):
+    path = out / name
+    text = references.sub(version, path.read_text())
+    if name == "index.html" and streamable:
+        text = text.replace("<video ", "<video data-stream ", 1)
+    path.write_text(text)
+    if name in code:
+        urls[name] = versioned(path)

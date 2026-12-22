@@ -67,7 +67,7 @@ function mount(reducedMotion, frameCallbacks = false, browser = {}) {
     film.currentTime = frame / 30;
     onFrame(0, { mediaTime: film.currentTime });
   };
-  return { exchanges, poses: elements['.impact-poses'], film, document, reel, sport, progress, dialog, visible, showFrame, ink, contacts, media };
+  return { context, exchanges, poses: elements['.impact-poses'], film, document, reel, sport, progress, dialog, visible, showFrame, ink, contacts, media };
 }
 
 test('reduced motion waits for play, pauses while hidden and respects manual pause', () => {
@@ -308,4 +308,46 @@ test('Data Saver waits for input and storage denial still permits local playback
   assert.equal(downloads, 1);
   assert.equal(film.paused, false);
   URL.revokeObjectURL(film.src);
+});
+
+test('swiping past the reel avoids a download, while stopping or tapping starts it', async () => {
+  let downloads = 0;
+  const { visible, context, film } = mount(false, true, {
+    scrollY: 100, innerHeight: 800, performance: { now: () => time },
+    URL, Response,
+    fetch: async (src, options) => {
+      downloads++;
+      assert.equal(options.cache, 'force-cache');
+      return new Response('mp4', { headers: { 'Content-Type': 'video/mp4' } });
+    },
+  });
+  let time = 0, paint;
+  context.requestAnimationFrame = fn => { paint = fn; return 1; };
+  context.cancelAnimationFrame = () => { paint = undefined; };
+  film.dataset = { src: 'https://example.org/fights.mp4?v=1' };
+  visible(0.5);
+  for (let i = 0; i < 5; i++) {
+    time += 10;
+    context.scrollY += 60;
+    paint();
+  }
+  visible(0);
+  assert.equal(paint, undefined);
+  assert.equal(downloads, 0);
+  visible(0.75);
+  film.dispatchEvent(new Event('click'));
+  assert.equal(paint, undefined);
+  await waitForSource(film);
+  assert.equal(downloads, 1);
+  assert.equal(film.paused, false);
+  URL.revokeObjectURL(film.src);
+
+  const stopped = mount(false, true, {
+    scrollY: 800, innerHeight: 800, performance: { now: () => time },
+  });
+  stopped.context.requestAnimationFrame = fn => { paint = fn; return 1; };
+  stopped.visible(0.5);
+  time += 16;
+  paint();
+  assert.equal(stopped.film.paused, false);
 });

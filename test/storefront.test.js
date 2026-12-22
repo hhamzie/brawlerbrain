@@ -11,7 +11,7 @@ const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 // Check the cache key before comparing stable paths in the markup assertions.
 function built(file) {
   return readFileSync(join(dist, file), 'utf8').replace(
-    /assets\/[\w/-]+\.(?:jpg|webp|png|mp4|woff2|svg)\b(?:\?v=[\da-f]+)?/g, url => {
+    /(?:assets\/[\w/-]+\.(?:jpg|webp|png|mp4|woff2|svg)\b|(?<=["'/])[\w-]+\.(?:js|css)\b)(?:\?v=[\da-f]+)?/g, url => {
       const [path, version] = url.split('?v=');
       const expected = createHash('sha256').update(readFileSync(join(dist, path))).digest('hex').slice(0, 16);
       assert.equal(version, expected, file + ' cache key for ' + path);
@@ -238,4 +238,17 @@ test('only one-time purchases are offered on the storefront and in the bag', () 
   assert.match(store, /id="edit-bag"/);
   assert.match(store, /id="save"/);
   assert.match(store, /No order has been placed/);
+});
+
+test('both pages preload the exact pricing module imported by the versioned shop script', () => {
+  const script = readFileSync(join(dist, 'script.js'), 'utf8');
+  const version = name => createHash('sha256').update(readFileSync(join(dist, name))).digest('hex').slice(0, 16);
+  const pricing = 'pricing.js?v=' + version('pricing.js');
+  assert.ok(script.includes("from './" + pricing + "'"));
+  for (const page of ['index.html', 'shop.html']) {
+    const html = readFileSync(join(dist, page), 'utf8');
+    assert.ok(html.includes('rel="modulepreload" href="' + pricing + '"'));
+    assert.ok(html.includes('src="script.js?v=' + version('script.js') + '"'));
+    assert.ok(html.includes('href="styles.css?v=' + version('styles.css') + '"'));
+  }
 });
