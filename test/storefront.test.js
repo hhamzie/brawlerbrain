@@ -152,10 +152,10 @@ test('only the current fighter art ships, with six chapter poses in reel order',
   assert.match(scene, /<h2 id="sport-name">[^<]+<\/h2>\s*<div class="guard">\s*<video\b/);
   const bag = built('store.js');
   assert.match(home, /class="fighter challenge">\s*<img src="assets\/fighters\/challenge\.webp"/);
-  assert.match(home, /class="fighter approach">\s*<img src="assets\/fighters\/approach\.webp"/);
+  assert.doesNotMatch(home, /approach[.]webp|kit-approach/);
   assert.match(shop, /class="fighter standoff">\s*<img data-near="assets\/fighters\/standoff\.webp"/);
   assert.match(bag, /class="fighter bag-art">\s*<img src="assets\/fighters\/elevated-split\.webp"/);
-  const art = ['huddle-six', ...order, 'challenge', 'approach', 'standoff', 'elevated-split'];
+  const art = ['huddle-six', ...order, 'challenge', 'standoff', 'elevated-split'];
   assert.deepEqual(readdirSync(join(dist, 'assets/fighters')).sort(), art.map(name => name + '.webp').sort());
   const kit = built('assets/brawler-brain.svg');
   for (const pose of ['challenge', 'approach']) {

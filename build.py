@@ -25,7 +25,7 @@ for path in (
     *(f"assets/ingredients/{name}.webp" for name in ("salmon-judo", "fish", "turmeric-muay-thai", "algae-longsword", "sunflower-combat-sambo")),
     *(f"assets/fighters/{name}.webp" for name in (
         "huddle-six", "knee-intercept", "boxing-uppercut", "sword-duck", "sambo-lift",
-        "judo-throw", "roundhouse-block", "challenge", "approach", "standoff", "elevated-split")),
+        "judo-throw", "roundhouse-block", "challenge", "standoff", "elevated-split")),
     "assets/fonts/lilita-one.woff2", "assets/fonts/lilitaone-OFL.txt",
     "assets/brawler-brain.svg", "assets/fonts/barlow-semi-800.woff2",
     "assets/fonts/barlow-OFL.txt", "assets/fonts/dm-sans.woff2", "assets/fonts/dmsans-OFL.txt",

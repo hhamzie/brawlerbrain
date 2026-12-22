@@ -317,7 +317,6 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .intro { max-width: 620px; margin-inline: auto; text-align: center; }
 .intro h2 { font-size: clamp(43px, 4.9vw, 72px); }
 .intro .targets { font-weight: 750; color: var(--berry); font-size: clamp(14px, 1.1vw, 16px); }
-.approach { width: min(24vw, 330px); flex: none; }
 .intro p { font-size: clamp(15px, 1.24vw, 18px); margin: 14px auto 0; text-wrap: balance; }
 .ingredients { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(24px, 3vw, 46px) 0 0; list-style: none; }
 .ingredients li { padding-inline: clamp(12px, 1.3vw, 23px); text-align: center; }
@@ -456,7 +455,6 @@ footer .wrap { padding-block: 18px; }
   .challenge { width: min(85%, 340px); margin: 24px auto 0; }
   .shop-invite { flex-direction: column; text-align: center; gap: 18px; padding-block: 36px 20px; }
   .shop-invite .cta { width: min(100%, 360px); }
-  .approach { order: 1; width: min(76%, 275px); margin-top: 6px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; border-top: var(--line); padding-block: 20px; }
   footer .footer-contact { width: 100%; margin: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; }
   footer .brand { margin: 0; min-height: 44px; }
