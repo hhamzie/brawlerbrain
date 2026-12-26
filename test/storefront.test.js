@@ -128,6 +128,18 @@ test('the storefront keeps direct contact links without launch alerts', () => {
   assert.doesNotMatch(store, /request launch email|ask us to email|mailto:[^"]*launch/i);
 });
 
+test('page copy, accessible labels and link previews omit dashes', () => {
+  for (const page of ['index.html', 'shop.html']) {
+    const html = built(page);
+    const copy = html.replace(/<[^>]*>/g, ' ');
+    const labels = [...html.matchAll(/\b(?:alt|aria-label|title|content)="([^"]*)"/g)]
+      .map(match => match[1]).filter(value => !value.startsWith('https://') && !value.startsWith('width='));
+    for (const text of [copy, ...labels]) {
+      assert.doesNotMatch(text, /\p{Dash_Punctuation}|&(?:[mn]dash|hyphen|#(?:45|820[8-9]|821[0-3]|x201[0-5]));/iu, page);
+    }
+  }
+});
+
 test('the homepage introduces the founders’ combat sports', () => {
   const home = built('index.html');
   assert.match(home, /Founded by Fighters/);
@@ -229,7 +241,7 @@ test('only one-time purchases are offered on the storefront and in the bag', () 
     const html = built(page);
     const options = html.match(/<fieldset class="plans">([\s\S]*?)<\/fieldset>/)?.[1];
     assert.match(options, /name="pack" value="1" checked> 1 bottle <b>\$50<\/b>/);
-    assert.match(options, /name="pack" value="3"> 3-pack <b>\$120<\/b>.*Save \$30.*\$40 per bottle/);
+    assert.match(options, /name="pack" value="3"> 3 bottles <b>\$120<\/b>.*Save \$30.*\$40 per bottle/);
     assert.match(html, /class="cta add" aria-haspopup="dialog".*Add to bag.*\$50/);
     assert.doesNotMatch(html, /data-checkout|checkout\.stripe/);
   }

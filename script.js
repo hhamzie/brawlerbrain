@@ -13,14 +13,14 @@ mission.innerHTML = `
   <div class="mission-copy">
     <p class="mission-lead">As fighters, we train to protect our heads on the mat. <span>But taking care of our brains shouldn’t stop when we leave the gym.</span></p>
     <div class="mission-story">
-      <p>The cumulative effects of repeated head impacts are a reality of combat sports. Like many of you, we love what we do, but we also want to enjoy the sport responsibly and prioritize our long-term brain health.</p>
+      <p>The cumulative effects of repeated head impacts are a reality of combat sports. Like many of you, we love what we do, but we also want to enjoy the sport responsibly and prioritize our brain health over the long term.</p>
       <p>That’s why we founded <b>Brawler Brain.</b></p>
-      <p>We set out to create a no-nonsense daily brain health supplement designed specifically for fighters. Our mission is simple. We want to make effective, affordable brain health supplementation accessible to everyone who steps onto the mat, into the ring, or inside the cage.</p>
+      <p>We set out to create a straightforward daily brain health supplement designed specifically for fighters. Our mission is simple. We want to make effective, affordable brain health supplementation accessible to everyone who steps onto the mat, into the ring, or inside the cage.</p>
       <p>Between us, we’ve trained in Combat Sambo, Muay Thai, BJJ, and HEMA. While our backgrounds are diverse, our goal is the same.</p>
     </div>
     <p class="mission-goal">To support fighters of every discipline, at every level, for the long run.</p>
     <p class="mission-names"><em>Michael Benfield &amp; Hamzeh Hammad</em></p>
-    <small class="mission-role">Co-Founders, Brawler Brain</small>
+    <small class="mission-role">Cofounders, Brawler Brain</small>
   </div>`;
 document.body.append(mission);
 for (const opener of document.querySelectorAll('[aria-controls="mission"]')) {
@@ -156,11 +156,12 @@ function selectCount(count) {
   if (productLink) productLink.href = 'shop.html?pack=' + size;
   if (picker) {
     productPhoto.querySelector('.zoom').setAttribute('aria-label',
-      bundle ? 'Enlarge the 3-pack and bottle labels' : 'Enlarge both bottle labels');
-    const unit = bundle ? '3-pack' : 'bottle';
+      bundle ? 'Enlarge the pack of 3 and bottle labels' : 'Enlarge both bottle labels');
+    const unit = bundle ? 'pack of 3' : 'bottle';
+    const units = bundle ? 'packs of 3' : 'bottles';
     picker.textContent = pick;
-    picker.setAttribute('aria-label', unit + 's');
-    picker.parentElement.setAttribute('aria-label', 'Number of ' + unit + 's');
+    picker.setAttribute('aria-label', units);
+    picker.parentElement.setAttribute('aria-label', 'Number of ' + units);
     const less = document.querySelector('#pick-less');
     const more = document.querySelector('#pick-more');
     less.setAttribute('aria-label', 'One fewer ' + unit);
@@ -174,7 +175,7 @@ function selectCount(count) {
   const after = priceFor(quantity + bottles);
   const discount = document.querySelector('#pack-discount');
   discount.hidden = bundle || after.savings === before.savings;
-  discount.textContent = discount.hidden ? '' : '3-pack savings applied · $' + (after.savings - before.savings) + ' off';
+  discount.textContent = discount.hidden ? '' : 'Bundle savings applied · $' + (after.savings - before.savings) + ' off';
   const unitPrice = document.querySelector('#unit-price');
   if (unitPrice) {
     const mixed = !discount.hidden && bottles % packSize !== 0;
@@ -185,7 +186,7 @@ function selectCount(count) {
   add.disabled = !pick;
   add.querySelector('.add-total').textContent = pick
     ? '$' + (after.total - before.total)
-    : quantity === limit ? 'Bag full' : '3-pack won’t fit';
+    : quantity === limit ? 'Bag full' : 'No room for 3';
 }
 
 function render(count) {
@@ -208,14 +209,14 @@ function render(count) {
   bag.querySelector('#less').disabled = count <= 1;
   bag.querySelector('#more').disabled = count >= limit;
   const lines = [];
-  if (packs) lines.push((packs === 1 ? '3-pack' : packs + ' × 3-pack') + ' · $' + packPrice / packSize + ' per bottle');
+  if (packs) lines.push((packs === 1 ? '3 bottles' : packs + ' packs of 3') + ' · $' + packPrice / packSize + ' per bottle');
   if (singles) lines.push(singles === 1 ? '1 bottle · $' + bottlePrice : singles + ' bottles · $' + bottlePrice + ' each');
   bag.querySelector('#bottle-price').textContent = lines.join('\n');
   bag.querySelector('#total').textContent = '$' + total;
   const savedAmount = bag.querySelector('#savings');
   savedAmount.hidden = !savings;
   savedAmount.textContent = savings ? 'You save $' + savings : '';
-  bag.querySelector('#review-plan').textContent = count + (count === 1 ? ' bottle' : ' bottles') + ' · One-time purchase';
+  bag.querySelector('#review-plan').textContent = count + (count === 1 ? ' bottle' : ' bottles') + ' · Single purchase';
   saveButton.textContent = isSaved() ? 'Copy bag link' : 'Save bag';
   bagStatus.textContent = count && isSaved() ? 'Bag saved. No order has been placed.' : '';
   selectCount(pick);
@@ -342,7 +343,7 @@ async function openBagLink(id) {
     const savedBag = await bagRequest('/open', { id }, AbortSignal.timeout(90000));
     if (before !== revision || !bag.open) return;
     if (!savedBag || savedBag.plan !== plan) {
-      notice.textContent = 'This offer has ended. Choose a single bottle or a 3-pack.';
+      notice.textContent = 'This offer has ended. Choose one bottle or three.';
       return;
     }
     const count = savedBag.quantity;
@@ -429,7 +430,7 @@ if (picker) {
     const views = [...productPhoto.querySelectorAll('.front-view, .back-view')];
     const bundle = size === packSize;
     if (bundle) views.unshift(packPhoto);
-    lightbox.setAttribute('aria-label', bundle ? 'Enlarged 3-pack and bottle labels' : 'Enlarged bottle labels');
+    lightbox.setAttribute('aria-label', bundle ? 'Enlarged pack of 3 and bottle labels' : 'Enlarged bottle labels');
     lightbox.querySelector('.enlarged').replaceChildren(...views.map(view => view.cloneNode(true)));
     lightbox.showModal();
     lightbox.scrollTop = 0;
