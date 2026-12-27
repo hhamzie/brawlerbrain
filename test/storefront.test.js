@@ -140,26 +140,20 @@ test('page copy, accessible labels and link previews omit dashes', () => {
   }
 });
 
-test('the homepage introduces the founders’ combat sports', () => {
+test('the homepage introduces the founders and explains why they started Brawler Brain', () => {
   const home = built('index.html');
   assert.match(home, /Founded by Fighters/);
   assert.match(home, /trained in Combat Sambo, Muay Thai, BJJ, and HEMA/);
+  assert.match(home, /We started Brawler Brain to bring those ingredients together in one daily supplement/);
+  assert.match(home, /class="founder-byline"><b>Michael &amp; Hamzeh<\/b><small>Cofounders<\/small><\/p>\s*<a class="mission-more"/);
 });
 
-test('only the current fighter art ships, with six chapter poses in reel order', () => {
+test('only the fighter art used by the storefront ships', () => {
   const home = built('index.html');
   const shop = built('shop.html');
   const hero = home.match(/<figure class="art">[\s\S]*?<\/figure>/)[0];
   assert.match(hero, /huddle-six\.webp/);
-  const exchanges = Array.from(home.matchAll(/data-exchange="(\d+)"([^>]*)>/g));
-  assert.deepEqual(exchanges.map(m => [m[1], m[2].includes('hidden')]),
-    [['0', false], ['1', true], ['2', true], ['3', true], ['4', true], ['5', true]]);
-  const scenes = [...home.matchAll(/data-exchange="\d"[^>]*>([\s\S]*?)<\/span>/g)];
-  const order = ['knee-intercept', 'boxing-uppercut', 'sword-duck', 'sambo-lift', 'judo-throw', 'roundhouse-block'];
-  for (const [i, name] of order.entries()) {
-    assert.ok(scenes[i][1].includes('assets/fighters/' + name + '.webp'), name);
-    assert.doesNotMatch(scenes[i][1], /#(?:strike|kit)-/, 'Contact marks are drawn into the cutout');
-  }
+  assert.doesNotMatch(home, /data-exchange/);
   const scene = home.match(/<figure class="scene">[\s\S]*?<\/figure>/)[0];
   assert.match(scene, /<h2 id="sport-name">[^<]+<\/h2>\s*<div class="guard">\s*<video\b/);
   const bag = built('store.js');
@@ -167,7 +161,7 @@ test('only the current fighter art ships, with six chapter poses in reel order',
   assert.doesNotMatch(home, /approach[.]webp|kit-approach/);
   assert.match(shop, /class="fighter standoff">\s*<img data-near="assets\/fighters\/standoff\.webp"/);
   assert.match(bag, /class="fighter bag-art">\s*<img src="assets\/fighters\/elevated-split\.webp"/);
-  const art = ['huddle-six', ...order, 'challenge', 'standoff', 'elevated-split'];
+  const art = ['huddle-six', 'challenge', 'standoff', 'elevated-split'];
   assert.deepEqual(readdirSync(join(dist, 'assets/fighters')).sort(), art.map(name => name + '.webp').sort());
   const kit = built('assets/brawler-brain.svg');
   for (const pose of ['challenge', 'approach']) {
@@ -199,7 +193,7 @@ test('each ingredient links to research and matches both shop amount lists', () 
   const list = home.split('<ol class="ingredients">')[1].split('</ol>')[0];
   const rows = Array.from(list.matchAll(/<li>([\s\S]*?)<\/li>/g), ([, item]) => {
     const [, name, amount] = item.match(/<h3>([^<]+)<\/h3>\s*<strong>([^<]+)<\/strong>/);
-    assert.match(item, /<a href="https:\/\/[^"]+">[^<]+<\/a>/, name);
+    assert.match(item, /<p class="ingredient-study">[^<]*<a href="https:\/\/[^"]+">[^<]+<\/a>/, name);
     return [name, amount];
   });
   assert.equal(rows.length, 5);
@@ -224,12 +218,15 @@ test('the homepage and shop ship a dedicated three-bottle photo alongside the si
   }
 });
 
-test('completed three-packs save $30 each and loose bottles stay $50', async () => {
-  const { priceFor } = await import('../dist/pricing.js');
-  for (const [count, packs, singles, total] of [
-    [0, 0, 0, 0], [1, 0, 1, 50], [2, 0, 2, 100], [3, 1, 0, 120], [4, 1, 1, 170],
-    [5, 1, 2, 220], [6, 2, 0, 240], [200, 66, 2, 8020]
-  ]) assert.deepEqual(priceFor(count), { packs, singles, total, savings: packs * 30 });
+test('bottles and three-packs use exact cents for totals, savings and prices', async () => {
+  const { priceFor, formatPrice } = await import('../dist/pricing.js');
+  for (const [count, packs, singles, totalCents] of [
+    [0, 0, 0, 0], [1, 0, 1, 3899], [2, 0, 2, 7798], [3, 1, 0, 9999], [4, 1, 1, 13898],
+    [5, 1, 2, 17797], [6, 2, 0, 19998], [200, 66, 2, 667732]
+  ]) assert.deepEqual(priceFor(count), { packs, singles, totalCents, savingsCents: packs * 1698 });
+  assert.equal(formatPrice(priceFor(3).totalCents - priceFor(2).totalCents), '$22.01');
+  assert.equal(formatPrice(priceFor(3).savingsCents), '$16.98');
+  assert.equal(formatPrice(priceFor(200).totalCents), '$6,677.32');
 });
 
 test('only one-time purchases are offered on the storefront and in the bag', () => {
@@ -240,15 +237,15 @@ test('only one-time purchases are offered on the storefront and in the bag', () 
   for (const page of ['index.html', 'shop.html']) {
     const html = built(page);
     const options = html.match(/<fieldset class="plans">([\s\S]*?)<\/fieldset>/)?.[1];
-    assert.match(options, /name="pack" value="1" checked> 1 bottle <b>\$50<\/b>/);
-    assert.match(options, /name="pack" value="3"> 3 bottles <b>\$120<\/b>.*Save \$30.*\$40 per bottle/);
+    assert.match(options, /name="pack" value="1" checked> 1 bottle <b>\$38\.99<\/b>/);
+    assert.match(options, /name="pack" value="3"> 3 bottles <b>\$99\.99<\/b>.*Save \$16\.98.*\$33\.33 per bottle/);
     assert.doesNotMatch(html, /data-checkout|checkout\.stripe/);
   }
   const home = built('index.html');
   const shopLink = /class="cta shop-link" href="shop\.html\?pack=1">Shop Brawler Brain/;
   assert.match(home.match(/<div class="buy">[\s\S]*?<\/div>/)?.[0], shopLink);
   assert.match(home.match(/<section class="wrap shop-invite"[\s\S]*?<\/section>/)?.[0], shopLink);
-  assert.match(built('shop.html'), /class="cta add" aria-haspopup="dialog".*Add to bag.*\$50/);
+  assert.match(built('shop.html'), /class="cta add" aria-haspopup="dialog".*Add to bag.*\$38\.99/);
   const store = built('store.js');
   assert.match(store, /id="review".*Preview checkout/);
   assert.match(store, /Checkout opens at launch/);

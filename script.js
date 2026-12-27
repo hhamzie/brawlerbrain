@@ -1,4 +1,4 @@
-import { bottlePrice, packPrice, packSize, priceFor } from './pricing.js';
+import { bottlePriceCents, packPriceCents, packSize, priceFor, formatPrice } from './pricing.js';
 
 // Native lazy loading can fetch the whole ingredient list at the top of the page.
 const nearby = document.querySelectorAll('img[data-near]');
@@ -47,32 +47,6 @@ document.addEventListener('focusin', event => {
   if (!links.contains(event.target) && event.target !== menu) closeMenu();
 });
 phone.addEventListener('change', layoutMenu);
-
-// Keep research visible by default without JavaScript and at desktop sizes.
-for (const [index, row] of document.querySelectorAll('.ingredients li').entries()) {
-  const title = row.querySelector('h3');
-  const study = row.querySelector('p:last-child');
-  const toggle = document.createElement('button');
-  toggle.textContent = title.textContent;
-  study.id = 'study-' + index;
-  toggle.setAttribute('aria-controls', study.id);
-  toggle.setAttribute('aria-expanded', 'false');
-  toggle.addEventListener('click', () => {
-    study.hidden = !study.hidden;
-    toggle.setAttribute('aria-expanded', String(!study.hidden));
-  });
-  function fitIngredient() {
-    if (phone.matches) {
-      title.replaceChildren(toggle);
-      study.hidden = toggle.getAttribute('aria-expanded') === 'false';
-    } else {
-      if (toggle.isConnected) title.replaceChildren(toggle.textContent);
-      study.hidden = false;
-    }
-  }
-  fitIngredient();
-  phone.addEventListener('change', fitIngredient);
-}
 
 // Keep unsaved changes in this tab. A saved link restores a bag across devices.
 const bag = document.querySelector('dialog[aria-labelledby="bag-title"]');
@@ -138,18 +112,19 @@ function selectCount(count) {
   const before = priceFor(quantity);
   const after = priceFor(quantity + bottles);
   const discount = document.querySelector('#pack-discount');
-  discount.hidden = bundle || after.savings === before.savings;
-  discount.textContent = discount.hidden ? '' : 'Bundle savings applied · $' + (after.savings - before.savings) + ' off';
+  const addedSavings = after.savingsCents - before.savingsCents;
+  discount.hidden = bundle || !addedSavings;
+  discount.textContent = discount.hidden ? '' : 'Bundle savings applied · ' + formatPrice(addedSavings) + ' off';
   const unitPrice = document.querySelector('#unit-price');
   if (unitPrice) {
     const mixed = !discount.hidden && bottles % packSize !== 0;
-    const perBottle = supply % packSize === 0 ? packPrice / packSize : bottlePrice;
-    unitPrice.textContent = '$' + (mixed ? after.total : perBottle);
+    const perBottle = supply % packSize === 0 ? packPriceCents / packSize : bottlePriceCents;
+    unitPrice.textContent = formatPrice(mixed ? after.totalCents : perBottle);
     unitPrice.nextElementSibling.textContent = mixed ? 'for ' + (quantity + bottles) + ' bottles in total' : 'per bottle';
   }
   add.disabled = !pick;
   add.querySelector('.add-total').textContent = pick
-    ? '$' + (after.total - before.total)
+    ? formatPrice(after.totalCents - before.totalCents)
     : quantity === limit ? 'Bag full' : 'No room for 3';
 }
 
@@ -161,7 +136,7 @@ function render(count) {
   linkField.hidden = true;
   bag.querySelector('#bag-notice').hidden = true;
   quantity = count;
-  const { packs, singles, total, savings } = priceFor(count);
+  const { packs, singles, totalCents, savingsCents } = priceFor(count);
   showPack(thumbnail, packThumbnail, packs > 0);
   const badge = trigger.querySelector('#count');
   badge.textContent = count;
@@ -173,13 +148,16 @@ function render(count) {
   bag.querySelector('#less').disabled = count <= 1;
   bag.querySelector('#more').disabled = count >= limit;
   const lines = [];
-  if (packs) lines.push((packs === 1 ? '3 bottles' : packs + ' packs of 3') + ' · $' + packPrice / packSize + ' per bottle');
-  if (singles) lines.push(singles === 1 ? '1 bottle · $' + bottlePrice : singles + ' bottles · $' + bottlePrice + ' each');
+  if (packs) lines.push((packs === 1 ? '3 bottles' : packs + ' packs of 3') + ' · ' + formatPrice(packPriceCents / packSize) + ' per bottle');
+  if (singles) {
+    const singlePrice = formatPrice(bottlePriceCents);
+    lines.push(singles === 1 ? '1 bottle · ' + singlePrice : singles + ' bottles · ' + singlePrice + ' each');
+  }
   bag.querySelector('#bottle-price').textContent = lines.join('\n');
-  bag.querySelector('#total').textContent = '$' + total;
+  bag.querySelector('#total').textContent = formatPrice(totalCents);
   const savedAmount = bag.querySelector('#savings');
-  savedAmount.hidden = !savings;
-  savedAmount.textContent = savings ? 'You save $' + savings : '';
+  savedAmount.hidden = !savingsCents;
+  savedAmount.textContent = savingsCents ? 'You save ' + formatPrice(savingsCents) : '';
   bag.querySelector('#review-plan').textContent = count + (count === 1 ? ' bottle' : ' bottles') + ' · Single purchase';
   saveButton.textContent = isSaved() ? 'Copy bag link' : 'Save bag';
   bagStatus.textContent = count && isSaved() ? 'Bag saved. No order has been placed.' : '';
@@ -320,7 +298,7 @@ async function openBagLink(id) {
     if (quantity && quantity !== count) {
       confirmBag.querySelector('#change-detail').textContent =
         'Replace your current bag with ' + count + (count === 1 ? ' bottle' : ' bottles') +
-        ' for $' + priceFor(count).total + '?';
+        ' for ' + formatPrice(priceFor(count).totalCents) + '?';
       confirmBag.returnValue = '';
       confirmBag.addEventListener('close', () => {
         if (confirmBag.returnValue === 'apply') take();

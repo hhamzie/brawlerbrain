@@ -7,7 +7,6 @@ const announcement = reel.querySelector('[role="status"]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const poses = reel.querySelector('.impact-poses');
 const paintImpact = window.createImpactLayer?.(reel.querySelector('canvas'), film, poses);
-const exchanges = reel.querySelectorAll('[data-exchange]');
 const chapters = [
   [0, 'Muay Thai'], [61, 'Boxing'], [113, 'HEMA'], [169, 'Combat sambo'], [230, 'Judo'], [286, 'MMA']
 ];
@@ -18,19 +17,10 @@ let manuallyPaused = false;
 let blocked = false;
 let resumeDownload;
 
-// Warm just the next exchange while the current one plays.
-function prepareNext() {
-  const next = exchanges[(chapter + 1) % exchanges.length];
-  const image = next?.querySelector?.('img');
-  if (image) image.loading = 'eager';
-}
-
 function setChapter(index) {
   if (chapter === index) return;
   chapter = index;
-  prepareNext();
   sportName.textContent = chapters[index][1];
-  for (const scene of exchanges) scene.hidden = Number(scene.dataset.exchange) !== index;
   if (!reduced.matches) {
     nameTransition?.cancel();
     nameTransition = sportName.animate?.([
@@ -150,7 +140,6 @@ function syncFilm() {
   resumeDownload = undefined;
   if (!film.paused) return;
   if (!poses.src && poses.dataset?.src) poses.src = poses.dataset.src;
-  prepareNext();
   if (!film.src && film.dataset?.src) {
     if (loading) return;
     loading = true;

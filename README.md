@@ -1,6 +1,6 @@
 # Brawler Brain
 
-[Brawler Brain](https://brawlerbrain.com) offers a single bottle for $50 or a one-time 3-pack for $120 ($40 per bottle). Each complete group of three saves $30 automatically. Extra bottles cost $50 each. The bag and inventory count bottles. Comparing pack sizes leaves the bag untouched. Saved links restore a one-time bottle count. The experimental formula and two softgels per day are design targets. The planned 200-bottle run is a static estimate. The dark red softgels are illustrative. Checkout is closed. The static build contains no payment processing or order management code.
+[Brawler Brain](https://brawlerbrain.com) offers a single bottle for $38.99 or a one-time 3-pack for $99.99 ($33.33 per bottle). Each complete group of three saves $16.98 automatically. Extra bottles cost $38.99 each. The bag and inventory count bottles. Comparing pack sizes leaves the bag untouched. Saved links restore a one-time bottle count. The experimental formula and two softgels per day are design targets. The planned 200-bottle run is a static estimate. The dark red softgels are illustrative. Checkout is closed. The static build contains no payment processing or order management code.
 
 ## Release
 

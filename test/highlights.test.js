@@ -39,10 +39,8 @@ function mount(reducedMotion, frameCallbacks = false, browser = {}) {
   const elements = { video: film, canvas, '.chapter-progress > span': progress, '#sport-name': sport,
     '.impact-poses': { complete: true, naturalWidth: 1728, naturalHeight: 864 },
     '[role="status"]': {} };
-  const exchanges = cuts.map((_, i) => ({ dataset: { exchange: String(i) }, hidden: i !== 0 }));
   const reel = Object.assign(target(), {
     querySelector: key => elements[key],
-    querySelectorAll: key => key === '[data-exchange]' ? exchanges : [],
   });
   const dialog = {};
   const document = Object.assign(target(), {
@@ -68,7 +66,7 @@ function mount(reducedMotion, frameCallbacks = false, browser = {}) {
     film.currentTime = frame / 30;
     onFrame(0, { mediaTime: film.currentTime });
   };
-  return { context, exchanges, poses: elements['.impact-poses'], film, document, reel, sport, progress, dialog, visible, showFrame, ink, contacts, media };
+  return { context, poses: elements['.impact-poses'], film, document, reel, sport, progress, dialog, visible, showFrame, ink, contacts, media };
 }
 
 test('reduced motion autoplays, pauses while hidden and respects manual pause', () => {
@@ -145,13 +143,12 @@ test('the video accepts Space and Enter without a separate playback button', () 
 
 test('each sport fills its own bar, then resets and animates the new name once per cut', () => {
   for (const frameCallbacks of [true, false]) {
-    const { film, sport, progress, visible, showFrame, exchanges } = mount(false, frameCallbacks);
+    const { film, sport, progress, visible, showFrame } = mount(false, frameCallbacks);
     visible(1);
     for (const [i, [start, name]] of cuts.entries()) {
       const last = (cuts[i + 1]?.[0] ?? frameCount) - 1;
       showFrame(start);
       assert.equal(sport.textContent, name);
-      assert.deepEqual(exchanges.map(e => e.hidden), cuts.map((_, j) => j !== i));
       assert.equal(progress.style.transform, 'scaleX(0)');
       const middle = Math.floor((start + last) / 2);
       showFrame(middle);
