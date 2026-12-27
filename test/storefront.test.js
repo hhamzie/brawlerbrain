@@ -230,10 +230,8 @@ test('bottles and three-packs use exact cents for totals, savings and prices', a
 });
 
 test('only one-time purchases are offered on the storefront and in the bag', () => {
-  const subscriptionQuestion = '<summary>Do I need a subscription for three bottles?</summary>';
   for (const file of ['index.html', 'shop.html', 'store.js', 'script.js']) {
-    const html = built(file);
-    const source = file === 'index.html' ? html.replace(subscriptionQuestion, '') : html;
+    const source = built(file);
     assert.doesNotMatch(source, /monthly|subscribe|subscription|cadence|\$45|\$1\.50|\/mo\b/i, file);
   }
   for (const page of ['index.html', 'shop.html']) {
@@ -244,8 +242,6 @@ test('only one-time purchases are offered on the storefront and in the bag', () 
     assert.doesNotMatch(html, /data-checkout|checkout\.stripe/);
   }
   const home = built('index.html');
-  const subscriptionAnswer = home.split(subscriptionQuestion)[1]?.split('</details>')[0];
-  assert.match(subscriptionAnswer, /One purchase gets you three bottles for \$99\.99/);
   const shopLink = /class="cta shop-link" href="shop\.html\?pack=1">Shop Brawler Brain/;
   assert.match(home.match(/<div class="buy">[\s\S]*?<\/div>/)?.[0], shopLink);
   assert.match(home.match(/<section class="wrap shop-invite"[\s\S]*?<\/section>/)?.[0], shopLink);
