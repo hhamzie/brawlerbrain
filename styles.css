@@ -132,6 +132,9 @@ strong { color: var(--berry); font-size: clamp(17px, 1.5vw, 23px); white-space: 
 small { font-size: .68em; }
 .questions { padding-block: clamp(36px, 4vw, 64px); }
 .questions h2 { margin-bottom: 28px; }
+.training-note { border-inline-start: var(--line); padding-inline-start: clamp(24px, 3vw, 48px); }
+.training-note h2 { font-size: clamp(32px, 3.45vw, 50px); text-wrap: balance; }
+.training-note p { max-width: 38ch; margin-top: 15px; line-height: 1.55; text-wrap: pretty; }
 details { border-top: var(--line); }
 details:last-of-type { border-bottom: var(--line); }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 0; font-size: clamp(18px, 1.55vw, 24px); font-weight: 750; cursor: pointer; letter-spacing: -.015em; }
@@ -313,31 +316,41 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .plans input:focus-visible { outline: none; }
 
 .formula { border-block: var(--line); padding-block: clamp(36px, 4.5vw, 68px); }
-.intro { max-width: 680px; }
 .intro h2 { font-size: clamp(43px, 4.9vw, 72px); }
-.intro .targets { font-weight: 750; color: var(--berry); font-size: clamp(14px, 1.1vw, 16px); }
-.intro p { font-size: clamp(16px, 1.24vw, 18px); margin-top: 14px; text-wrap: pretty; }
-.ingredients { margin-top: clamp(20px, 3vw, 38px); border-bottom: var(--line); list-style: none; }
+.formula-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 60px); margin-top: 22px; }
+.formula-overview h3 { font-size: clamp(19px, 1.75vw, 24px); }
+.formula-overview p { max-width: 56ch; margin-top: 8px; font-size: clamp(16px, 1.24vw, 18px); line-height: 1.5; text-wrap: pretty; }
+.formula-overview .formula-sources { font-size: 14px; }
+.formula-sources span { margin-inline: 4px; }
+.intro .targets { margin-top: clamp(20px, 2.6vw, 34px); font-size: clamp(14px, 1.1vw, 16px); font-weight: 750; color: var(--berry); }
+.ingredients {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 28px);
+  margin-top: 12px;
+  border-bottom: var(--line);
+  list-style: none;
+}
 .ingredients li {
   display: grid;
-  grid-template-columns: clamp(44px, 5.5vw, 64px) minmax(11rem, .72fr) minmax(0, 1.28fr);
-  align-items: center;
-  column-gap: clamp(14px, 2.5vw, 34px);
-  padding-block: clamp(15px, 1.8vw, 24px);
+  align-content: start;
+  gap: 10px;
+  padding-block: 16px 22px;
   border-top: var(--line);
 }
+.ingredients .food { width: 48px; }
 .amount { align-items: baseline; flex-wrap: wrap; gap: 3px 10px; }
+.ingredients .amount { display: grid; }
 .amount h3 { font-size: clamp(18px, 1.6vw, 25px); }
 .amount strong { font-size: clamp(16px, 1.34vw, 20px); }
 .ingredient-source { margin-top: 3px; font-size: 15px; font-weight: 600; color: #694058; }
-.ingredient-study { max-width: 66ch; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.5; text-wrap: pretty; }
-.ingredient-study a { color: var(--berry); font-weight: 700; }
+.ingredient-study { max-width: 44ch; font-size: clamp(16px, 1.27vw, 18px); line-height: 1.5; text-wrap: pretty; }
+.formula-overview a, .ingredient-study a { color: var(--berry); font-weight: 700; }
 
 .shop-invite { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: clamp(34px, 5vw, 76px); }
 .shop-invite h2 { font-size: clamp(34px, 4vw, 56px); }
 .shop-invite .cta { flex-shrink: 0; max-width: 100%; text-wrap: balance; }
 
-.challenge { width: 115%; align-self: end; margin-inline: -7.5%; }
 /* Stand on the pink footer edge, clear of product and navigation controls. */
 .standoff { order: 1; align-self: end; width: min(29vw, 355px); margin: -48px 0 -18px; pointer-events: none; }
 footer .wrap { padding-block: 18px; }
@@ -349,8 +362,8 @@ footer .wrap { padding-block: 18px; }
   .home-footer .wrap { gap: 2vw; }
 }
 
-@media (max-width: 1070px) {
-  .challenge { width: 121%; margin-left: -10%; }
+@media (max-width: 1059px) {
+  .ingredients { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -416,18 +429,22 @@ footer .wrap { padding-block: 18px; }
   .saving { right: 9px; font-size: 11px; line-height: 18px; top: -10px; }
   .reel { padding-block: 36px 22px; }
   .story { margin-bottom: 24px; }
-  .story h2, .intro h2, .questions h2, .shop-invite h2 { font-size: clamp(32px, 9.6vw, 44px); text-wrap: balance; }
+  .story h2, .intro h2, .questions h2, .training-note h2, .shop-invite h2 { font-size: clamp(32px, 9.6vw, 44px); text-wrap: balance; }
   .story p { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
   #sport-name { font-size: clamp(24px, 6.5vw, 32px); }
   .scene figcaption { padding-top: 16px; }
   .chapter-progress { width: 52%; height: 7px; border-width: 1.5px; }
   .formula { padding-block: 34px 24px; }
+  .formula-overview { grid-template-columns: minmax(0, 1fr); gap: 19px; margin-top: 18px; }
+  .ingredients { grid-template-columns: minmax(0, 1fr); }
   .ingredients li { grid-template-columns: 46px minmax(0, 1fr); gap: 6px 12px; }
-  .ingredients .food { grid-row: 1 / 3; align-self: start; }
+  .ingredients .food { grid-row: 1 / 3; align-self: start; width: 100%; }
+  .ingredients .amount { display: flex; }
   .ingredient-study { grid-column: 2; }
   .questions { padding-block: 34px 0; }
   .questions summary { font-size: clamp(16px, 4.4vw, 18px); text-wrap: pretty; }
-  .challenge { width: min(85%, 340px); margin: 24px auto 0; }
+  .training-note { margin-top: 26px; padding: 24px 0 34px; border-inline-start: 0; border-top: var(--line); }
+  .training-note p { font-size: 16px; }
   .shop-invite { flex-direction: column; text-align: center; gap: 18px; padding-block: 36px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; border-top: var(--line); padding-block: 20px; }
   .home-footer .footer-contact { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }

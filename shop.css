@@ -17,6 +17,7 @@ dl { margin: 0; }
 .info { padding-top: 0; font-size: clamp(16px, 1.28vw, 19px); }
 .availability { display: flex; gap: 7px; align-items: center; font-weight: 800; color: var(--berry); font-size: 16px; }
 .info h1 { font-size: clamp(45px, 5.25vw, 78px); margin: 10px 0 8px; white-space: normal; }
+.product-intro { max-width: 44ch; margin-block: 12px 14px; line-height: 1.5; text-wrap: pretty; }
 .purchase { container-type: inline-size; display: flex; gap: 12px; margin: 14px 0 10px; }
 .purchase .stepper { border: 1.5px solid var(--ink); border-radius: 14px; font-size: 19px; }
 .purchase .stepper button { height: 100%; width: 44px; }

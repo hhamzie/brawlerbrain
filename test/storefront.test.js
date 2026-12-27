@@ -157,11 +157,11 @@ test('only the fighter art used by the storefront ships', () => {
   const scene = home.match(/<figure class="scene">[\s\S]*?<\/figure>/)[0];
   assert.match(scene, /<h2 id="sport-name">[^<]+<\/h2>\s*<div class="guard">\s*<video\b/);
   const bag = built('store.js');
-  assert.match(home, /class="fighter challenge">\s*<img src="assets\/fighters\/challenge\.webp"/);
-  assert.doesNotMatch(home, /approach[.]webp|kit-approach/);
+  assert.match(home, /class="training-note">\s*<h2>For the people who keep showing up/);
+  assert.doesNotMatch(home, /(?:approach|challenge)[.]webp|kit-(?:approach|challenge)/);
   assert.match(shop, /class="fighter standoff">\s*<img data-near="assets\/fighters\/standoff\.webp"/);
   assert.match(bag, /class="fighter bag-art">\s*<img src="assets\/fighters\/elevated-split\.webp"/);
-  const art = ['huddle-six', 'challenge', 'standoff', 'elevated-split'];
+  const art = ['huddle-six', 'standoff', 'elevated-split'];
   assert.deepEqual(readdirSync(join(dist, 'assets/fighters')).sort(), art.map(name => name + '.webp').sort());
   const kit = built('assets/brawler-brain.svg');
   for (const pose of ['challenge', 'approach']) {
@@ -230,8 +230,10 @@ test('bottles and three-packs use exact cents for totals, savings and prices', a
 });
 
 test('only one-time purchases are offered on the storefront and in the bag', () => {
+  const subscriptionQuestion = '<summary>Do I need a subscription for three bottles?</summary>';
   for (const file of ['index.html', 'shop.html', 'store.js', 'script.js']) {
-    const source = built(file);
+    const html = built(file);
+    const source = file === 'index.html' ? html.replace(subscriptionQuestion, '') : html;
     assert.doesNotMatch(source, /monthly|subscribe|subscription|cadence|\$45|\$1\.50|\/mo\b/i, file);
   }
   for (const page of ['index.html', 'shop.html']) {
@@ -242,6 +244,8 @@ test('only one-time purchases are offered on the storefront and in the bag', () 
     assert.doesNotMatch(html, /data-checkout|checkout\.stripe/);
   }
   const home = built('index.html');
+  const subscriptionAnswer = home.split(subscriptionQuestion)[1]?.split('</details>')[0];
+  assert.match(subscriptionAnswer, /One purchase gets you three bottles for \$99\.99/);
   const shopLink = /class="cta shop-link" href="shop\.html\?pack=1">Shop Brawler Brain/;
   assert.match(home.match(/<div class="buy">[\s\S]*?<\/div>/)?.[0], shopLink);
   assert.match(home.match(/<section class="wrap shop-invite"[\s\S]*?<\/section>/)?.[0], shopLink);
