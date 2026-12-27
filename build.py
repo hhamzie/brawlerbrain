@@ -23,6 +23,7 @@ for path in (
     "assets/bottle.webp", "assets/three-pack.webp", "assets/red-softgels.webp", "assets/brain-icon.svg", "assets/brain-icon.png",
     "assets/icons.svg", "assets/brawler-brain-share.jpg",
     *(f"assets/ingredients/{name}.webp" for name in ("salmon-judo", "fish", "turmeric-muay-thai", "algae-longsword", "sunflower-combat-sambo")),
+    *(f"assets/mission/{name}.webp" for name in ("longsword", "jiu-jitsu", "sambo")),
     *(f"assets/fighters/{name}.webp" for name in (
         "huddle-six", "knee-intercept", "boxing-uppercut", "sword-duck", "sambo-lift",
         "judo-throw", "roundhouse-block", "challenge", "standoff", "elevated-split")),

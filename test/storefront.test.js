@@ -25,7 +25,7 @@ test('the storefront contains only static pages, browser code and public media',
   const media = [
     /^assets\/brawler-brain-share\.jpg$/,
     /^assets\/[\w-]+\.(webp|png|svg)$/,
-    /^assets\/(fighters|ingredients)\/[\w-]+\.webp$/,
+    /^assets\/(fighters|ingredients|mission)\/[\w-]+\.webp$/,
     /^assets\/fonts\/[\w-]+(\.woff2|-OFL\.txt)$/i,
     /^assets\/highlights\/[\w-]+\.(jpg|mp4)$/,
     /^assets\/highlights\/impact-poses\.webp$/,
@@ -36,7 +36,7 @@ test('the storefront contains only static pages, browser code and public media',
     assert.ok(!entry.isSymbolicLink(), `Unexpected symlink: ${file}`);
     if (!file.startsWith('assets/')) continue;
     if (entry.isDirectory()) {
-      assert.match(file, /^assets\/(fighters|fonts|highlights|ingredients)$/);
+      assert.match(file, /^assets\/(fighters|fonts|highlights|ingredients|mission)$/);
     } else {
       assert.ok(media.some(pattern => pattern.test(file)), `Unexpected asset: ${file}`);
       if (file.startsWith('assets/highlights/')) {
@@ -266,6 +266,9 @@ test('the mission links open a standalone page with the founders’ story', () =
   assert.match(home, /<a class="mission-more" href="mission\.html">Read our mission/);
   assert.match(mission, /<h1 id="mission-title">Beyond the Mat/);
   assert.match(mission, /Michael Benfield &amp; Hamzeh Hammad/);
+  for (const image of ['longsword', 'jiu-jitsu', 'sambo']) {
+    assert.ok(mission.includes(`src="assets/mission/${image}.webp"`));
+  }
   assert.doesNotMatch(built('script.js'), /mission\.showModal/);
 });
 

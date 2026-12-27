@@ -515,14 +515,21 @@ nav .mission-link { font-size: 18px; white-space: nowrap; }
 .mission-link[aria-current="page"] { color: var(--berry); }
 .mission-wrap { max-width: 1080px; }
 .mission-hero {
-  padding-block: clamp(40px, 6vw, 88px);
+  padding-block: clamp(36px, 5vw, 72px);
   background: var(--blush);
+}
+.mission-hero .mission-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(23px, 4vw, 58px);
 }
 .mission-hero h1 {
   margin: 12px 0 18px;
-  font-size: clamp(44px, 7.6vw, 100px);
+  font-size: clamp(44px, 6.15vw, 86px);
   line-height: 1;
   white-space: normal;
+  text-wrap: balance;
 }
 .mission-label {
   display: flex;
@@ -542,17 +549,28 @@ nav .mission-link { font-size: 18px; white-space: nowrap; }
 }
 .mission-lead {
   max-width: 46ch;
-  font-size: clamp(19px, 2.25vw, 30px);
+  font-size: clamp(18px, 1.92vw, 26px);
   font-weight: 750;
   line-height: 1.32;
   text-wrap: pretty;
+}
+.mission-photo img {
+  width: 100%;
+  height: auto;
+  border: var(--line);
+  border-radius: 14px;
+}
+.mission-photo figcaption {
+  margin-top: 7px;
+  font-size: 14px;
+  font-weight: 750;
 }
 .mission-content {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(26px, 5vw, 72px);
-  padding-block: clamp(36px, 5vw, 74px);
+  padding-block: clamp(34px, 5vw, 68px) clamp(28px, 4vw, 50px);
 }
 .mission-story {
   font-size: clamp(17px, 1.55vw, 20px);
@@ -573,7 +591,19 @@ nav .mission-link { font-size: 18px; white-space: nowrap; }
 }
 .mission-names { margin-top: 18px; font-weight: 800; font-size: 16px; }
 .mission-role { display: block; font-size: 15px; }
+.mission-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 32px);
+  padding-bottom: clamp(36px, 6vw, 72px);
+}
+.mission-photos img { aspect-ratio: 5 / 4; object-fit: cover; }
+.mission-photo-bjj img { object-position: center 80%; }
+.mission-photo-sambo img { object-position: center 20%; }
 @media (max-width: 760px) {
   .mission-wrap { max-width: 560px; }
-  .mission-content { grid-template-columns: 1fr; }
+  .mission-hero .mission-wrap, .mission-content { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .mission-photos { grid-template-columns: 1fr; }
 }
