@@ -560,11 +560,6 @@ nav .mission-link { font-size: 18px; white-space: nowrap; }
   border: var(--line);
   border-radius: 14px;
 }
-.mission-photo figcaption {
-  margin-top: 7px;
-  font-size: 14px;
-  font-weight: 750;
-}
 .mission-content {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
