@@ -117,7 +117,7 @@ const choices = document.querySelectorAll('input[name="pack"]');
 const confirmBag = document.querySelector('.plan-change');
 const add = document.querySelector('.add');
 const picker = document.querySelector('#pick-quantity');
-const productLink = document.querySelector('.buy-meta a');
+const shopLinks = document.querySelectorAll('.shop-link');
 let savedId = '';
 let size = 1;
 let pick = 1;
@@ -147,13 +147,15 @@ function isSaved() {
 
 // The product picker counts packs. The bag counts bottles, even for mixed orders.
 function selectCount(count) {
-  if (!add) return;
   const remaining = Math.floor((limit - quantity) / size);
   pick = Math.min(remaining, Math.max(1, count));
   const bottles = pick * size;
   const bundle = size === packSize;
   showPack(productPhoto, packPhoto, bundle);
-  if (productLink) productLink.href = 'shop.html?pack=' + size;
+  for (const link of shopLinks) link.href = 'shop.html?pack=' + size;
+  const supply = bottles || size;
+  document.querySelector('#supply').textContent = supply * 60 + ' softgels · ' + supply * 30 + ' days';
+  if (!add) return;
   if (picker) {
     productPhoto.querySelector('.zoom').setAttribute('aria-label',
       bundle ? 'Enlarge the pack of 3 and bottle labels' : 'Enlarge both bottle labels');
@@ -169,8 +171,6 @@ function selectCount(count) {
     less.disabled = pick <= 1;
     more.disabled = pick >= remaining;
   }
-  const supply = bottles || size;
-  document.querySelector('#supply').textContent = supply * 60 + ' softgels · ' + supply * 30 + ' days';
   const before = priceFor(quantity);
   const after = priceFor(quantity + bottles);
   const discount = document.querySelector('#pack-discount');
@@ -415,7 +415,7 @@ editBag.addEventListener('click', () => {
 });
 bag.addEventListener('close', () => showReview(false));
 
-add.addEventListener('click', () => {
+add?.addEventListener('click', () => {
   if (!pick) return;
   update(quantity + size * pick);
   selectCount(1);

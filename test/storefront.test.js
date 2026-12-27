@@ -242,9 +242,13 @@ test('only one-time purchases are offered on the storefront and in the bag', () 
     const options = html.match(/<fieldset class="plans">([\s\S]*?)<\/fieldset>/)?.[1];
     assert.match(options, /name="pack" value="1" checked> 1 bottle <b>\$50<\/b>/);
     assert.match(options, /name="pack" value="3"> 3 bottles <b>\$120<\/b>.*Save \$30.*\$40 per bottle/);
-    assert.match(html, /class="cta add" aria-haspopup="dialog".*Add to bag.*\$50/);
     assert.doesNotMatch(html, /data-checkout|checkout\.stripe/);
   }
+  const home = built('index.html');
+  const shopLink = /class="cta shop-link" href="shop\.html\?pack=1">Shop Brawler Brain/;
+  assert.match(home.match(/<div class="buy">[\s\S]*?<\/div>/)?.[0], shopLink);
+  assert.match(home.match(/<section class="wrap shop-invite"[\s\S]*?<\/section>/)?.[0], shopLink);
+  assert.match(built('shop.html'), /class="cta add" aria-haspopup="dialog".*Add to bag.*\$50/);
   const store = built('store.js');
   assert.match(store, /id="review".*Preview checkout/);
   assert.match(store, /Checkout opens at launch/);

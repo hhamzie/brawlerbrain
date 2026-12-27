@@ -72,8 +72,8 @@ h1 span:first-child { display: block; font-size: 1.65em; line-height: .9; }
 .dot { color: #ef367c; }
 .pitch p { text-wrap: balance; font-size: clamp(17px, 1.43vw, 21px); margin-top: clamp(12px, 1.1vw, 17px); }
 .buy { width: min(88%, 430px); padding: 28px 0 36px; align-self: start; }
-.buy-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 11px; font-size: 14px; font-weight: 650; }
-.buy-meta a, .save-link, #edit-bag { font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
+.buy-meta { margin-top: 11px; font-size: 14px; font-weight: 650; }
+.save-link, #edit-bag { font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; border: 0; padding: 0; min-width: 0; }
 .plans label {
   position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center;
@@ -93,18 +93,15 @@ h1 span:first-child { display: block; font-size: 1.65em; line-height: .9; }
 .cta.add { gap: .6em; }
 .cta.add svg { margin: 0; }
 .cta:hover { background: #631744; color: white; }
-.buy .add, .shop-invite .cta {
+.cta.shop-link {
   background: var(--berry); color: white;
   font: 800 clamp(22px, 1.7vw, 26px)/1.15 var(--headline);
   letter-spacing: .02em; text-transform: uppercase;
   min-height: 56px; padding: 14px 28px; border-radius: 8px;
 }
-.buy .add:enabled:hover, .shop-invite .cta:hover { background: #921042; }
-.buy .add:enabled:active, .shop-invite .cta:active { background: #791039; }
-.buy .add { width: 100%; margin-top: 12px; justify-content: space-between; padding-inline: 18px; }
-.buy .add-total { padding: 0; border: 0; font-weight: inherit; letter-spacing: 0; }
-.buy .add:disabled { font-size: 19px; opacity: .85; }
-.buy .add:disabled .add-total { font: 700 15px/1.2 'DM Sans', sans-serif; text-transform: none; text-align: right; }
+.cta.shop-link:hover { background: #921042; }
+.cta.shop-link:active { background: #791039; }
+.buy .shop-link { width: 100%; margin-top: 12px; padding-inline: 18px; }
 .bottle { position: absolute; width: 47%; left: 1%; bottom: 7%; transform: rotate(-10deg); filter: drop-shadow(7px 14px 9px #38102d40); }
 .bottle img { width: 100%; height: auto; }
 .three-pack { display: none; height: auto; filter: drop-shadow(4px 9px 7px #38102d38); }
@@ -424,7 +421,7 @@ footer .wrap { padding-block: 18px; }
   .art .softgels { left: 26%; width: 20%; bottom: -1%; }
   .buy { padding: 0 0 14px; }
   .buy-meta { font-size: 14px; margin-top: 4px; }
-  .buy-meta a, #remove { display: inline-flex; align-items: center; min-height: 44px; }
+  #remove { display: inline-flex; align-items: center; min-height: 44px; }
   .plans { gap: 10px; }
   .plans label { min-height: 54px; gap: 2px 7px; font-size: 15px; padding: 12px; }
   .plans input { width: 16px; height: 16px; }
