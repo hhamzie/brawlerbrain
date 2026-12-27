@@ -6,7 +6,7 @@ import shutil
 
 root = Path(__file__).resolve().parent
 out = root / "dist"
-pages = ("index.html", "shop.html")
+pages = ("index.html", "mission.html", "shop.html")
 # Process pricing.js before its importer, then stamp all pages.
 code = ("pricing.js", "store.js", "script.js", "impact.js", "film.js", "styles.css", "shop.css")
 for page in pages:

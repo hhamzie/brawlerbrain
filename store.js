@@ -1,4 +1,4 @@
-// The same pack artwork and bag are used on both pages.
+// Share the bottle label across the storefront and the bag.
 const frontLabel = `<div class="label" aria-hidden="true">
               <svg class="wrap-art" viewBox="0 0 400 400" preserveAspectRatio="none">
                 <path fill="#ff78a5" d="M0 0H400V400H0Z"/>
@@ -34,7 +34,13 @@ document.body.insertAdjacentHTML('beforeend', `
       </div>
       <div id="order" hidden>
         <div class="product">
-          <div class="thumbnail" aria-hidden="true"></div>
+          <div class="thumbnail" aria-hidden="true">
+            <div class="bottle">
+              <img src="assets/bottle-small.webp" width="504" height="756" loading="lazy" alt="">
+              ${frontLabel}
+            </div>
+            <img class="three-pack" data-src="assets/three-pack.webp" width="1609" height="977" loading="lazy" alt="">
+          </div>
           <div>
             <h3>Brawler Brain</h3>
             <p id="bottle-price"></p>

@@ -20,7 +20,7 @@ function built(file) {
 }
 
 test('the storefront contains only static pages, browser code and public media', () => {
-  const rootFiles = ['assets', 'film.js', 'impact.js', 'index.html', 'pricing.js', 'script.js', 'shop.css', 'shop.html', 'store.js', 'styles.css'];
+  const rootFiles = ['assets', 'film.js', 'impact.js', 'index.html', 'mission.html', 'pricing.js', 'script.js', 'shop.css', 'shop.html', 'store.js', 'styles.css'];
   assert.deepEqual(readdirSync(dist).sort(), rootFiles);
   const media = [
     /^assets\/brawler-brain-share\.jpg$/,
@@ -257,12 +257,24 @@ test('only one-time purchases are offered on the storefront and in the bag', () 
   assert.match(store, /No order has been placed/);
 });
 
-test('both pages preload the exact pricing module imported by the versioned shop script', () => {
+test('the mission links open a standalone page with the founders’ story', () => {
+  const home = built('index.html');
+  const mission = built('mission.html');
+  for (const page of [home, built('shop.html')]) {
+    assert.match(page, /<a class="mission-link" href="mission\.html">Our Mission<\/a>/);
+  }
+  assert.match(home, /<a class="mission-more" href="mission\.html">Read our mission/);
+  assert.match(mission, /<h1 id="mission-title">Beyond the Mat/);
+  assert.match(mission, /Michael Benfield &amp; Hamzeh Hammad/);
+  assert.doesNotMatch(built('script.js'), /mission\.showModal/);
+});
+
+test('all pages preload the exact pricing module imported by the versioned shop script', () => {
   const script = readFileSync(join(dist, 'script.js'), 'utf8');
   const version = name => createHash('sha256').update(readFileSync(join(dist, name))).digest('hex').slice(0, 16);
   const pricing = 'pricing.js?v=' + version('pricing.js');
   assert.ok(script.includes("from './" + pricing + "'"));
-  for (const page of ['index.html', 'shop.html']) {
+  for (const page of ['index.html', 'mission.html', 'shop.html']) {
     const html = readFileSync(join(dist, page), 'utf8');
     assert.ok(html.includes('rel="modulepreload" href="' + pricing + '"'));
     assert.ok(html.includes('src="script.js?v=' + version('script.js') + '"'));

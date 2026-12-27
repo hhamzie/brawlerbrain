@@ -89,9 +89,7 @@ test('reduced motion autoplays, pauses while hidden and respects manual pause', 
 test('the reel offers only playback, with no sport selection', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const section = html.match(/<section\b[^>]*id="highlights"[^>]*>[\s\S]*?<\/section>/)[0];
-  const buttons = section.match(/<button\b[^>]*>/g) || [];
-  assert.equal(buttons.length, 1);
-  assert.match(buttons[0], /aria-controls="mission"/);
+  assert.doesNotMatch(section, /<button\b/);
   const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   assert.doesNotMatch(css, /video:paused/);
   assert.doesNotMatch(section, /chapter-count|1\s*\/\s*6/);
