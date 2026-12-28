@@ -361,27 +361,25 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .plans label:has(:focus-visible) { outline: 3px solid var(--berry); outline-offset: 2px; }
 .plans input:focus-visible { outline: none; }
 
-.formula { border-block: var(--line); padding-block: clamp(36px, 4.5vw, 68px); }
+.formula { border-block-end: var(--line); padding-block: clamp(28px, 3.2vw, 46px) clamp(36px, 4.5vw, 68px); }
 .formula h2 { font-size: clamp(43px, 4.9vw, 72px); }
-.formula .targets { margin-top: 16px; font-size: clamp(14px, 1.1vw, 16px); font-weight: 700; color: #694058; }
+.formula .targets { margin-top: 12px; font-size: clamp(14px, 1.1vw, 16px); font-weight: 700; color: #694058; }
 .ingredients {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   column-gap: clamp(16px, 2vw, 28px);
-  margin-top: 12px;
-  border-block: var(--line);
+  margin-top: clamp(18px, 2vw, 28px);
   list-style: none;
 }
 .ingredients li {
   display: grid;
   align-content: start;
   gap: 4px;
-  padding-block: 16px 20px;
 }
 .ingredients .food { width: 46px; margin-bottom: 4px; }
 .ingredients h3 { font-size: clamp(17px, 1.55vw, 23px); }
 .ingredients strong { font-size: clamp(16px, 1.34vw, 20px); }
-.formula-details { margin-top: clamp(22px, 2.8vw, 36px); }
+.formula-details { margin-top: clamp(28px, 3.25vw, 48px); }
 .formula-overview { max-width: 740px; }
 .formula-overview h3, .formula-research > h3 { font-size: clamp(19px, 1.75vw, 24px); }
 .formula-overview p { margin-top: 8px; font-size: clamp(16px, 1.24vw, 18px); line-height: 1.55; text-wrap: pretty; }
@@ -434,14 +432,12 @@ footer .wrap { padding-block: 18px; }
 }
 
 @media (max-width: 899px) {
-  .ingredients { grid-template-columns: minmax(0, 1fr); }
+  .ingredients { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
   .ingredients li {
     grid-template-columns: 40px minmax(0, 1fr) auto;
     align-items: center;
     column-gap: 12px;
-    padding-block: 10px;
   }
-  .ingredients li + li { border-top: var(--line); }
   .ingredients .food { width: 100%; margin: 0; }
 }
 
@@ -513,7 +509,7 @@ footer .wrap { padding-block: 18px; }
   #sport-name { font-size: clamp(24px, 6.5vw, 32px); }
   .scene figcaption { padding-top: 16px; }
   .chapter-progress { width: 52%; height: 7px; border-width: 1.5px; }
-  .formula { padding-block: 34px 24px; }
+  .formula { padding-block: 26px 24px; }
   .ingredient-study { grid-template-columns: minmax(0, 1fr); }
   .questions { padding-block: 34px 0; }
   .questions summary { font-size: clamp(16px, 4.4vw, 18px); text-wrap: pretty; }
