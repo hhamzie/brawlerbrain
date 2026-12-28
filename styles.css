@@ -335,7 +335,6 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .ingredients .food { width: 46px; margin-bottom: 4px; }
 .ingredients h3 { font-size: clamp(17px, 1.55vw, 23px); }
 .ingredients strong { font-size: clamp(16px, 1.34vw, 20px); }
-.ingredient-source { font-size: 15px; font-weight: 600; color: #694058; }
 .formula-overview { max-width: 740px; margin-top: clamp(22px, 2.8vw, 36px); }
 .formula-overview h3, .formula-research > h3 { font-size: clamp(19px, 1.75vw, 24px); }
 .formula-overview p { margin-top: 8px; font-size: clamp(16px, 1.24vw, 18px); line-height: 1.55; text-wrap: pretty; }
@@ -380,16 +379,12 @@ footer .wrap { padding-block: 18px; }
   .ingredients { grid-template-columns: minmax(0, 1fr); }
   .ingredients li {
     grid-template-columns: 40px minmax(0, 1fr) auto;
-    grid-template-areas: "art name dose" "art source dose";
     align-items: center;
-    gap: 2px 12px;
+    column-gap: 12px;
     padding-block: 10px;
   }
   .ingredients li + li { border-top: var(--line); }
-  .ingredients .food { grid-area: art; width: 100%; margin: 0; }
-  .ingredients h3 { grid-area: name; align-self: end; }
-  .ingredients strong { grid-area: dose; }
-  .ingredient-source { grid-area: source; align-self: start; font-size: 14px; }
+  .ingredients .food { width: 100%; margin: 0; }
 }
 
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
