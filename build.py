@@ -21,7 +21,7 @@ for path in (
     "assets/highlights/fights.jpg", "assets/highlights/fights.mp4", "assets/highlights/impact-poses.webp",
     "assets/bottle-small.webp", "assets/huddle-small.webp",
     "assets/bottle.webp", "assets/three-pack.webp", "assets/red-softgels.webp", "assets/brain-icon.svg", "assets/brain-icon.png",
-    "assets/icons.svg", "assets/brawler-brain-share.jpg",
+    "assets/icons.svg", "assets/brawlerbrain-qr.svg", "assets/brawler-brain-share.jpg",
     *(f"assets/ingredients/{name}.webp" for name in ("salmon-judo", "fish", "turmeric-muay-thai", "algae-longsword", "sunflower-combat-sambo")),
     *(f"assets/mission/{name}.webp" for name in ("longsword", "jiu-jitsu", "sambo")),
     *(f"assets/fighters/{name}.webp" for name in ("huddle-six", "standoff", "elevated-split")),

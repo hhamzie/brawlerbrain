@@ -210,6 +210,12 @@ test('each ingredient links to research and matches both shop amount lists', () 
   assert.equal(lists.length, 2);
   const previewFacts = formula.match(/<figure class="formula-bottle">[\s\S]*?<dl>([\s\S]*?)<\/dl>/)?.[1];
   assert.equal(previewFacts, lists[0][1]);
+  const labels = [formula, shop].map(page => page.match(/<div class="label back-label">[\s\S]*?<small>Scan to visit<\/small>/)?.[0]);
+  assert.ok(labels[0]);
+  assert.equal(labels[0], labels[1]);
+  assert.match(labels[0], /<b class="label-title">Formula:<\/b>/);
+  assert.match(labels[0], /brawlerbrain\.com[\s\S]*?@brawler\.brain[\s\S]*?@brawlerbrain[\s\S]*?src="assets\/brawlerbrain-qr\.svg"/);
+  assert.doesNotMatch(labels[0], /Formula preview|Amounts per two softgels/);
   assert.match(formula, /aria-controls="formula-label-view"/);
   assert.match(home, /<dialog class="lightbox formula-lightbox" id="formula-label-view"/);
   for (const [, facts] of lists) {
