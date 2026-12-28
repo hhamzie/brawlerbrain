@@ -157,9 +157,11 @@ test('only the fighter art used by the storefront ships', () => {
   const scene = home.match(/<figure class="scene">[\s\S]*?<\/figure>/)[0];
   assert.match(scene, /<h2 id="sport-name">[^<]+<\/h2>\s*<div class="guard">\s*<video\b/);
   const bag = built('store.js');
-  assert.match(home, /class="training-note">\s*<h2>For the people who keep showing up/);
+  const faq = home.match(/<section class="faq"[\s\S]*?<\/section>/)[0];
+  const invite = home.match(/<section class="wrap shop-invite"[\s\S]*?<\/section>/)[0];
+  assert.match(invite, /class="training-note">\s*<h2>For the people who keep showing up/);
   assert.doesNotMatch(home, /(?:approach|challenge)[.]webp|kit-(?:approach|challenge)/);
-  assert.match(home, /class="shop-invite-illustration" src="assets\/fighters\/shop-invite\.webp"/);
+  assert.match(faq, /class="faq-illustration" src="assets\/fighters\/shop-invite\.webp"/);
   assert.match(shop, /class="fighter standoff">\s*<img data-near="assets\/fighters\/standoff\.webp"/);
   assert.match(bag, /class="fighter bag-art">\s*<img src="assets\/fighters\/elevated-split\.webp"/);
   const cutouts = ['standoff', 'elevated-split'];
