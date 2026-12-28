@@ -171,7 +171,7 @@ dl { margin: 0; }
 }
 
 .faq { --blush: #ffd4e3; }
-.faq .wrap, .shop-invite { display: grid; grid-template-columns: 51% 43%; column-gap: 6%; align-items: center; }
+.faq .wrap { display: grid; grid-template-columns: 51% 43%; column-gap: 6%; align-items: center; }
 .faq-illustration { width: 100%; height: auto; align-self: end; }
 .food { width: 100%; aspect-ratio: 1; }
 .food .face-left { transform: scaleX(-1); }
@@ -335,7 +335,7 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
   transform-origin: left;
 }
 .story h2 { font-size: clamp(34px, 3.6vw, 56px); }
-.story p, .shop-invite-copy p { font-size: clamp(16px, 1.34vw, 20px); margin-top: 10px; line-height: 1.46; }
+.story p { font-size: clamp(16px, 1.34vw, 20px); margin-top: 10px; line-height: 1.46; }
 .story p + p { margin-top: 14px; }
 .story .founder-byline { margin-top: 20px; font-size: 16px; line-height: 1.35; }
 .founder-byline small { display: block; margin-top: 3px; font-size: 14px; color: #694058; }
@@ -419,11 +419,10 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
   font-size: 14px;
 }
 
-.shop-invite { padding-block: clamp(36px, 5vw, 72px); }
-.shop-invite-copy h2 { font-size: clamp(34px, 4vw, 56px); line-height: 1; text-wrap: balance; }
+.shop-invite { max-width: 600px; padding-block: clamp(36px, 3.7vw, 54px); text-align: center; }
+.shop-invite h2 { font-size: clamp(32px, 4vw, 50px); line-height: 1.05; text-wrap: balance; }
+.shop-invite p { max-width: 55ch; margin: 12px auto 0; font-size: clamp(16px, 1.24vw, 18px); line-height: 1.55; text-wrap: pretty; }
 .shop-invite .cta { margin-top: 22px; max-width: 100%; text-wrap: balance; }
-.training-note h2 { font-size: clamp(32px, 3.45vw, 50px); text-wrap: balance; }
-.training-note p { max-width: 38ch; margin-top: 15px; line-height: 1.55; text-wrap: pretty; }
 
 /* Stand on the pink footer edge, clear of product and navigation controls. */
 .standoff { order: 1; align-self: end; width: min(29vw, 355px); margin: -48px 0 -18px; pointer-events: none; }
@@ -509,7 +508,7 @@ footer .wrap { padding-block: 18px; }
   .saving { right: 9px; font-size: 11px; line-height: 18px; top: -10px; }
   .reel { padding-block: 36px 22px; }
   .story { margin-bottom: 24px; }
-  .story h2, .formula h2, .questions h2, .training-note h2, .shop-invite-copy h2 { font-size: clamp(32px, 9.6vw, 44px); text-wrap: balance; }
+  .story h2, .formula h2, .questions h2, .shop-invite h2 { font-size: clamp(32px, 9.6vw, 44px); text-wrap: balance; }
   .story p { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
   #sport-name { font-size: clamp(24px, 6.5vw, 32px); }
   .scene figcaption { padding-top: 16px; }
@@ -518,8 +517,6 @@ footer .wrap { padding-block: 18px; }
   .ingredient-study { grid-template-columns: minmax(0, 1fr); }
   .questions { padding-block: 34px 0; }
   .questions summary { font-size: clamp(16px, 4.4vw, 18px); text-wrap: pretty; }
-  .shop-invite { grid-template-columns: minmax(0, 1fr); row-gap: 32px; text-align: center; }
-  .training-note p { font-size: 16px; margin-inline: auto; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; border-top: var(--line); padding-block: 20px; }
   .home-footer .footer-contact { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
   .home-footer nav { flex-direction: column; align-items: stretch; gap: 0; margin: 0; }

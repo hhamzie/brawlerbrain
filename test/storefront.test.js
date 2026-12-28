@@ -158,8 +158,6 @@ test('only the fighter art used by the storefront ships', () => {
   assert.match(scene, /<h2 id="sport-name">[^<]+<\/h2>\s*<div class="guard">\s*<video\b/);
   const bag = built('store.js');
   const faq = home.match(/<section class="faq"[\s\S]*?<\/section>/)[0];
-  const invite = home.match(/<section class="wrap shop-invite"[\s\S]*?<\/section>/)[0];
-  assert.match(invite, /class="training-note">\s*<h2>For the people who keep showing up/);
   assert.doesNotMatch(home, /(?:approach|challenge)[.]webp|kit-(?:approach|challenge)/);
   assert.match(faq, /class="faq-illustration" src="assets\/fighters\/shop-invite\.webp"/);
   assert.match(shop, /class="fighter standoff">\s*<img data-near="assets\/fighters\/standoff\.webp"/);
@@ -268,7 +266,10 @@ test('only one-time purchases are offered on the storefront and in the bag', () 
   const home = built('index.html');
   const shopLink = /class="cta shop-link" href="shop\.html\?pack=1">Shop Brawler Brain/;
   assert.match(home.match(/<div class="buy">[\s\S]*?<\/div>/)?.[0], shopLink);
-  assert.match(home.match(/<section class="wrap shop-invite"[\s\S]*?<\/section>/)?.[0], shopLink);
+  const invite = home.match(/<section class="wrap shop-invite"[\s\S]*?<\/section>/)[0];
+  assert.equal(invite.match(/<h2\b/g)?.length, 1);
+  assert.match(invite, /<p>We made Brawler Brain for the people who keep showing up\./);
+  assert.match(invite, shopLink);
   assert.match(built('shop.html'), /class="cta add" aria-haspopup="dialog".*Add to bag.*\$38\.99/);
   const store = built('store.js');
   assert.match(store, /id="review".*Preview checkout/);
