@@ -201,10 +201,11 @@ test('each ingredient links to research and matches both shop amount lists', () 
     return [name, amount];
   });
   assert.equal(rows.length, 5);
-  assert.doesNotMatch(list, /ingredient-study|<(?:details|summary)\b/);
+  assert.doesNotMatch(list, /ingredient-study/);
+  assert.doesNotMatch(formula, /<(?:details|summary)\b/);
   assert.match(formula, /<\/ol>\s*<p class="targets" id="ingredient-serving">Amounts per two softgels<\/p>/);
-  assert.match(formula, /<div class="formula-details">\s*<div class="formula-overview">[\s\S]*?<details class="formula-research" id="research">[\s\S]*?<\/details>\s*<figure class="formula-bottle">/);
-  const research = formula.match(/<details class="formula-research" id="research">\s*<summary>Research<\/summary>([\s\S]*?)<\/details>/)?.[1];
+  assert.match(formula, /<div class="formula-details">\s*<div class="formula-overview">[\s\S]*?<figure class="formula-bottle">[\s\S]*?<div class="formula-research">/);
+  const research = formula.match(/<div class="formula-research">\s*<h3>Research<\/h3>([\s\S]*)/)?.[1];
   assert.ok(research);
   const studies = Array.from(research.matchAll(/<div class="ingredient-study">\s*<h4>([^<]+)<\/h4>\s*<p>[^<]*<a href="https:\/\/[^"]+">[^<]+<\/a>/g), ([, name]) => name);
   assert.deepEqual(studies, rows.map(([name]) => name));
