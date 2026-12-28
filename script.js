@@ -366,14 +366,21 @@ add?.addEventListener('click', () => {
 if (picker) {
   document.querySelector('#pick-less').addEventListener('click', () => selectCount(pick - 1));
   document.querySelector('#pick-more').addEventListener('click', () => selectCount(pick + 1));
+}
 
-  const lightbox = document.querySelector('.lightbox');
-  productPhoto.querySelector('.zoom').addEventListener('click', () => {
-    const views = [...productPhoto.querySelectorAll('.front-view, .back-view')];
-    const bundle = size === packSize;
+const zoom = document.querySelector('.zoom');
+const lightbox = document.querySelector('.lightbox');
+if (zoom && lightbox) {
+  const gallery = zoom.parentElement;
+  const enlarged = lightbox.querySelector('.enlarged');
+  zoom.addEventListener('click', () => {
+    const views = [...gallery.querySelectorAll('.front-view, .back-view')];
+    const bundle = picker && size === packSize;
     if (bundle) views.unshift(packPhoto);
-    lightbox.setAttribute('aria-label', bundle ? 'Enlarged pack of 3 and bottle labels' : 'Enlarged bottle labels');
-    lightbox.querySelector('.enlarged').replaceChildren(...views.map(view => view.cloneNode(true)));
+    if (picker) {
+      lightbox.setAttribute('aria-label', bundle ? 'Enlarged pack of 3 and bottle labels' : 'Enlarged bottle labels');
+    }
+    enlarged.replaceChildren(...views.map(view => view.cloneNode(true)));
     lightbox.showModal();
     lightbox.scrollTop = 0;
   });

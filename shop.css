@@ -2,18 +2,6 @@
 .shop-page header { border-bottom: var(--line); }
 .shop-page footer { background: var(--blush); }
 .product-page { display: grid; grid-template-columns: 50% 43%; gap: 7%; align-items: start; }
-.zoom, .lightbox .close { position: absolute; display: grid; place-items: center; height: 46px; width: 46px; border-radius: 50%; background: var(--paper); top: 18px; right: 18px; z-index: 1; }
-.zoom .icon { width: 24px; height: 24px; }
-.back-label { text-transform: none; background: linear-gradient(#ff77a4 6%, #fff7ea 6% 94%, var(--ink) 94%); }
-.panel { width: 82%; margin: 11% auto 0; color: #291223; text-align: left; font-size: 4.35cqw; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
-.panel b { display: block; font: 800 7.9cqw/1 Barlow, sans-serif; border-bottom: 1.2cqw solid; padding-bottom: 1.4cqw; margin-bottom: 1.4cqw; }
-.panel p, dl div { display: flex; justify-content: space-between; align-items: baseline; }
-.panel strong, dd { font: inherit; font-weight: 800; color: inherit; margin: 0; }
-.rule { font-weight: 850; margin-top: 1.4cqw; border-top: 2cqw solid; padding: .8cqw 0; }
-dl { margin: 0; }
-.panel dl { border-bottom: 1.5cqw solid; }
-.panel dl div { padding: .7cqw 0; border-top: .35cqw solid; }
-.panel small { display: block; font-size: 3.8cqw; margin-top: 2.5cqw; }
 .info { padding-top: 0; font-size: clamp(16px, 1.28vw, 19px); }
 .availability { display: flex; gap: 7px; align-items: center; font-weight: 800; color: var(--berry); font-size: 16px; }
 .info h1 { font-size: clamp(45px, 5.25vw, 78px); margin: 10px 0 8px; white-space: normal; }
@@ -39,30 +27,16 @@ dl { margin: 0; }
   .info { width: 100%; }
   .availability { font-size: 14px; }
 }
-.packshot, .enlarged { display: flex; align-items: center; justify-content: center; }
+.packshot { display: flex; align-items: center; justify-content: center; }
 .packshot { position: relative; aspect-ratio: 1.16; background: var(--blush); border-radius: 24px; }
-.front-view, .back-view { width: 51%; flex-shrink: 0; }
-.packshot .bottle, .enlarged .bottle { position: relative; left: auto; bottom: auto; width: 100%; transform: none; filter: drop-shadow(5px 9px 7px #52122e38); }
 .packshot .three-pack { width: 91%; }
 .packshot.is-pack .zoom { top: 8px; right: 8px; }
 .packshot .softgels { width: 24%; left: 37%; bottom: 2%; }
-.zoom:hover { color: var(--berry); }
-.lightbox { width: 100%; height: 100%; inset: 0; max-width: none; background: var(--blush); overflow-y: auto; }
-.lightbox .close { position: fixed; }
-.enlarged { margin: auto; width: min(100%, 126dvh); min-height: 100%; }
-.enlarged > .three-pack { display: block; width: 92%; margin: 4% auto; }
-@media (min-width: 761px) {
-  .enlarged:has(.three-pack) { flex-wrap: wrap; padding-block: 3vh; }
-  .enlarged:has(.three-pack) > div { width: 50%; }
-}
 @media (max-width: 760px) {
   .packshot { aspect-ratio: 1.32; border-radius: 20px; }
   .packshot.is-pack .zoom { top: 2px; right: 2px; }
   .packshot .three-pack { width: 89%; transform: translateY(5%); }
   .packshot .front-view, .packshot .back-view { width: 43%; }
-  .enlarged { flex-direction: column; width: min(100%,480px); padding: 40px 0; }
-  .enlarged > div { width: 96%; }
-  .lightbox .close { top: 10px; right: 10px; }
 }
 .serving, .availability-note { color: #694058; font-size: 16px; }
 .unit-price { display: flex; gap: 8px; align-items: baseline; margin-top: 12px; font-size: 15px; }

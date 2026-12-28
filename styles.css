@@ -124,6 +124,37 @@ h1 { font-size: clamp(44px, 5.8vw, 85px); line-height: .94; margin-left: -.03em;
 .label-desc { top: 71.5%; width: 100%; color: var(--paper); font: 800 6.8cqw/1 var(--headline); letter-spacing: -.015em; }
 .label-count { top: 88%; width: 100%; color: #ffb0c9; font-size: 3.75cqw; font-weight: 800; letter-spacing: .05em; }
 
+.back-label { text-transform: none; background: linear-gradient(#ff77a4 6%, #fff7ea 6% 94%, var(--ink) 94%); }
+.panel { width: 82%; margin: 11% auto 0; color: #291223; text-align: left; font-size: 4.35cqw; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+.panel b { display: block; font: 800 7.9cqw/1 Barlow, sans-serif; border-bottom: 1.2cqw solid; padding-bottom: 1.4cqw; margin-bottom: 1.4cqw; }
+.panel p, dl div { display: flex; justify-content: space-between; align-items: baseline; }
+.panel strong, dd { font: inherit; font-weight: 800; color: inherit; margin: 0; }
+.panel .rule { font-weight: 850; margin-top: 1.4cqw; border-top: 2cqw solid; padding: .8cqw 0; }
+dl { margin: 0; }
+.panel dl { border-bottom: 1.5cqw solid; }
+.panel dl div { padding: .7cqw 0; border-top: .35cqw solid; }
+.panel small { display: block; font-size: 3.8cqw; margin-top: 2.5cqw; }
+.front-view, .back-view { width: 51%; flex-shrink: 0; }
+.packshot .bottle, .formula-bottle .bottle, .enlarged .bottle { position: relative; left: auto; bottom: auto; width: 100%; transform: none; filter: drop-shadow(5px 9px 7px #52122e38); }
+.zoom, .lightbox .close { position: absolute; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--paper); top: 18px; right: 18px; z-index: 1; }
+.zoom:hover { color: var(--berry); }
+.zoom .icon { width: 24px; height: 24px; }
+.lightbox { width: 100%; height: 100%; inset: 0; max-width: none; background: var(--blush); overflow-y: auto; }
+.lightbox .close { position: fixed; }
+.enlarged { display: flex; align-items: center; justify-content: center; margin: auto; width: min(100%, 126dvh); min-height: 100%; }
+.enlarged > .three-pack { display: block; width: 92%; margin: 4% auto; }
+.formula-lightbox .enlarged { width: min(100%, 468px); padding: 48px 10px 24px; }
+.formula-lightbox .back-view { width: 100%; }
+@media (min-width: 761px) {
+  .enlarged:has(.three-pack) { flex-wrap: wrap; padding-block: 3vh; }
+  .enlarged:has(.three-pack) > div { width: 50%; }
+}
+@media (max-width: 760px) {
+  .enlarged { flex-direction: column; width: min(100%,480px); padding: 40px 0; }
+  .enlarged > div { width: 96%; }
+  .lightbox .close { top: 10px; right: 10px; }
+}
+
 .faq .wrap { display: grid; grid-template-columns: 51% 43%; gap: 6%; align-items: center; }
 .food { width: 100%; aspect-ratio: 1; }
 .food .face-left { transform: scaleX(-1); }
@@ -335,9 +366,21 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .ingredients .food { width: 46px; margin-bottom: 4px; }
 .ingredients h3 { font-size: clamp(17px, 1.55vw, 23px); }
 .ingredients strong { font-size: clamp(16px, 1.34vw, 20px); }
-.formula-overview { max-width: 740px; margin-top: clamp(22px, 2.8vw, 36px); }
+.formula-details { margin-top: clamp(22px, 2.8vw, 36px); }
+.formula-overview { max-width: 740px; }
 .formula-overview h3, .formula-research > h3 { font-size: clamp(19px, 1.75vw, 24px); }
 .formula-overview p { margin-top: 8px; font-size: clamp(16px, 1.24vw, 18px); line-height: 1.55; text-wrap: pretty; }
+.formula-bottle { position: relative; width: min(42%, 142px); margin-top: 16px; }
+.formula-bottle .back-view { width: 100%; }
+.formula-bottle .zoom { inset: 0; width: 100%; height: 100%; border-radius: 12px; background: transparent; }
+.formula-bottle .zoom .icon {
+  position: absolute; top: 0; right: 0; width: 40px; height: 40px; padding: 9px;
+  border: var(--line); border-radius: 50%; background: var(--paper);
+}
+@media (min-width: 1000px) {
+  .formula-details { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 19.8vw, 280px); column-gap: clamp(26px, 3.6vw, 52px); }
+  .formula-bottle { grid-column: 2; grid-row: 1 / span 2; align-self: start; width: 100%; margin: 0; }
+}
 .formula-research { margin-top: clamp(24px, 3vw, 40px); }
 .formula-research > h3 { margin-bottom: 12px; }
 .formula-studies { max-width: 940px; }

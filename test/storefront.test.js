@@ -201,13 +201,17 @@ test('each ingredient links to research and matches both shop amount lists', () 
   assert.equal(rows.length, 5);
   assert.doesNotMatch(list, /ingredient-study/);
   assert.doesNotMatch(formula, /<(?:details|summary)\b/);
-  assert.match(formula, /<\/ol>\s*<div class="formula-overview">[\s\S]*?<div class="formula-research">/);
+  assert.match(formula, /<\/ol>\s*<div class="formula-details">\s*<div class="formula-overview">[\s\S]*?<figure class="formula-bottle">[\s\S]*?<div class="formula-research">/);
   const research = formula.match(/<div class="formula-research">\s*<h3>Research<\/h3>([\s\S]*)/)?.[1];
   assert.ok(research);
   const studies = Array.from(research.matchAll(/<div class="ingredient-study">\s*<h4>([^<]+)<\/h4>\s*<p>[^<]*<a href="https:\/\/[^"]+">[^<]+<\/a>/g), ([, name]) => name);
   assert.deepEqual(studies, rows.map(([name]) => name));
   const lists = Array.from(shop.matchAll(/<dl(?: class="facts")?>([\s\S]*?)<\/dl>/g));
   assert.equal(lists.length, 2);
+  const previewFacts = formula.match(/<figure class="formula-bottle">[\s\S]*?<dl>([\s\S]*?)<\/dl>/)?.[1];
+  assert.equal(previewFacts, lists[0][1]);
+  assert.match(formula, /aria-controls="formula-label-view"/);
+  assert.match(home, /<dialog class="lightbox formula-lightbox" id="formula-label-view"/);
   for (const [, facts] of lists) {
     const pairs = Array.from(facts.matchAll(/<dt>([^<]+)<\/dt>\s*<dd>([^<]+)<\/dd>/g), match => match.slice(1));
     assert.deepEqual(pairs, rows);

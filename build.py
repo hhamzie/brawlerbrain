@@ -58,9 +58,18 @@ with (out / "assets/highlights/fights.mp4").open("rb") as video:
     header = video.read(4096)
 streamable = b"moof" in header and b"avcC\x01\x64\x00\x1f" in header
 
+# Use the shop's label on the homepage so the ingredient amounts stay in sync.
+_, _, after_marker = (out / "shop.html").read_text().partition("<!-- bottle-back:start -->")
+back_label, label_end, _ = after_marker.partition("<!-- bottle-back:end -->")
+if not label_end or not back_label.strip():
+    raise ValueError("Missing back label in shop.html")
+
 for name in (*code, *pages):
     path = out / name
-    text = references.sub(version, path.read_text())
+    text = path.read_text()
+    if name == "index.html":
+        text = text.replace("<!-- formula-bottle-back -->", back_label.strip(), 1)
+    text = references.sub(version, text)
     if name == "index.html" and streamable:
         text = text.replace("<video ", "<video data-stream ", 1)
     path.write_text(text)
