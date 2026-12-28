@@ -159,9 +159,11 @@ test('only the fighter art used by the storefront ships', () => {
   const bag = built('store.js');
   assert.match(home, /class="training-note">\s*<h2>For the people who keep showing up/);
   assert.doesNotMatch(home, /(?:approach|challenge)[.]webp|kit-(?:approach|challenge)/);
+  assert.match(home, /class="shop-invite-illustration" src="assets\/fighters\/shop-invite\.webp"/);
   assert.match(shop, /class="fighter standoff">\s*<img data-near="assets\/fighters\/standoff\.webp"/);
   assert.match(bag, /class="fighter bag-art">\s*<img src="assets\/fighters\/elevated-split\.webp"/);
-  const art = ['huddle-six', 'standoff', 'elevated-split'];
+  const cutouts = ['standoff', 'elevated-split'];
+  const art = ['huddle-six', 'shop-invite', ...cutouts];
   assert.deepEqual(readdirSync(join(dist, 'assets/fighters')).sort(), art.map(name => name + '.webp').sort());
   const kit = built('assets/brawler-brain.svg');
   for (const pose of ['challenge', 'approach']) {
@@ -174,7 +176,7 @@ test('only the fighter art used by the storefront ships', () => {
     for (const m of html.matchAll(/(?:data-near|src)="(assets\/fighters\/[\w-]+\.webp)" width="(\d+)" height="(\d+)"/g)) {
       const data = readFileSync(join(dist, m[1]));
       assert.ok(data.length > 0, m[1]);
-      if (!m[1].endsWith('/huddle-six.webp')) {
+      if (cutouts.some(name => m[1].endsWith('/' + name + '.webp'))) {
         assert.equal(Number(m[2]) / Number(m[3]), 1.5, m[1]);
         // Every fight cutout needs alpha so the section's own color shows through.
         assert.equal(data.toString('ascii', 12, 16), 'VP8X', m[1]);

@@ -416,9 +416,19 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
   font-size: 14px;
 }
 
-.shop-invite { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: clamp(34px, 5vw, 76px); }
-.shop-invite h2 { font-size: clamp(34px, 4vw, 56px); }
-.shop-invite .cta { flex-shrink: 0; max-width: 100%; text-wrap: balance; }
+.shop-invite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 54%);
+  align-items: center;
+  margin-block: clamp(28px, 4vw, 56px);
+  overflow: hidden;
+  border-radius: clamp(16px, 2vw, 26px);
+  background: #ffd4e3;
+}
+.shop-invite-copy { padding: clamp(24px, 4vw, 64px); }
+.shop-invite h2 { font-size: clamp(34px, 4vw, 56px); line-height: 1; text-wrap: balance; }
+.shop-invite .cta { margin-top: 22px; max-width: 100%; text-wrap: balance; }
+.shop-invite-illustration { width: 100%; max-width: 667px; height: auto; align-self: end; justify-self: end; }
 
 /* Stand on the pink footer edge, clear of product and navigation controls. */
 .standoff { order: 1; align-self: end; width: min(29vw, 355px); margin: -48px 0 -18px; pointer-events: none; }
@@ -515,7 +525,8 @@ footer .wrap { padding-block: 18px; }
   .questions summary { font-size: clamp(16px, 4.4vw, 18px); text-wrap: pretty; }
   .training-note { margin-top: 26px; padding: 24px 0 34px; border-inline-start: 0; border-top: var(--line); }
   .training-note p { font-size: 16px; }
-  .shop-invite { flex-direction: column; text-align: center; gap: 18px; padding-block: 36px; }
+  .shop-invite { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .shop-invite-copy { padding: 28px 20px 0; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; border-top: var(--line); padding-block: 20px; }
   .home-footer .footer-contact { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
   .home-footer nav { flex-direction: column; align-items: stretch; gap: 0; margin: 0; }

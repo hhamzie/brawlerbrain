@@ -24,7 +24,7 @@ for path in (
     "assets/icons.svg", "assets/brawlerbrain-qr.svg", "assets/brawler-brain-share.jpg",
     *(f"assets/ingredients/{name}.webp" for name in ("salmon-judo", "fish", "turmeric-muay-thai", "algae-longsword", "sunflower-combat-sambo")),
     *(f"assets/mission/{name}.webp" for name in ("longsword", "jiu-jitsu", "sambo")),
-    *(f"assets/fighters/{name}.webp" for name in ("huddle-six", "standoff", "elevated-split")),
+    *(f"assets/fighters/{name}.webp" for name in ("huddle-six", "standoff", "elevated-split", "shop-invite")),
     "assets/fonts/lilita-one.woff2", "assets/fonts/lilitaone-OFL.txt",
     "assets/brawler-brain.svg", "assets/fonts/barlow-semi-800.woff2",
     "assets/fonts/barlow-OFL.txt", "assets/fonts/dm-sans.woff2", "assets/fonts/dmsans-OFL.txt",
