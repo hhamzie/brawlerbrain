@@ -360,7 +360,7 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .plans label:has(:focus-visible) { outline: 3px solid var(--berry); outline-offset: 2px; }
 .plans input:focus-visible { outline: none; }
 
-.formula { border-block: var(--line); padding-block: clamp(28px, 3.2vw, 46px) clamp(36px, 4.5vw, 68px); }
+.formula { border-block: var(--line); padding-block: clamp(28px, 3.2vw, 46px) 32px; }
 .formula h2 { font-size: clamp(43px, 4.9vw, 72px); text-align: center; }
 .formula .targets { margin-top: 16px; font-size: clamp(14px, 1.1vw, 16px); font-weight: 700; color: #694058; }
 .ingredients {
@@ -387,16 +387,23 @@ nav [aria-current="page"] { text-decoration: underline 3px var(--pink); text-und
 .formula-overview { max-width: 740px; }
 .formula-overview h3, .formula-research > summary { font-size: clamp(19px, 1.75vw, 24px); }
 .formula-overview p { margin-top: 8px; font-size: clamp(16px, 1.24vw, 18px); line-height: 1.55; text-wrap: pretty; }
-.formula-bottle { position: relative; width: min(42%, 142px); margin-top: 24px; }
+.formula-bottle { position: relative; width: min(100%, 142px); margin-top: 24px; padding-bottom: 32px; }
 .formula-bottle .back-view { width: 100%; }
-.formula-bottle .zoom { inset: 0; width: 100%; height: 100%; border-radius: 12px; background: transparent; }
-.formula-bottle .zoom .icon {
-  position: absolute; top: 0; right: 0; width: 40px; height: 40px; padding: 9px;
-  border: var(--line); border-radius: 50%; background: var(--paper);
+.formula-bottle .zoom { inset: 0; width: 100%; height: 100%; place-items: end center; border-radius: 12px; background: transparent; color: var(--berry); }
+.formula-bottle .zoom span {
+  display: flex; align-items: center; gap: 6px; padding-bottom: 3px;
+  font-size: 14px; font-weight: 750; white-space: nowrap; text-decoration: underline;
 }
+.formula-bottle .zoom .icon { width: 16px; height: 16px; }
 @media (min-width: 1000px) {
-  .formula-details { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 19.8vw, 280px); grid-template-rows: max-content 1fr; column-gap: clamp(26px, 3.6vw, 52px); }
-  .formula-bottle { grid-column: 2; grid-row: 1 / span 2; align-self: start; width: 100%; margin-top: 10px; }
+  .formula-details {
+    display: grid;
+    grid-template-columns: minmax(0, 740px) 160px;
+    grid-template-rows: max-content 1fr;
+    justify-content: center;
+    column-gap: clamp(24px, 3.3vw, 44px);
+  }
+  .formula-bottle { grid-column: 2; grid-row: 1 / span 2; align-self: start; width: 100%; margin-top: 4px; }
 }
 .formula-research { align-self: start; margin-top: clamp(20px, 2vw, 30px); }
 .formula-research > summary { padding-block: 14px; font-weight: 800; }
