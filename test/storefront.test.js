@@ -190,13 +190,21 @@ test('only the fighter art used by the storefront ships', () => {
 test('each ingredient links to research and matches both shop amount lists', () => {
   const home = built('index.html');
   const shop = built('shop.html');
-  const list = home.split('<ol class="ingredients">')[1].split('</ol>')[0];
+  const formula = home.match(/<section class="wrap formula"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(formula);
+  const list = formula.match(/<ol class="ingredients"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+  assert.ok(list);
   const rows = Array.from(list.matchAll(/<li>([\s\S]*?)<\/li>/g), ([, item]) => {
     const [, name, amount] = item.match(/<h3>([^<]+)<\/h3>\s*<strong>([^<]+)<\/strong>/);
-    assert.match(item, /<p class="ingredient-study">[^<]*<a href="https:\/\/[^"]+">[^<]+<\/a>/, name);
     return [name, amount];
   });
   assert.equal(rows.length, 5);
+  assert.doesNotMatch(list, /ingredient-study/);
+  assert.match(formula, /<\/ol>\s*<div class="formula-overview">[\s\S]*?<details class="formula-research">/);
+  const research = formula.match(/<details class="formula-research">\s*<summary>Read the research<\/summary>([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(research);
+  const studies = Array.from(research.matchAll(/<div class="ingredient-study">\s*<h3>([^<]+)<\/h3>\s*<p>[^<]*<a href="https:\/\/[^"]+">[^<]+<\/a>/g), ([, name]) => name);
+  assert.deepEqual(studies, rows.map(([name]) => name));
   const lists = Array.from(shop.matchAll(/<dl(?: class="facts")?>([\s\S]*?)<\/dl>/g));
   assert.equal(lists.length, 2);
   for (const [, facts] of lists) {
